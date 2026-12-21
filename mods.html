@@ -242,7 +242,7 @@ if (!reduce.matches && !(this.state && this.state.phase && this.state.phase !== 
 const els = [...document.querySelectorAll(PULL)].filter((e) => e.offsetParent && e.parentElement && !e.parentElement.closest(CARD) && !e.matches('[role="dialog"], [data-nopull]'));
 const rects = els.map((e) => e.getBoundingClientRect());
 els.forEach((e, i) => {
-const r = rects[i], big = e.matches(CARD) || r.width > 220, reach = big ? 24 : 46, most = big ? 4 : 7;
+const r = rects[i], big = e.matches(CARD) || r.width > 220, reach = big ? 44 : 80, most = big ? 9 : 15;
 const d = Math.hypot(Math.max(r.left - px, 0, px - r.right), Math.max(r.top - py, 0, py - r.bottom));
 if (d > reach || r.width > window.innerWidth * 0.9) return;
 const k = most * (1 - d / reach);
@@ -607,7 +607,7 @@ if (!reduce.matches && !(this.state && this.state.phase && this.state.phase !== 
 const els = [...document.querySelectorAll(PULL)].filter((e) => e.offsetParent && e.parentElement && !e.parentElement.closest(CARD) && !e.matches('[role="dialog"], [data-nopull]'));
 const rects = els.map((e) => e.getBoundingClientRect());
 els.forEach((e, i) => {
-const r = rects[i], big = e.matches(CARD) || r.width > 220, reach = big ? 24 : 46, most = big ? 4 : 7;
+const r = rects[i], big = e.matches(CARD) || r.width > 220, reach = big ? 44 : 80, most = big ? 9 : 15;
 const d = Math.hypot(Math.max(r.left - px, 0, px - r.right), Math.max(r.top - py, 0, py - r.bottom));
 if (d > reach || r.width > window.innerWidth * 0.9) return;
 const k = most * (1 - d / reach);
