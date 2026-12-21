@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mods · vanir.heim</title>
+<meta name="description" content="Game mods by vanir.heim, including Enhanced First Person Mode for Planet Coaster 2.">
+<meta property="og:title" content="Mods · vanir.heim">
+<meta property="og:description" content="Game mods by vanir.heim, including Enhanced First Person Mode for Planet Coaster 2.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>html,body{margin:0;background:#000;color:#fff}noscript p{font:20px monospace;padding:24px}</style>
+</head>
+<body>
+<noscript><p>vanir.heim needs JavaScript turned on.</p></noscript>
+<template data-variant="desk">
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#00ffff}a:hover{color:#ff00ff}
+.vh-btn{font-family:Silkscreen,monospace;font-weight:700;font-size:18px;color:#000;background:#ff00ff;border:3px solid #fff;padding:8px 16px;box-shadow:4px 4px 0 #00ffff;text-decoration:none;cursor:pointer;display:inline-block}
+.vh-btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #00ffff}
+.vh-glow{text-shadow:0 0 8px currentColor}
+@keyframes vhblink{50%{opacity:0}}
+.vh-pull{transition:translate .45s cubic-bezier(.2,.9,.25,1.25)}.vh-pull.vh-near{transition:translate .12s ease-out}.vh-blink{animation:vhblink 0.9s steps(1) infinite}
+@media (prefers-reduced-motion: reduce){.vh-blink{animation:none}}
+@keyframes vhwave{0%,100%{translate:0 0}50%{translate:0 -5px}}.vh-wl{display:inline-block;animation:vhwave 2.6s ease-in-out infinite}@keyframes vhhue{0%,100%{filter:saturate(1) brightness(1)}50%{filter:saturate(1.25) brightness(1.12)}}.vh-wm{animation:vhhue 4s ease-in-out infinite}@keyframes vharr{0%,100%{translate:0 0;opacity:1}50%{translate:-7px 0;opacity:.45}}.vh-arr{display:inline-block;animation:vharr .9s ease-in-out infinite}.vh-back:hover .vh-arr{animation-duration:.45s}@media (prefers-reduced-motion: reduce){.vh-wl,.vh-wm,.vh-arr{animation:none}}
+@keyframes vhpop{from{transform:scale(.6) rotate(-4deg);opacity:0}}@keyframes vhdlg{0%,100%{box-shadow:4px 4px 0 #00ffff}50%{box-shadow:4px 4px 0 #ff00ff,0 0 16px currentColor}}.vh-dl{animation:vhdlg 1.4s steps(2) infinite}@media (prefers-reduced-motion: reduce){.vh-dl{animation:none}}[role=dialog] .vh-btn{cursor:pointer}
+.vh-framed{border-color:transparent!important;border-style:solid!important;box-shadow:none!important;background:transparent!important;position:relative}.vh-framed>:not(.vh-frame):not(canvas){position:relative;z-index:1}.vh-framed{isolation:isolate}.vh-frame,.vh-framed>svg.vh-frame{position:absolute!important;z-index:-1!important;pointer-events:none;overflow:visible}#apps>svg.vh-frame{z-index:0!important}#apps.vh-framed{overflow:visible!important}#apps>canvas.vh-flow{z-index:0}#apps.vh-framed{padding:64px 58px 84px!important}#apps div[style*="repeat(4"]{gap:48px 32px!important}#apps div[style*="flex-wrap: wrap; justify-content: center"]{gap:56px 44px!important}#apps section[aria-label].vh-framed[style*="double"]{width:324px!important}#apps a[aria-label].vh-framed{padding:32px 32px 38px!important}section[aria-label].vh-framed[style*="double"]{padding:32px 32px 40px!important}#apps h2.vh-framed{display:block!important;width:fit-content;margin-left:auto!important;margin-right:auto!important}#apps a[aria-label] .vh-btn.vh-framed{font-size:12px!important;padding:10px 13px!important}.vh-btn.vh-framed{padding:10px 16px!important;max-width:100%;box-sizing:border-box}section[aria-label].vh-framed[style*="double"]>div:nth-of-type(2){flex-direction:column!important;align-items:flex-start!important;gap:4px!important}#apps a[aria-label].vh-framed>div:last-child{padding-left:4px;padding-right:4px}.vh-back.vh-framed{padding:8px 22px!important}#apps h3.vh-framed{padding:14px 34px!important}#apps h2.vh-framed{padding:14px 34px!important}@keyframes vhdlt{0%,100%{text-shadow:0 0 6px currentColor,0 0 14px currentColor}50%{text-shadow:0 0 10px currentColor,0 0 26px currentColor,0 0 40px currentColor}}.vh-dlt{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:30px;line-height:1.1;text-decoration:none;animation:vhdlt 1.6s ease-in-out infinite;transition:translate .15s}.vh-dlt:hover,.vh-dlt:focus-visible{text-decoration:underline;translate:3px 0}@media (prefers-reduced-motion: reduce){.vh-dlt{animation:none;text-shadow:0 0 8px currentColor,0 0 18px currentColor}}.vh-dlgf{border-color:transparent!important;box-shadow:none!important;background:transparent!important;isolation:isolate}.vh-dlgf{z-index:1;scrollbar-width:none}.vh-dlgf::-webkit-scrollbar{display:none}.vh-dlgf>div:first-of-type{position:relative}.vh-dframe{position:absolute;z-index:0;pointer-events:none;overflow:visible;transform-origin:0 0}.vh-x{background:none;border:none;padding:0 6px;margin-left:auto;cursor:pointer;font-family:'Pixelify Sans',monospace;font-weight:700;line-height:1;text-shadow:0 0 8px currentColor,0 0 18px currentColor,0 0 30px currentColor;transition:scale .15s}.vh-x:hover,.vh-x:focus-visible{scale:1.2}.vh-dlgf{padding:50px 58px 50px!important}.vh-dlgf>div:first-of-type{padding-right:64px}.vh-x{position:absolute!important;right:0;top:50%;translate:0 -50%}@media (max-width:600px){.vh-dlgf{padding:40px 30px 44px!important}.vh-dlgf>div:first-of-type{padding-right:48px}}.vh-barf{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:350;pointer-events:none;image-rendering:pixelated}.vh-bow,.vh-spew{display:none!important}.vh-ldrip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;image-rendering:pixelated;filter:none}.vh-clipped{border:none!important}.vh-drip{position:absolute!important;z-index:0!important;pointer-events:none;image-rendering:pixelated}#apps a[aria-label] .vh-btn.vh-plain{background:none!important;border:none!important;box-shadow:none!important;padding:4px 0!important;font-size:15px!important;white-space:nowrap!important;text-shadow:0 0 6px currentColor,0 0 14px currentColor}#apps a[aria-label] .vh-btn.vh-plain:hover{transform:translate(3px,0)}#apps a[aria-label]>h3{display:none!important}#apps a[aria-label]>div:first-of-type span{text-align:center;color:#000!important;text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff!important}#apps a[aria-label]>:not(div:first-of-type):not(.vh-frame){display:none!important}#apps a[aria-label].vh-framed{display:block!important;padding:0!important}#apps a[aria-label]>div:first-of-type{height:150px!important;border:none!important}#apps div.vh-framed[style*="dashed"]{padding:14px!important;border-width:3px!important;justify-content:center!important;height:156px;box-sizing:border-box}#apps div[style*="repeat(4"]{align-items:center!important}#apps div[style*="dashed"] p:last-of-type{display:none!important}#apps div[style*="repeat(4"]{align-items:stretch}#apps.vh-framed,#apps a[aria-label].vh-framed,#apps div.vh-framed[style*="dashed"]{transform:none!important}#apps section[aria-label][style*="double"]{border:none!important;background:none!important;box-shadow:none!important;transform:none!important;padding:0!important;gap:18px!important;width:324px!important}#apps section[aria-label][style*="double"]:focus-visible{outline:3px dashed #fff;outline-offset:6px}section[role=button]:focus-visible{outline:3px dashed #fff;outline-offset:6px}#apps .vh-tile{display:block;padding:0!important}#apps .vh-tile>div{height:150px!important;border:none!important}#apps .vh-tile span{text-align:center;color:#000!important;text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff!important}#apps section[aria-label][style*="double"]>p{color:#fff!important;padding:0 6px;text-shadow:3px 0 0 #000,-3px 0 0 #000,0 3px 0 #000,0 -3px 0 #000,3px 3px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,0 0 10px #000!important}.vh-tile>div{border:none!important}@media (min-width:1400px){nav[aria-label="Find me elsewhere"],#apps{width:min(calc(100vw - 140px),1760px)!important;max-width:none!important;margin-left:calc(50% - min(calc(50vw - 70px),880px))!important;margin-right:0!important;box-sizing:border-box}nav[aria-label="Find me elsewhere"]{justify-content:space-evenly!important}nav[aria-label="Find me elsewhere"] a.vh-ln{font-size:clamp(34px,2.5vw,48px)!important}#apps h2.vh-framed,#apps h3.vh-framed{font-size:clamp(60px,4.2vw,84px)!important}#apps a[aria-label]>div:first-of-type{height:clamp(150px,11vw,220px)!important}#apps div.vh-framed[style*="dashed"]{height:clamp(156px,11.4vw,228px)!important}#apps div[style*="repeat(4"]{gap:48px clamp(32px,3vw,60px)!important}#apps.vh-framed{padding:64px clamp(58px,5vw,96px) 84px!important}#apps section[aria-label] p{font-size:clamp(32px,2vw,40px)!important}#apps .vh-tile>div{height:clamp(150px,10vw,200px)!important}#apps section[aria-label][style*="double"]{width:clamp(324px,20vw,400px)!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; background-color: #000000; background-image: linear-gradient(#1c1c22 2px, transparent 2px), linear-gradient(90deg, #1c1c22 2px, transparent 2px); background-size: 46px 46px; background-position: center top; font-family: VT323, monospace; color: #ffffff">
+<div style="position: relative; width: 1280px; margin: 0 auto; zoom: {{pageZoom}}; box-sizing: border-box; padding: 60px 60px 80px; display: flex; flex-direction: column; align-items: center; gap: 40px">
+<nav aria-label="Back" style="align-self: stretch; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px">
+<a href="index.html" class="vh-wm" aria-label="vanir.heim home" style="font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 64px; line-height: 1; text-decoration: none; text-shadow: 3px 3px 0 #ff00ff, 5px 5px 0 #0000ff"><span class="vh-wl" style="animation-delay: -0.00s; color: #ff3b3b">v</span><span class="vh-wl" style="animation-delay: -0.22s; color: #ff9f1c">a</span><span class="vh-wl" style="animation-delay: -0.44s; color: #ffff00">n</span><span class="vh-wl" style="animation-delay: -0.66s; color: #3bff6b">i</span><span class="vh-wl" style="animation-delay: -0.88s; color: #3bd5ff">r</span><span class="vh-wl" style="animation-delay: -1.10s; color: #ffffff">.</span><span class="vh-wl" style="animation-delay: -1.32s; color: #b06bff">h</span><span class="vh-wl" style="animation-delay: -1.54s; color: #ff6bd5">e</span><span class="vh-wl" style="animation-delay: -1.76s; color: #ff3b3b">i</span><span class="vh-wl" style="animation-delay: -1.98s; color: #ffff00">m</span></a>
+<a href="index.html" class="vh-glow vh-back" style="font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 28px; color: #00ffff; text-decoration: none"><span class="vh-arr" aria-hidden="true">&lt;</span><span class="vh-arr" aria-hidden="true" style="animation-delay: .15s">&lt;</span> back home</a>
+</nav>
+<h1 class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 72px; line-height: 1; color: #ff3b3b; text-align: center">MODS</h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 40px; width: 100%">
+<section aria-label="FP Enhanced Mode" role="button" tabindex="0" aria-haspopup="dialog" onClick="{{open.fpe}}" style="cursor: pointer; width: 340px; box-sizing: border-box; background: #000; border: 4px double #ff3b3b; padding: 20px; transform: rotate(-2deg); box-shadow: 0 0 22px #ff3b3b88, 8px 8px 0 #ff3b3b; display: flex; flex-direction: column; gap: 14px">
+<div class="vh-tile"><div role="img" aria-label="FP Enhanced Mode title screen" style="height: 150px; border: 2px inset #fff; background: #000 url(media/fpe-title.jpg) center / cover no-repeat"></div></div>
+<p style="margin: 0; font-size: 32px; line-height: 1.05; color: #ffffff; flex: 1; text-align: center">a Planet Coaster 2 mod: walk your park in first person without getting thrown out.</p>
+</section>
+</div>
+</div>
+<sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
+<div data-nopull onClick="{{dlg.close}}" style="position: fixed; inset: 0; z-index: 450; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 28px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="vh-dlg-t" onClick="{{dlg.stop}}" style="position: relative; width: 1100px; max-width: 100%; max-height: 92vh; height: auto; overflow-y: auto; box-sizing: border-box; background: #000; border: 5px double {{dlg.color}}; box-shadow: 0 0 30px {{dlg.glow}}, 10px 10px 0 {{dlg.color}}; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; animation: vhpop .28s cubic-bezier(.2,.9,.25,1.25)">
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
+<h2 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h2>
+<span style="font-family: Silkscreen, monospace; font-size: 16px; color: #000; background: #3bff6b; padding: 3px 8px; border: 2px solid #fff">{{dlg.ver}}</span>
+<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
+</div>
+<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="position: relative; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
+<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
+</sc-if>
+<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
+<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline controls aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
+</sc-if>
+<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
+</sc-if>
+<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-btn" style="position: absolute; left: 8px; top: 50%; margin-top: -22px; background: {{dlg.color}}; padding: 6px 10px">&lt;</button>
+<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-btn" style="position: absolute; right: 8px; top: 50%; margin-top: -22px; background: {{dlg.color}}; padding: 6px 10px">&gt;</button>
+</sc-if>
+</div>
+<sc-if value="{{dlg.hasCap}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ccffcc">{{dlg.cap}} <span style="color: #888">({{dlg.pos}})</span></p>
+</sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
+<button type="button" aria-label="{{t.label}}" onClick="{{t.go}}" style="padding: 0; width: 110px; height: 74px; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"></button>
+</sc-for>
+</div>
+<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
+<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
+<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
+<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
+<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
+</sc-for>
+</ul>
+<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
+</sc-if>
+<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
+<a href="{{dlg.repo}}" target="_blank" rel="noopener" style="font-size: 20px">read more on GitHub &gt;&gt;</a>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 400; pointer-events: none; background-image: linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px); background-size: 3px 3px"></div>
+</div>
+</x-dc>
+</template>
+<template data-variant="phone">
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#00ffff}a:hover{color:#ff00ff}
+.vh-btn{font-family:Silkscreen,monospace;font-weight:700;font-size:18px;color:#000;background:#ff00ff;border:3px solid #fff;padding:8px 16px;box-shadow:4px 4px 0 #00ffff;text-decoration:none;cursor:pointer;display:inline-block}
+.vh-btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #00ffff}
+.vh-glow{text-shadow:0 0 8px currentColor}
+@keyframes vhblink{50%{opacity:0}}
+.vh-pull{transition:translate .45s cubic-bezier(.2,.9,.25,1.25)}.vh-pull.vh-near{transition:translate .12s ease-out}.vh-blink{animation:vhblink 0.9s steps(1) infinite}
+@media (prefers-reduced-motion: reduce){.vh-blink{animation:none}}
+@keyframes vhwave{0%,100%{translate:0 0}50%{translate:0 -5px}}.vh-wl{display:inline-block;animation:vhwave 2.6s ease-in-out infinite}@keyframes vhhue{0%,100%{filter:saturate(1) brightness(1)}50%{filter:saturate(1.25) brightness(1.12)}}.vh-wm{animation:vhhue 4s ease-in-out infinite}@keyframes vharr{0%,100%{translate:0 0;opacity:1}50%{translate:-7px 0;opacity:.45}}.vh-arr{display:inline-block;animation:vharr .9s ease-in-out infinite}.vh-back:hover .vh-arr{animation-duration:.45s}@media (prefers-reduced-motion: reduce){.vh-wl,.vh-wm,.vh-arr{animation:none}}
+@keyframes vhpop{from{transform:scale(.6) rotate(-4deg);opacity:0}}@keyframes vhdlg{0%,100%{box-shadow:4px 4px 0 #00ffff}50%{box-shadow:4px 4px 0 #ff00ff,0 0 16px currentColor}}.vh-dl{animation:vhdlg 1.4s steps(2) infinite}@media (prefers-reduced-motion: reduce){.vh-dl{animation:none}}[role=dialog] .vh-btn{cursor:pointer}
+.vh-framed{border-color:transparent!important;border-style:solid!important;box-shadow:none!important;background:transparent!important;position:relative}.vh-framed>:not(.vh-frame):not(canvas){position:relative;z-index:1}.vh-framed{isolation:isolate}.vh-frame,.vh-framed>svg.vh-frame{position:absolute!important;z-index:-1!important;pointer-events:none;overflow:visible}#apps>svg.vh-frame{z-index:0!important}#apps.vh-framed{overflow:visible!important}#apps>canvas.vh-flow{z-index:0}#apps.vh-framed{padding:64px 58px 84px!important}#apps div[style*="repeat(4"]{gap:48px 32px!important}#apps div[style*="flex-wrap: wrap; justify-content: center"]{gap:56px 44px!important}#apps section[aria-label].vh-framed[style*="double"]{width:324px!important}#apps a[aria-label].vh-framed{padding:32px 32px 38px!important}section[aria-label].vh-framed[style*="double"]{padding:32px 32px 40px!important}#apps h2.vh-framed{display:block!important;width:fit-content;margin-left:auto!important;margin-right:auto!important}#apps a[aria-label] .vh-btn.vh-framed{font-size:12px!important;padding:10px 13px!important}.vh-btn.vh-framed{padding:10px 16px!important;max-width:100%;box-sizing:border-box}section[aria-label].vh-framed[style*="double"]>div:nth-of-type(2){flex-direction:column!important;align-items:flex-start!important;gap:4px!important}#apps a[aria-label].vh-framed>div:last-child{padding-left:4px;padding-right:4px}.vh-back.vh-framed{padding:8px 22px!important}#apps h3.vh-framed{padding:14px 34px!important}#apps h2.vh-framed{padding:14px 34px!important}@keyframes vhdlt{0%,100%{text-shadow:0 0 6px currentColor,0 0 14px currentColor}50%{text-shadow:0 0 10px currentColor,0 0 26px currentColor,0 0 40px currentColor}}.vh-dlt{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:30px;line-height:1.1;text-decoration:none;animation:vhdlt 1.6s ease-in-out infinite;transition:translate .15s}.vh-dlt:hover,.vh-dlt:focus-visible{text-decoration:underline;translate:3px 0}@media (prefers-reduced-motion: reduce){.vh-dlt{animation:none;text-shadow:0 0 8px currentColor,0 0 18px currentColor}}.vh-dlgf{border-color:transparent!important;box-shadow:none!important;background:transparent!important;isolation:isolate}.vh-dlgf{z-index:1;scrollbar-width:none}.vh-dlgf::-webkit-scrollbar{display:none}.vh-dlgf>div:first-of-type{position:relative}.vh-dframe{position:absolute;z-index:0;pointer-events:none;overflow:visible;transform-origin:0 0}.vh-x{background:none;border:none;padding:0 6px;margin-left:auto;cursor:pointer;font-family:'Pixelify Sans',monospace;font-weight:700;line-height:1;text-shadow:0 0 8px currentColor,0 0 18px currentColor,0 0 30px currentColor;transition:scale .15s}.vh-x:hover,.vh-x:focus-visible{scale:1.2}.vh-dlgf{padding:50px 58px 50px!important}.vh-dlgf>div:first-of-type{padding-right:64px}.vh-x{position:absolute!important;right:0;top:50%;translate:0 -50%}@media (max-width:600px){.vh-dlgf{padding:40px 30px 44px!important}.vh-dlgf>div:first-of-type{padding-right:48px}}.vh-barf{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:350;pointer-events:none;image-rendering:pixelated}.vh-bow,.vh-spew{display:none!important}.vh-ldrip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;image-rendering:pixelated;filter:none}.vh-clipped{border:none!important}.vh-drip{position:absolute!important;z-index:0!important;pointer-events:none;image-rendering:pixelated}#apps a[aria-label] .vh-btn.vh-plain{background:none!important;border:none!important;box-shadow:none!important;padding:4px 0!important;font-size:15px!important;white-space:nowrap!important;text-shadow:0 0 6px currentColor,0 0 14px currentColor}#apps a[aria-label] .vh-btn.vh-plain:hover{transform:translate(3px,0)}#apps a[aria-label]>h3{display:none!important}#apps a[aria-label]>div:first-of-type span{text-align:center;color:#000!important;text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff!important}#apps a[aria-label]>:not(div:first-of-type):not(.vh-frame){display:none!important}#apps a[aria-label].vh-framed{display:block!important;padding:0!important}#apps a[aria-label]>div:first-of-type{height:150px!important;border:none!important}#apps div.vh-framed[style*="dashed"]{padding:14px!important;border-width:3px!important;justify-content:center!important;height:156px;box-sizing:border-box}#apps div[style*="repeat(4"]{align-items:center!important}#apps div[style*="dashed"] p:last-of-type{display:none!important}#apps div[style*="repeat(4"]{align-items:stretch}#apps.vh-framed,#apps a[aria-label].vh-framed,#apps div.vh-framed[style*="dashed"]{transform:none!important}#apps section[aria-label][style*="double"]{border:none!important;background:none!important;box-shadow:none!important;transform:none!important;padding:0!important;gap:18px!important;width:324px!important}#apps section[aria-label][style*="double"]:focus-visible{outline:3px dashed #fff;outline-offset:6px}section[role=button]:focus-visible{outline:3px dashed #fff;outline-offset:6px}#apps .vh-tile{display:block;padding:0!important}#apps .vh-tile>div{height:150px!important;border:none!important}#apps .vh-tile span{text-align:center;color:#000!important;text-shadow:2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff!important}#apps section[aria-label][style*="double"]>p{color:#fff!important;padding:0 6px;text-shadow:3px 0 0 #000,-3px 0 0 #000,0 3px 0 #000,0 -3px 0 #000,3px 3px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,0 0 10px #000!important}.vh-tile>div{border:none!important}#apps .vh-btn.vh-framed{padding:8px 14px!important;white-space:nowrap}#apps.vh-framed{padding:38px 24px 72px!important}#apps a[aria-label] .vh-btn.vh-plain{font-size:17px!important;grid-column:1 / -1;justify-self:center!important}#apps a[aria-label].vh-framed{padding:26px 34px 28px 28px!important}#apps div[style*="flex-wrap: wrap; justify-content: center"]{gap:34px!important}#apps div[style*="flex-direction: column; gap: 26px"]{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 18px!important}#apps a[aria-label]>div:first-of-type{height:108px!important}#apps a[aria-label].vh-framed{padding:0!important}#apps div.vh-framed[style*="dashed"]{flex-direction:column;text-align:center;gap:6px!important;min-height:0;padding:10px!important;height:108px!important}#apps a[aria-label].vh-framed{align-self:center}#apps div[style*="dashed"] p{font-size:18px!important}#apps section[aria-label].vh-framed[style*="double"]{padding:28px 24px 30px!important;width:100%!important}#apps h3.vh-framed{padding:6px 14px!important}.vh-back.vh-framed{padding:6px 14px!important}#apps section[aria-label][style*="double"]{width:100%!important}#apps .vh-tile>div{height:120px!important}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; background-color: #000000; background-image: linear-gradient(#1c1c22 2px, transparent 2px), linear-gradient(90deg, #1c1c22 2px, transparent 2px); background-size: 46px 46px; background-position: center top; font-family: VT323, monospace; color: #ffffff">
+<div style="position: relative; width: 390px; margin: 0 auto; zoom: {{pageZoom}}; box-sizing: border-box; padding: 18px 18px 50px; display: flex; flex-direction: column; align-items: center; gap: 26px">
+<nav aria-label="Back" style="align-self: stretch; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px">
+<a href="index.html" class="vh-wm" aria-label="vanir.heim home" style="font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 40px; line-height: 1; text-decoration: none; text-shadow: 3px 3px 0 #ff00ff, 5px 5px 0 #0000ff"><span class="vh-wl" style="animation-delay: -0.00s; color: #ff3b3b">v</span><span class="vh-wl" style="animation-delay: -0.22s; color: #ff9f1c">a</span><span class="vh-wl" style="animation-delay: -0.44s; color: #ffff00">n</span><span class="vh-wl" style="animation-delay: -0.66s; color: #3bff6b">i</span><span class="vh-wl" style="animation-delay: -0.88s; color: #3bd5ff">r</span><span class="vh-wl" style="animation-delay: -1.10s; color: #ffffff">.</span><span class="vh-wl" style="animation-delay: -1.32s; color: #b06bff">h</span><span class="vh-wl" style="animation-delay: -1.54s; color: #ff6bd5">e</span><span class="vh-wl" style="animation-delay: -1.76s; color: #ff3b3b">i</span><span class="vh-wl" style="animation-delay: -1.98s; color: #ffff00">m</span></a>
+<a href="index.html" class="vh-glow vh-back" style="font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 22px; color: #00ffff; text-decoration: none"><span class="vh-arr" aria-hidden="true">&lt;</span><span class="vh-arr" aria-hidden="true" style="animation-delay: .15s">&lt;</span> back home</a>
+</nav>
+<h1 class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 40px; line-height: 1; color: #ff3b3b; text-align: center">MODS</h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; width: 100%">
+<section aria-label="FP Enhanced Mode" role="button" tabindex="0" aria-haspopup="dialog" onClick="{{open.fpe}}" style="cursor: pointer; width: 100%; box-sizing: border-box; background: #000; border: 4px double #ff3b3b; padding: 14px; transform: rotate(-2deg); box-shadow: 0 0 22px #ff3b3b88, 6px 6px 0 #ff3b3b; display: flex; flex-direction: column; gap: 10px">
+<div class="vh-tile"><div role="img" aria-label="FP Enhanced Mode title screen" style="height: 120px; border: 2px inset #fff; background: #000 url(media/fpe-title.jpg) center / cover no-repeat"></div></div>
+<p style="margin: 0; font-size: 27px; line-height: 1.05; color: #ffffff; flex: 1; text-align: center">a Planet Coaster 2 mod: walk your park in first person without getting thrown out.</p>
+</section>
+</div>
+</div>
+<sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
+<div data-nopull onClick="{{dlg.close}}" style="position: fixed; inset: 0; z-index: 450; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 0; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="vh-dlg-t" onClick="{{dlg.stop}}" style="position: relative; width: 100%; max-width: 100%; max-height: 100vh; height: 100vh; overflow-y: auto; box-sizing: border-box; background: #000; border: 4px double {{dlg.color}}; box-shadow: 0 0 30px {{dlg.glow}}, 10px 10px 0 {{dlg.color}}; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; animation: vhpop .28s cubic-bezier(.2,.9,.25,1.25)">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
+<h2 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h2>
+<span style="font-family: Silkscreen, monospace; font-size: 13px; color: #000; background: #3bff6b; padding: 3px 8px; border: 2px solid #fff">{{dlg.ver}}</span>
+<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="position: relative; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
+<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
+</sc-if>
+<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
+<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline controls aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
+</sc-if>
+<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
+</sc-if>
+<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-btn" style="position: absolute; left: 8px; top: 50%; margin-top: -22px; background: {{dlg.color}}; padding: 6px 10px">&lt;</button>
+<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-btn" style="position: absolute; right: 8px; top: 50%; margin-top: -22px; background: {{dlg.color}}; padding: 6px 10px">&gt;</button>
+</sc-if>
+</div>
+<sc-if value="{{dlg.hasCap}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 19px; line-height: 1.05; color: #ccffcc">{{dlg.cap}} <span style="color: #888">({{dlg.pos}})</span></p>
+</sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
+<button type="button" aria-label="{{t.label}}" onClick="{{t.go}}" style="padding: 0; width: 84px; height: 56px; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"></button>
+</sc-for>
+</div>
+<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
+<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
+<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
+<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
+<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
+</sc-for>
+</ul>
+<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
+</sc-if>
+<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
+<a href="{{dlg.repo}}" target="_blank" rel="noopener" style="font-size: 18px">read more on GitHub &gt;&gt;</a>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 400; pointer-events: none; background-image: linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px); background-size: 3px 3px"></div>
+</div>
+</x-dc>
+</template>
+<script type="text/x-dc" data-variant="desk">
+
+const SUITE = {"fpe": {"key": "fpe", "name": "FP Enhanced Mode", "mark": "FP+", "cardImg": "media/fpe-title.jpg", "color": "#ff3b3b", "repo": "fp-enhanced-pc2", "ver": "v1.0", "tag": "v1.0", "short": "a Planet Coaster 2 mod: walk your park in first person without getting thrown out.", "media": [["media/fpe-title.jpg", "Enhanced First Person Mode for Planet Coaster 2"]], "lede": "Walk your park in first person without getting thrown out. Right-click no longer exits, Esc leaves the camera where you are standing, movement is faster with better jumping, and you can open and close animated doors. Made for story-driven and walkthrough parks.", "feats": ["Stay in first person: right-click no longer exits; double right-click is a safety exit", "Leave where you stand: Esc keeps the overview camera at your spot", "Better movement: faster walking and running, higher jumps, jump across gaps and off paths and stairs", "Doors: look at an animated door and click to open or close it; trigger-only doors show as Locked for scripted moments", "Works with the game’s own event sequencers and ride boarding", "You can still close the end-of-day park report while in first person"], "needsLabel": "needs", "needs": "Planet Coaster 2 with ACSE and ForgeUtils (both on Nexus Mods). Tested on game version 1.13.2.", "links": [{"label": "GET IT ON NEXUS MODS", "href": "https://www.nexusmods.com/planetcoaster2/mods/89"}], "note": ""}};
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { pz: 1, open: null, pic: 0, rel: {} };
+this.setCloseBtn = (el) => { this.closeBtn = el; };
+this.openers = {}; Object.keys(SUITE).forEach((k) => { this.openers[k] = () => this.openApp(k); });
+this.closeDlg = () => { if (!this.state.open) return; const k = this.state.open; this.setState({ open: null }); setTimeout(() => { const b = document.querySelector('section[aria-label="' + SUITE[k].name + '"] .vh-btn'); if (b) b.focus(); }, 0); };
+this.stopDlg = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+this.prevPic = () => { const n = SUITE[this.state.open].media.length; this.setState({ pic: (this.state.pic + n - 1) % n }); };
+this.nextPic = () => { const n = SUITE[this.state.open].media.length; this.setState({ pic: (this.state.pic + 1) % n }); };
+}
+openApp(k) { if (this.state.open === k) return; this.setState({ open: k, pic: 0 }); setTimeout(() => { if (this.closeBtn) this.closeBtn.focus(); }, 30); }
+loadReleases() {
+// the newest release of each app, straight from GitHub, so the buttons follow every new version with no edits here
+Object.keys(SUITE).forEach((k) => {
+if (!SUITE[k].repo) return;
+fetch('https://api.github.com/repos/vanir-hiem/' + SUITE[k].repo + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+.then((r) => (r.ok ? r.json() : null)).then((j) => {
+if (!j || !j.tag_name) return;
+const files = (j.assets || []).filter((a) => !/\.sha256$|\.blockmap$|\.yml$/i.test(a.name)).map((a) => {
+const os = /\.exe$/i.test(a.name) ? 'WINDOWS' : /\.dmg$/i.test(a.name) ? 'MAC' : /\.(tar\.gz|tgz|zip)$/i.test(a.name) ? (/\.zip$/i.test(a.name) ? 'ZIP' : 'TAR.GZ') : 'FILE';
+return { href: a.browser_download_url, os, mb: Math.max(1, Math.round(a.size / 1048576)) }; });
+this.setState((st) => ({ rel: Object.assign({}, st.rel, { [k]: { tag: j.tag_name, files } }) }));
+}).catch(() => {});
+});
+}
+startPull() {
+// magnetic pull, same rule as Burrow UI: what is within reach leans toward the pointer, the closest most; whole-pixel moves only
+const PULL = 'a, button:not([aria-label="Poke my character"]):not([aria-label="Click to enter"]), h1, h2, h3, #tv, section[aria-label]:not([aria-label="My character"]), [data-pull]', CARD = '#tv, #apps a, section[aria-label], [data-card]';
+const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+let px = -1e4, py = -1e4, raf = 0, near = new Set();
+const drop = (e) => { e.classList.remove('vh-near'); e.style.removeProperty('translate'); };
+const pull = () => {
+raf = 0; const next = new Set();
+if (!reduce.matches && !(this.state && this.state.phase && this.state.phase !== 'done' && this.state.phase !== 'reveal')) {
+const els = [...document.querySelectorAll(PULL)].filter((e) => e.offsetParent && e.parentElement && !e.parentElement.closest(CARD) && !e.matches('[role="dialog"], [data-nopull]'));
+const rects = els.map((e) => e.getBoundingClientRect());
+els.forEach((e, i) => {
+const r = rects[i], big = e.matches(CARD) || r.width > 220, reach = big ? 24 : 46, most = big ? 4 : 7;
+const d = Math.hypot(Math.max(r.left - px, 0, px - r.right), Math.max(r.top - py, 0, py - r.bottom));
+if (d > reach || r.width > window.innerWidth * 0.9) return;
+const k = most * (1 - d / reach);
+const x = Math.round((px - (r.left + r.width / 2)) / (r.width / 2 + reach) * k), y = Math.round((py - (r.top + r.height / 2)) / (r.height / 2 + reach) * k);
+e.classList.add('vh-pull', 'vh-near'); if (x || y) e.style.translate = x + 'px ' + y + 'px'; else e.style.removeProperty('translate'); next.add(e);
+});
+}
+near.forEach((e) => { if (!next.has(e)) drop(e); }); near = next;
+};
+const queue = () => { if (!raf) raf = requestAnimationFrame(pull); };
+this.onPull = (e) => { px = e.clientX; py = e.clientY; queue(); };
+this.onPullOut = () => { px = py = -1e4; queue(); };
+window.addEventListener('pointermove', this.onPull, { passive: true }); document.documentElement.addEventListener('pointerleave', this.onPullOut);
+}
+startCursor() {
+if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches || this.curOff) return;
+const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true');
+c.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483647';
+document.body.appendChild(c);
+const st = document.createElement('style'); st.textContent = 'html,body,body *{cursor:none !important}'; document.head.appendChild(st);
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A = ['X...........', 'XX..........', 'XWX.........', 'XWWX........', 'XWWWX.......', 'XWWWWX......', 'XWWWWWX.....', 'XWWWWWWX....', 'XWWWWWWWX...', 'XWWWWWWWWX..', 'XWWWWWXXXXX.', 'XWWXWWX.....', 'XWX.XWWX....', 'XX..XWWX....', 'X....XWWX...', '.....XWWX...', '......XX....'];
+const P = 3; let mx = -99, my = -99, on = false, trail = [], hue = 0;
+const mv = (e) => { const nx = e.clientX, ny = e.clientY;
+if (on && !still) { const d = Math.hypot(nx - mx, ny - my), n = Math.min(8, Math.ceil(d / 9));
+for (let i = 0; i < n; i++) { hue = (hue + 9) % 360; trail.push({ x: mx + (nx - mx) * i / n + (Math.random() - 0.5) * 8, y: my + (ny - my) * i / n + (Math.random() - 0.5) * 8, t: performance.now(), h: hue, s: Math.random() < 0.4 ? 6 : 3 }); } }
+mx = nx; my = ny; on = true; };
+const out = () => { on = false; };
+window.addEventListener('pointermove', mv, { passive: true }); document.documentElement.addEventListener('mouseleave', out);
+const draw = (now) => {
+if (c.width !== window.innerWidth || c.height !== window.innerHeight) { c.width = window.innerWidth; c.height = window.innerHeight; }
+const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+trail = trail.filter((p) => now - p.t < 650);
+for (const p of trail) { const k = (now - p.t) / 650; g.globalAlpha = 1 - k; g.fillStyle = 'hsl(' + p.h + ',100%,60%)'; g.fillRect(Math.round(p.x / 3) * 3, Math.round((p.y + k * 18) / 3) * 3, p.s, p.s); }
+g.globalAlpha = 1;
+if (on) for (let y = 0; y < A.length; y++) for (let x = 0; x < A[y].length; x++) { const ch = A[y][x]; if (ch === '.') continue;
+g.fillStyle = ch === 'W' ? '#0a0010' : 'hsl(' + ((still ? 0 : now / 4) + (x + y) * 24) % 360 + ',100%,60%)'; g.fillRect(mx + x * P, my + y * P, P, P); }
+this.curRaf = requestAnimationFrame(draw); };
+this.curRaf = requestAnimationFrame(draw);
+this.curOff = () => { cancelAnimationFrame(this.curRaf); window.removeEventListener('pointermove', mv); document.documentElement.removeEventListener('mouseleave', out); c.remove(); st.remove(); this.curOff = null; };
+}
+startFrames() {
+// curved, irregular, pixel-stepped frames: each panel is redrawn as an SVG outline (fill, border ring, glow, hard shadow) that follows its size
+const SEL = '#apps, #apps h2, #apps a[aria-label], section[aria-label][style*="double"]:not(#apps *), #apps section[aria-label] .vh-tile, #apps div[style*="dashed"], #apps .vh-btn, section[aria-label][style*="double"] .vh-btn, #apps .vh-back, #apps h3[style*="border"]';
+const CLIP = 'section[aria-label][style*="double"]:not(#apps *) .vh-tile > div';
+const TILE = '#apps a[aria-label], #apps div[style*="dashed"], #apps .vh-tile';
+if (!this.cardKeys) { this.cardKeys = (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('section[role="button"]')) { e.preventDefault(); t.click(); } }; document.addEventListener('keydown', this.cardKeys); }
+const NS = 'http://www.w3.org/2000/svg', seen = new Map();
+const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const rngOf = (seed) => () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const shadows = (str) => { const out = []; (str || '').split(/,(?![^(]*\))/).forEach((p) => { const c = (p.match(/rgba?\([^)]*\)|#[0-9a-f]+/i) || [])[0]; const n = p.replace(/rgba?\([^)]*\)/, '').trim().split(/\s+/).map(parseFloat); if (c && n.length >= 3) out.push({ c, x: n[0], y: n[1], b: n[2] }); }); return out; };
+const outline = (w, h, P, seed, kind, A, time, ring) => {
+time = time || 0;
+// a clean, irregular, mirror-like blob: a rounded rect (different radius per corner) whose edge swells in and out in a few slow waves
+// measured along the outline, kept inside the element's own box, then stepped onto a pixel grid
+const R = rngOf(seed), mn = Math.min(w, h); A = Math.min(A, mn * 0.14);
+const rr = kind === 'dlg' ? [0.03, 0.07] : kind === 'box' ? [0.1, 0.22] : kind === 'pill' ? [0.42, 0.5] : kind === 'clip' ? [0.12, 0.3] : [0.12, 0.3];
+const I = A / 2, x0 = I, y0 = I, x1 = w - I, y1 = h - I, bw = x1 - x0, bh = y1 - y0, bm = Math.min(bw, bh);
+const r = [0, 1, 2, 3].map(() => Math.min(bm / 2, bm * (rr[0] + R() * (rr[1] - rr[0])) + (kind === 'box' ? 30 : 0)));
+const segs = [], arc = (cx, cy, rad, a0) => segs.push({ arc: 1, cx, cy, rad, a0, len: rad * Math.PI / 2 }), line = (ax, ay, bx, by) => segs.push({ ax, ay, bx, by, len: Math.hypot(bx - ax, by - ay) });
+line(x0 + r[0], y0, x1 - r[1], y0); arc(x1 - r[1], y0 + r[1], r[1], -Math.PI / 2);
+line(x1, y0 + r[1], x1, y1 - r[2]); arc(x1 - r[2], y1 - r[2], r[2], 0);
+line(x1 - r[2], y1, x0 + r[3], y1); arc(x0 + r[3], y1 - r[3], r[3], Math.PI / 2);
+line(x0, y1 - r[3], x0, y0 + r[0]); arc(x0 + r[0], y0 + r[0], r[0], Math.PI);
+const L = segs.reduce((t, g) => t + g.len, 0);
+const waves = (kind === 'pill' ? [2, 3] : kind === 'box' ? [2, 3, 4, 5, 6] : [2, 3, 4, 5]).map((k, j) => ({ k, p: R() * Math.PI * 2, a: (0.6 + R() * 0.8) / Math.sqrt(j + 1), s: (R() < 0.5 ? -1 : 1) * (0.25 + R() * 0.45) / k }));
+const amp = waves.reduce((t, q) => t + q.a, 0);
+const fine = kind === 'pill' || kind === 'clip' ? [] : (kind === 'box' ? [170, 120, 85] : [120, 80]).map((len, j) => ({ k: Math.max(7, Math.round(L / len) + j), p: R() * Math.PI * 2, a: 1 / (j + 1), s: (R() < 0.5 ? -1 : 1) * (0.6 + R() * 0.6) / Math.max(7, Math.round(L / len)) })), famp = fine.reduce((t, q) => t + q.a, 0) || 1, mix = fine.length ? 0.45 : 0;
+const soft = (x) => x / Math.sqrt(1 + x * x);
+const poly = [], n = Math.max(80, Math.ceil(L / 3));
+for (let i = 0; i < n; i++) {
+let d = i / n * L, g = segs[0]; for (const q of segs) { if (d <= q.len) { g = q; break; } d -= q.len; }
+let x, y, nx, ny;
+if (g.arc) { const t = g.a0 + (g.rad ? d / g.rad : 0); nx = Math.cos(t); ny = Math.sin(t); x = g.cx + g.rad * nx; y = g.cy + g.rad * ny; }
+else { const f = g.len ? d / g.len : 0; x = g.ax + (g.bx - g.ax) * f; y = g.ay + (g.by - g.ay) * f; nx = (g.by - g.ay) / (g.len || 1); ny = -(g.bx - g.ax) / (g.len || 1); }
+let v = 0; waves.forEach((q) => { v += q.a * Math.sin(q.k * 2 * Math.PI * i / n + q.p + q.s * time * q.k); });
+v = soft(2.2 * v / amp) / soft(2.2); let f = 0; fine.forEach((q) => { f += q.a * Math.sin(q.k * 2 * Math.PI * i / n + q.p + q.s * time * q.k); }); v = v * (1 - mix) + mix * f / famp;
+poly.push([x + nx * v * I, y + ny * v * I]);
+}
+if (!P) return poly;
+return raster(poly, w, h, P, ring || 0); };
+const raster = (poly, w, h, P, k) => {
+// fill the smooth outline onto a pixel grid (row scans, even-odd), peel a ring of exactly k pixels, trace both edges into stepped paths
+const cols = Math.ceil(w / P), rows = Math.ceil(h / P), M = new Uint8Array(cols * rows);
+for (let r = 0; r < rows; r++) { const yc = (r + 0.5) * P, xs = [];
+for (let i = 0; i < poly.length; i++) { const p = poly[i], q = poly[(i + 1) % poly.length]; if ((p[1] <= yc) !== (q[1] <= yc)) xs.push(p[0] + (q[0] - p[0]) * (yc - p[1]) / (q[1] - p[1])); }
+xs.sort((u, v) => u - v);
+for (let i = 0; i + 1 < xs.length; i += 2) { const c0 = Math.max(0, Math.ceil(xs[i] / P - 0.5)), c1 = Math.min(cols - 1, Math.floor(xs[i + 1] / P - 0.5)); for (let c = c0; c <= c1; c++) M[r * cols + c] = 1; } }
+const at = (m, c, r) => c >= 0 && r >= 0 && c < cols && r < rows && m[r * cols + c] === 1;
+let E = null;
+if (k > 0) { E = new Uint8Array(cols * rows); const off = []; for (let dy = -k; dy <= k; dy++) for (let dx = -k; dx <= k; dx++) if (dx * dx + dy * dy <= k * k + k) off.push([dx, dy]);
+for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (!M[r * cols + c]) continue; let ok = 1; for (const [dx, dy] of off) if (!at(M, c + dx, r + dy)) { ok = 0; break; } E[r * cols + c] = ok; } }
+const trace = (m) => {
+const nx = new Map(), key = (x, y) => x * 65536 + y, add = (x0, y0, x1, y1) => { const kk = key(x0, y0); if (!nx.has(kk)) nx.set(kk, []); nx.get(kk).push([x1, y1]); };
+for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (!m[r * cols + c]) continue;
+if (!at(m, c, r - 1)) add(c, r, c + 1, r); if (!at(m, c + 1, r)) add(c + 1, r, c + 1, r + 1); if (!at(m, c, r + 1)) add(c + 1, r + 1, c, r + 1); if (!at(m, c - 1, r)) add(c, r + 1, c, r); }
+const loops = [];
+for (const [kk] of nx) { while (nx.get(kk) && nx.get(kk).length) { let x = Math.floor(kk / 65536), y = kk % 65536; const sx = x, sy = y, pts = [[x, y]]; let guard = 0;
+do { const list = nx.get(key(x, y)); if (!list || !list.length) break; const [x1, y1] = list.pop(); x = x1; y = y1; pts.push([x, y]); } while ((x !== sx || y !== sy) && ++guard < 100000);
+const out = []; for (let i = 0; i < pts.length - 1; i++) { const p = pts[i], q = pts[(i + pts.length - 2) % (pts.length - 1)], n2 = pts[i + 1]; if ((p[0] - q[0]) * (n2[1] - p[1]) - (p[1] - q[1]) * (n2[0] - p[0]) !== 0) out.push(p); }
+if (out.length > 2) loops.push(out); } }
+return loops; };
+const path = (loops, ox, oy) => loops.map((l) => 'M' + l.map((p) => (p[0] * P + (ox || 0)) + ' ' + (p[1] * P + (oy || 0))).join('L') + 'Z').join('');
+const outer = trace(M), inner = E ? trace(E) : [];
+const bot = new Int16Array(cols).fill(-1); for (let c = 0; c < cols; c++) for (let r = rows - 1; r >= 0; r--) if (M[r * cols + c]) { bot[c] = r + 1; break; }
+return { bot, d: (ox, oy) => path(outer, ox, oy), in: (ox, oy) => path(inner, ox, oy), ring: path(outer) + path(inner) }; };
+const fit = (box) => { box.querySelectorAll('span').forEach((t) => { if (!t.textContent.trim()) return; const rg = document.createRange(); rg.selectNodeContents(t); let fs = Math.round(Math.min(54, box.clientHeight * 0.4)); t.style.fontSize = fs + 'px'; while (fs > 12 && rg.getBoundingClientRect().width > box.clientWidth - 28) { fs -= 2; t.style.fontSize = fs + 'px'; } }); };
+const draw = (el, force) => {
+const s = seen.get(el); if (!s) return; const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return; if (!force && s.w === w && s.h === h) return; s.w = w; s.h = h;
+if (s.clip) { const o = s.o, cp = outline(w, h, o.P, o.seed, 'clip', o.A); el.style.clipPath = "path('" + cp.d() + "')"; fit(el); return; }
+const o = s.o, pad = 70, sh = outline(w, h, o.P, o.seed, o.kind, o.A, s.t, o.dash || !o.bw ? 0 : Math.max(1, Math.round(o.bw / o.P))), d = sh.d();
+const svg = s.svg; svg.setAttribute('width', w + pad * 2); svg.setAttribute('height', h + pad * 2); svg.setAttribute('viewBox', (-pad) + ' ' + (-pad) + ' ' + (w + pad * 2) + ' ' + (h + pad * 2));
+svg.style.left = (-o.bl - pad) + 'px'; svg.style.top = (-o.bt - pad) + 'px';
+const id = 'vhf' + o.seed;
+svg.innerHTML = (o.hard ? '<path d="' + d + '" transform="translate(' + o.hard.x + ' ' + o.hard.y + ')" fill="' + o.hard.c + '"/>' : '')
++ '<path d="' + d + '" fill="' + (o.fill || 'none') + '"/>'
++ (o.dash ? '<defs><clipPath id="' + id + '"><path d="' + d + '"/></clipPath></defs><g clip-path="url(#' + id + ')"><path d="' + d + '" fill="none" stroke="' + o.ring + '" stroke-width="' + (o.bw * 2) + '" stroke-dasharray="' + o.P * 3 + ' ' + o.P * 2 + '"/></g>'
+: o.bw ? '<path d="' + sh.ring + '" fill="' + o.ring + '" fill-rule="evenodd"/>' : '');
+if (o.canvas) { s.bot = sh.bot; s.P = o.P; }
+if (o.canvas) o.canvas.style.clipPath = "path('" + sh.d(-o.bl, -o.bt) + "')";
+if (o.pic) { o.pic.style.clipPath = "path('" + sh.in(-(o.bl + o.pic.offsetLeft), -(o.bt + o.pic.offsetTop)) + "')"; if (!force) fit(o.pic); }
+};
+const drips = (el, st) => {
+// pixel drips: paint gathers at the blob's bottom edge, stretches into a hanging drop, lets go, falls with gravity and splats
+const cv = document.createElement('canvas'); cv.className = 'vh-drip'; cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv);
+const g = cv.getContext('2d'), flow = st.o.canvas, list = [], bits = [], FALL = 40; let last = 0, next = 0, fg = null;
+const pick = (x, y) => { try { if (!flow || !flow.width) return '#ff00ff'; if (!fg) fg = flow.getContext('2d'); const fx = Math.max(0, Math.min(flow.width - 1, Math.floor((x - st.o.bl) / flow.clientWidth * flow.width))), fy = Math.max(0, Math.min(flow.height - 1, Math.floor((y - st.o.bt) / flow.clientHeight * flow.height))); const d = fg.getImageData(fx, fy, 1, 1).data; return 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')'; } catch (e) { return '#ff00ff'; } };
+const tick = (ts) => {
+if (!el.isConnected) return; this.dripRaf = requestAnimationFrame(tick);
+if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
+const P = st.P || 5, bot = st.bot; if (!bot) return; const cols = bot.length, H = Math.max(...bot) + FALL + 8;
+if (cv.width !== cols || cv.height !== H) { cv.width = cols; cv.height = H; cv.style.width = cols * P + 'px'; cv.style.height = H * P + 'px'; cv.style.left = (-st.o.bl) + 'px'; cv.style.top = (-st.o.bt) + 'px'; }
+if (ts > next && list.filter((d) => d.s === 0).length < 5) { next = ts + 500 + Math.random() * 1100; let c = 0; for (let k = 0; k < 12; k++) { c = 4 + Math.floor(Math.random() * (cols - 8)); if (bot[c] > 0 && bot[c] >= bot[c - 1] - 1 && bot[c] >= bot[c + 1] - 1) break; } if (bot[c] > 0) list.push({ c, s: 0, len: 0, max: 3 + Math.random() * 6, sp: 2 + Math.random() * 3, w: Math.random() < 0.5 ? 1 : 2, col: pick(c * P, (bot[c] - 3) * P) }); }
+g.clearRect(0, 0, cv.width, cv.height);
+for (let i = list.length - 1; i >= 0; i--) { const d = list[i], b = bot[d.c]; if (b < 0) { list.splice(i, 1); continue; } g.fillStyle = d.col;
+// viscous: slow swelling, a sticky thread that stretches with the falling drop, drag limits the fall, slow pull-back, a puddle that spreads and fades
+if (d.s === 0) { d.len += d.sp * 0.45 * dt * (0.5 + d.len / d.max); const L = Math.floor(d.len), fat = d.len > d.max * 0.5;
+g.fillRect(d.c - 1, b, d.w + 2, 1); g.fillRect(d.c, b, d.w, L); if (L >= 2) g.fillRect(d.c - (fat ? 1 : 0), b + L - (fat ? 2 : 1), d.w + (fat ? 2 : 0), fat ? 3 : 2);
+if (d.len >= d.max) { d.s = 1; d.y = b + L; d.vy = 0.5; d.neck = L; d.thread = 1; } }
+else if (d.s === 1) { d.vy += (60 - 2.6 * d.vy) * dt; d.y += d.vy * dt; const y = Math.floor(d.y);
+if (d.thread && d.y - b > d.neck + 12 + d.max) d.thread = 0;
+if (d.thread) { g.fillRect(d.c, b, 1, Math.max(0, y - b)); d.back = d.neck; }
+else { d.back = Math.max(0, d.back - 7 * dt); const B = Math.floor(d.back); if (B > 0) { g.fillRect(d.c, b, 1, B); g.fillRect(d.c, b, d.w, Math.min(B, 2)); } }
+const fade = Math.max(0, Math.min(1, (b + FALL - d.y) / (FALL * 0.45))); g.globalAlpha = fade; g.fillRect(d.c - 1, y - 1, d.w + 2, 3); g.fillRect(d.c, y + 2, d.w, 1); g.fillRect(d.c, y - 2, d.w, 1); g.globalAlpha = 1;
+if (fade <= 0) list.splice(i, 1); } }
+for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.t -= dt; if (p.t <= 0) { bits.splice(i, 1); continue; } const sp = Math.min(4, Math.floor((1.6 - p.t) * 6)); g.globalAlpha = Math.min(1, p.t * 1.4); g.fillStyle = p.col; g.fillRect(p.x - 1 - sp, p.y, p.w + sp * 2, 1); if (sp < 3) g.fillRect(p.x - 1, p.y - 1, p.w, 1); g.globalAlpha = 1; }
+};
+this.dripRaf = requestAnimationFrame(tick); };
+const live = new Set();
+if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
+const ro = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => draw(e.target))) : null;
+const scan = () => {
+document.querySelectorAll('#apps a[aria-label] .vh-btn').forEach((b) => { if (b.classList.contains('vh-plain')) return; b.style.color = getComputedStyle(b).backgroundColor; b.classList.add('vh-plain'); });
+document.querySelectorAll(SEL).forEach((el, i) => {
+if (seen.has(el) || el.classList.contains('vh-plain')) return;
+const cs = getComputedStyle(el), sh = shadows(cs.boxShadow), box = el.id === 'apps';
+const btn = el.classList.contains('vh-btn') || el.classList.contains('vh-back'), card = !box && !btn && el.tagName !== 'H2' && el.tagName !== 'H3';
+const o = { P: box ? 5 : btn ? 3 : 3, kind: box ? 'box' : btn ? 'pill' : 'card', A: box ? (el.offsetWidth < 500 ? 24 : 62) : btn ? 6 : (card && el.closest('#apps') && !el.closest('section[aria-label]')) ? 18 : card ? 26 : 16, seed: hash((el.getAttribute('aria-label') || el.id || el.textContent.slice(0, 24)) + i), bl: parseFloat(cs.borderLeftWidth) || 0, bt: parseFloat(cs.borderTopWidth) || 0,
+ring: box ? '#d8d8d8' : cs.borderTopColor, bw: box ? 0 : btn ? 3 : el.tagName === 'H2' ? 8 : card ? 6 : Math.max(4, parseFloat(cs.borderTopWidth) || 4), dash: false, locked: cs.borderTopStyle === 'dashed',
+fill: box ? null : cs.borderTopStyle === 'dashed' ? '#000' : (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' ? cs.backgroundColor : null),
+hard: sh.find((x) => !x.b && (x.x || x.y)), glow: sh.find((x) => x.b > 0), canvas: box ? el.querySelector('canvas.vh-flow') : null };
+if (box || el.tagName === 'H2' || (el.closest('#apps') && !el.closest('section[aria-label]') && !btn)) o.hard = null;
+if (el.tagName === 'H3' && el.closest('#apps')) { o.bw = 8; o.A = 16; o.hard = null; }
+const tile = el.classList.contains('vh-tile') || (el.matches('#apps a[aria-label], #apps div[style*="dashed"]') && !el.closest('section[aria-label]'));
+if (tile) { o.ring = '#000'; o.bw = 6; o.A = 18; o.hard = null; o.glow = null; o.fill = el.tagName === 'DIV' && !el.classList.contains('vh-tile') ? '#26262e' : null; o.pic = el.tagName === 'A' || el.classList.contains('vh-tile') ? el.querySelector(':scope > div') : null; }
+const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'vh-frame'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('shape-rendering', 'crispEdges');
+if (o.glow) svg.style.filter = 'drop-shadow(0 0 ' + Math.round(o.glow.b * 0.7) + 'px ' + o.glow.c + ')';
+el.classList.add('vh-framed'); el.insertBefore(svg, o.canvas ? o.canvas.nextSibling : el.firstChild);
+const st = { o, svg, w: 0, h: 0, t: 0 }; seen.set(el, st); draw(el); if (ro) ro.observe(el);
+if (box && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) drips(el, st);
+if (box || el.tagName === 'H2' || (el.tagName === 'H3' && el.closest('#apps')) || tile || el.matches('section[aria-label][style*="double"]')) live.add(el);
+});
+document.querySelectorAll(CLIP).forEach((el, i) => { if (seen.has(el)) return; el.classList.add('vh-clipped'); seen.set(el, { o: { P: 3, A: 9, seed: hash('clip' + ((el.closest('section[aria-label]') || el.parentNode).getAttribute('aria-label') || '') + i) }, clip: 1, w: 0, h: 0 }); draw(el); if (ro) ro.observe(el); });
+seen.forEach((s, el) => { if (!el.isConnected) { if (ro) ro.unobserve(el); seen.delete(el); } });
+};
+let q = 0; const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; scan(); }); };
+this.frameMo = new MutationObserver(later); this.frameMo.observe(document.body, { childList: true, subtree: true });
+scan(); setTimeout(scan, 400);
+
+// the logo drips too: paint gathers under each letter (glyph shape measured once), hangs, stretches a sticky thread and falls, following the letters' wave
+const logoDrips = () => {
+if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const wm = document.querySelector('.vh-wm'); if (!wm || wm.dataset.drip) return; wm.dataset.drip = '1';
+if (getComputedStyle(wm).position === 'static') wm.style.position = 'relative';
+const cv = document.createElement('canvas'); cv.className = 'vh-ldrip'; cv.setAttribute('aria-hidden', 'true'); wm.appendChild(cv);
+const g = cv.getContext('2d'), FALL = 36, list = []; let shapes = null, last = 0, next = 0, P = 4, stable = 0, lastTop = null;
+const measure = () => { const sp = [...wm.querySelectorAll('.vh-wl')]; if (!sp.length) return null; const cs = getComputedStyle(sp[0]); const fs = parseFloat(cs.fontSize) || 40; P = Math.max(2, Math.round(fs / 28));
+const oc = document.createElement('canvas'), x = oc.getContext('2d');
+return sp.map((el) => { const ch = el.textContent; x.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; const m = x.measureText(ch), asc = Math.ceil(m.fontBoundingBoxAscent || fs * 0.8), w = Math.ceil(m.width) + 4, h = asc + Math.ceil(m.fontBoundingBoxDescent || fs * 0.25);
+oc.width = w; oc.height = h; x.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; x.clearRect(0, 0, w, h); x.fillStyle = '#000'; x.fillText(ch, 0, asc);
+const d = x.getImageData(0, 0, w, h).data, cols = []; for (let c = 0; c + P <= w; c += P) { let b = -1; for (let yy = h - 1; yy >= 0 && b < 0; yy--) for (let k = 0; k < P; k++) if (d[(yy * w + c + k) * 4 + 3] > 128) { b = yy; break; } cols.push(b); }
+return { el, cols, col: getComputedStyle(el).color }; }); };
+const tick = (ts) => {
+if (!wm.isConnected) return; this.logoRaf = requestAnimationFrame(tick);
+if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
+if (!shapes) { shapes = measure(); if (!shapes) return; }
+const R = wm.getBoundingClientRect(); if (!R.width) return;
+const W = Math.ceil(R.width / P) + 2, H = Math.ceil(R.height / P) + FALL + 8;
+if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; cv.style.width = W * P + 'px'; cv.style.height = H * P + 'px'; }
+// edge under every letter this frame, in canvas cells
+const edge = shapes.map((s) => { const r = s.el.getBoundingClientRect(); const ox = (r.left - R.left) / P, oy = r.top - R.top; return s.cols.map((b, i) => b < 0 ? null : { c: Math.round(ox + i), b: Math.round((oy + b) / P) + 1 }); });
+const intro = document.querySelector('[role="dialog"][aria-label="Intro"]'); stable = !intro && lastTop !== null && Math.abs(R.top + scrollY - lastTop) < 1 ? stable + 1 : 0; lastTop = R.top + scrollY;
+if (stable > 30 && ts > next && list.filter((d) => d.s === 0).length < 5) { next = ts + 450 + Math.random() * 1000; for (let k = 0; k < 10; k++) { const li = Math.floor(Math.random() * shapes.length), e = edge[li], i = Math.floor(Math.random() * e.length); if (!e[i] || /^rgb\(255, 255, 255\)$/.test(shapes[li].col) && Math.random() < 0.7) continue; const lo = (j) => e[j] ? e[j].b : -1; if (lo(i) >= lo(i - 1) - 1 && lo(i) >= lo(i + 1) - 1) { list.push({ li, i, s: 0, len: 0, max: 3 + Math.random() * 5, sp: 2 + Math.random() * 3, w: Math.random() < 0.6 ? 1 : 2, col: shapes[li].col }); break; } } }
+g.clearRect(0, 0, cv.width, cv.height);
+for (let n = list.length - 1; n >= 0; n--) { const d = list[n], p = edge[d.li][d.i]; if (!p) { list.splice(n, 1); continue; } const c = p.c, b = p.b; g.fillStyle = d.col;
+if (d.s === 0) { d.len += d.sp * 0.45 * dt * (0.5 + d.len / d.max); const L = Math.floor(d.len), fat = d.len > d.max * 0.5;
+g.fillRect(c - 1, b - 1, d.w + 2, 1); g.fillRect(c, b - 1, d.w, L + 1); if (L >= 2) g.fillRect(c - (fat ? 1 : 0), b + L - (fat ? 2 : 1), d.w + (fat ? 2 : 0), fat ? 3 : 2);
+if (d.len >= d.max) { d.s = 1; d.dy = L; d.vy = 0.5; d.neck = L; d.thread = 1; } }
+else { d.vy += (60 - 2.6 * d.vy) * dt; d.dy += d.vy * dt; const y = Math.floor(b + d.dy);
+if (d.thread && d.dy > d.neck + 12 + d.max) d.thread = 0;
+if (d.thread) { g.fillRect(c, b - 1, 1, Math.max(0, y - b + 1)); d.back = d.neck; }
+else { d.back = Math.max(0, d.back - 7 * dt); const B = Math.floor(d.back); if (B > 0) { g.fillRect(c, b - 1, 1, B + 1); g.fillRect(c, b - 1, d.w, Math.min(B, 2) + 1); } }
+const fade = Math.max(0, Math.min(1, (FALL - d.dy) / (FALL * 0.45))); g.globalAlpha = fade; g.fillRect(c - 1, y - 1, d.w + 2, 3); g.fillRect(c, y + 2, d.w, 1); g.fillRect(c, y - 2, d.w, 1); g.globalAlpha = 1;
+if (fade <= 0) list.splice(n, 1); } }
+};
+const go = () => { this.logoRaf = requestAnimationFrame(tick); };
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go(); };
+logoDrips();
+
+// barf: a canvas particle stream that always leaves the character's mouth (follows the head, look-around, bob and jumps), with gravity,
+// drag, the head's own motion passed on, a lot of rainbow pixels and twinkling sparkles. It runs whenever the mouth is open (drop and dizzy)
+const barf = () => {
+const mouth = document.querySelector('.vh-mouth'); if (!mouth || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+const cv = document.createElement('canvas'); cv.className = 'vh-barf'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+const g = cv.getContext('2d'), P = 4, RB = ['#ff3b3b', '#ff9f1c', '#ffff00', '#3bff6b', '#3bd5ff', '#b06bff', '#ff6bd5'], parts = [];
+let last = 0, prev = null, acc = 0;
+const size = () => { const W = Math.ceil(innerWidth / P), H = Math.ceil(innerHeight / P); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } };
+const tick = (ts) => {
+if (!mouth.isConnected) { cv.remove(); return; } this.barfRaf = requestAnimationFrame(tick);
+const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts; size();
+const r = mouth.getBoundingClientRect(), open = r.width > 0 && parseFloat(getComputedStyle(mouth).opacity) > 0.5;
+const face = mouth.closest('g[transform]'), look = face ? (face.getAttribute('transform').match(/-?\d+(\.\d+)?/g) || [0, 0]).map(Number) : [0, 0];
+const mx = r.left + r.width / 2, my = r.top + r.height * 0.6;
+const hv = prev ? [(mx - prev[0]) / Math.max(dt, 0.008), (my - prev[1]) / Math.max(dt, 0.008)] : [0, 0]; prev = [mx, my];
+if (open) { acc += dt * 680; while (acc >= 1) { acc--; const u = Math.random(), off = (u - 0.5) * r.width * 0.9, spark = Math.random() < 0.28;
+parts.push({ x: mx + off, y: my + Math.random() * 4, vx: off * 2.2 + look[0] * 160 + hv[0] * 0.5 + (Math.random() - 0.5) * 60, vy: 260 + Math.random() * 220 + look[1] * 60 + Math.max(0, hv[1]) * 0.4,
+col: RB[Math.min(6, Math.floor(u * 7))], spark, life: 0, max: spark ? 1.4 + Math.random() * 1.2 : 1.1 + Math.random() * 0.9, sz: spark ? 1 : (Math.random() < 0.55 ? 2 : 1), ph: Math.random() * 6 }); } }
+else acc = 0;
+g.clearRect(0, 0, cv.width, cv.height);
+for (let i = parts.length - 1; i >= 0; i--) { const q = parts[i]; q.life += dt; if (q.life > q.max) { parts.splice(i, 1); continue; }
+const drag = q.spark ? 2.4 : 0.9; q.vx -= q.vx * drag * dt; q.vy += (q.spark ? 520 : 1500) * dt; q.vy -= q.vy * drag * 0.35 * dt;
+q.vx += Math.sin(q.life * 9 + q.ph) * (q.spark ? 90 : 30) * dt; q.x += q.vx * dt; q.y += q.vy * dt;
+const fade = Math.min(1, (q.max - q.life) / 0.45), cx = Math.round(q.x / P), cy = Math.round(q.y / P);
+if (q.spark) { const tw = 0.5 + 0.5 * Math.sin(q.life * 22 + q.ph); g.globalAlpha = fade * 0.35; g.fillStyle = q.col; g.fillRect(cx - 2, cy - 2, 5, 5);
+g.globalAlpha = fade * (0.55 + 0.45 * tw); g.fillStyle = '#ffffff'; g.fillRect(cx, cy - 2, 1, 5); g.fillRect(cx - 2, cy, 5, 1); if (tw > 0.6) { g.fillStyle = q.col; g.fillRect(cx - 1, cy - 1, 1, 1); g.fillRect(cx + 1, cy + 1, 1, 1); g.fillRect(cx + 1, cy - 1, 1, 1); g.fillRect(cx - 1, cy + 1, 1, 1); } }
+else { g.globalAlpha = fade; g.fillStyle = q.col; g.fillRect(cx, cy, q.sz, q.sz + (q.vy > 500 ? 1 : 0)); if (Math.random() < 0.04) { g.fillStyle = '#fff'; g.fillRect(cx, cy, 1, 1); } } }
+g.globalAlpha = 1; };
+this.barfRaf = requestAnimationFrame(tick); };
+barf();
+
+// the logo and every link come out with the barf: each one launches from the live mouth position and flies on an arc into its place
+const spewOut = () => {
+const mouth = document.querySelector('.vh-mouth'), nav = document.querySelector('nav[aria-label="Find me elsewhere"]');
+if (!mouth || !nav || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+const links = [...nav.querySelectorAll('a')]; let seen = 0, timers = [];
+const at = () => { const r = mouth.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const launch = (el, i) => { const [mx, my] = at(), r = el.getBoundingClientRect(), sx = mx - (r.left + r.width / 2), sy = my - (r.top + r.height / 2), side = Math.sign(-sx) || (i % 2 ? 1 : -1), spin = (8 + Math.random() * 30) * side;
+el.style.opacity = '';
+el.animate([{ transform: 'translate(' + sx + 'px,' + sy + 'px) scale(.08) rotate(' + (-spin * 2) + 'deg)', opacity: 0 }, { opacity: 1, offset: 0.1 },
+{ transform: 'translate(' + (sx * 0.3) + 'px,' + (sy * 0.1 + 26) + 'px) scale(1.18) rotate(' + spin * 0.4 + 'deg)', offset: 0.62 },
+{ transform: 'translate(0,-8px) scale(.94) rotate(' + (-spin * 0.15) + 'deg)', offset: 0.82 }, { transform: 'none', opacity: 1 }],
+{ duration: 820 + Math.random() * 200, easing: 'cubic-bezier(.25,.7,.35,1)' }); };
+const watch = () => { if (!nav.isConnected) return; const pa = this.pageAt || 0;
+if (pa && pa !== seen) { seen = pa; timers.forEach(clearTimeout); timers = []; const now = performance.now(), base = pa - now;
+const logo = document.querySelector('.vh-emerge, .vh-epre');
+if (base + 3200 > 0) { links.forEach((a) => { a.style.opacity = '0'; });
+// the logo's CSS pop-out starts at its offset from the mouth: aim it at where the mouth is right before it leaves
+if (logo) timers.push(setTimeout(() => { const [mx, my] = at(), r = logo.getBoundingClientRect(); logo.style.setProperty('--ex', Math.round(mx - (r.left + r.width / 2)) + 'px'); logo.style.setProperty('--ey', Math.round(my - (r.top + r.height / 2)) + 'px'); }, Math.max(0, base + 3200)));
+const order = links.map((a, i) => i).sort(() => Math.random() - 0.5);
+order.forEach((i, n) => timers.push(setTimeout(() => launch(links[i], n), Math.max(0, base + 3250 + n * 70)))); } }
+this.spewT = setTimeout(watch, 120); };
+watch(); };
+spewOut();
+
+// the pop-up: a pixel-stepped curved outline in its own colour that slowly morphs. It sits OUTSIDE the scrolling box (so its glow is never cut
+// into straight edges), and the box itself is clipped to the inside of the blob, so no corner of it ever shows
+const dlgFrame = (el) => {
+if (el.dataset.frame) return; el.dataset.frame = '1';
+const host = el.parentNode, svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'vh-dframe'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('shape-rendering', 'crispEdges');
+const fill = document.createElementNS(NS, 'path'), ring = document.createElementNS(NS, 'path'); svg.appendChild(fill); svg.appendChild(ring); host.insertBefore(svg, el);
+const col = el.style.borderTopColor || getComputedStyle(el).borderTopColor || '#ff00ff'; el.classList.add('vh-dlgf');
+fill.setAttribute('fill', '#000'); ring.setAttribute('fill', col); ring.setAttribute('fill-rule', 'evenodd');
+svg.style.filter = 'drop-shadow(0 0 10px ' + col + ') drop-shadow(0 0 22px ' + col + ')';
+const seed = hash((el.querySelector('#vh-dlg-t') || el).textContent || 'dlg'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = 0;
+const paint = (ts) => { if (!el.isConnected) { svg.remove(); return; } if (!still) requestAnimationFrame(paint); if (ts && ts - last < 90) return; last = ts || 0;
+const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return; const small = w < 500, P = small ? 3 : 4, k = small ? 2 : 2;
+const hr = host.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = r.width / w || 1;
+svg.style.left = (r.left - hr.left) + 'px'; svg.style.top = (r.top - hr.top) + 'px'; svg.style.width = w + 'px'; svg.style.height = h + 'px'; svg.style.transform = 'scale(' + sc + ')';
+svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+const sh = outline(w, h, P, seed, 'dlg', small ? 16 : 28, (ts || 0) / 1000, k);
+fill.setAttribute('d', sh.d()); ring.setAttribute('d', sh.ring); el.style.clipPath = "path('" + sh.in() + "')"; };
+requestAnimationFrame(paint); paint(0); };
+const dlgScan = () => document.querySelectorAll('[role="dialog"][aria-modal="true"]').forEach(dlgFrame);
+new MutationObserver(dlgScan).observe(document.body, { childList: true, subtree: true }); dlgScan();
+}
+componentDidMount() {
+this.startFrames();
+this.loadReleases(); this.onKey = (e) => { if (!this.state.open) return; if (e.key === 'Escape') this.closeDlg(); else if (e.key === 'ArrowLeft' && SUITE[this.state.open].media.length > 1) this.prevPic(); else if (e.key === 'ArrowRight' && SUITE[this.state.open].media.length > 1) this.nextPic(); }; window.addEventListener('keydown', this.onKey);
+this.startCursor(); this.startPull(); this.onResize = () => this.setState({ pz: Math.min(1, window.innerWidth / 1280) }); this.onResize(); window.addEventListener('resize', this.onResize); }
+componentWillUnmount() { if (this.cardKeys) document.removeEventListener('keydown', this.cardKeys); if (this.frameMo) this.frameMo.disconnect(); if (this.frameRaf) cancelAnimationFrame(this.frameRaf); if (this.dripRaf) cancelAnimationFrame(this.dripRaf); if (this.logoRaf) cancelAnimationFrame(this.logoRaf); if (this.barfRaf) cancelAnimationFrame(this.barfRaf); clearTimeout(this.spewT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('pointermove', this.onPull); document.documentElement.removeEventListener('pointerleave', this.onPullOut); if (this.curOff) this.curOff(); window.removeEventListener('resize', this.onResize); }
+renderVals() {
+const st = this.state, ver = {};
+Object.keys(SUITE).forEach((k) => { ver[k] = (st.rel[k] && st.rel[k].tag) || SUITE[k].ver; });
+let dlg = { on: false };
+if (st.open) {
+const a = SUITE[st.open], m = a.media[st.pic] || ['', 'pictures coming soon'], r = st.rel[st.open], page = 'https://github.com/vanir-hiem/' + a.repo + '/releases/latest';
+const files = r && r.files.length ? r.files : null;
+const dls = (a.repo ? (files ? files.map((f) => ({ href: f.href, label: 'DOWNLOAD ' + r.tag + (f.os !== 'FILE' ? ' \u00b7 ' + f.os : '') })) : [{ href: page, label: 'DOWNLOAD ' + ver[st.open] + ' >>' }]) : []).concat(a.links.map((l) => ({ href: l.href, label: l.label })));
+dlg = { on: true, name: a.name, color: a.color, glow: a.color + '88', ver: ver[st.open], img: m[0], cap: m[1], pos: (st.pic + 1) + ' of ' + a.media.length, many: a.media.length > 1, hasImg: a.media.length > 0 && !/\.mp4$/i.test(m[0]), hasVid: /\.mp4$/i.test(m[0]), poster: m[2] || '', hasCap: a.media.length > 0, noImg: a.media.length === 0, needsLabel: a.needsLabel,
+thumbs: (a.media.length > 1 ? a.media : []).map((x, i) => ({ src: x[2] || x[0], label: 'Show picture ' + (i + 1) + ': ' + x[1], go: () => this.setState({ pic: i }), border: i === st.pic ? a.color : '#444', op: i === st.pic ? 1 : 0.6 })),
+lede: a.lede, feats: a.feats.map((t) => ({ t })), needs: a.needs, showNeeds: a.needsLabel !== 'status', repo: a.repo ? 'https://github.com/vanir-hiem/' + a.repo : '',
+dls, dlnote: !a.repo ? a.note : files ? files.map((f) => f.os.toLowerCase() + ' ' + f.mb + ' MB').join(', ') + '. always the newest version, straight from GitHub.' + (files.some((f) => f.os === 'WINDOWS') ? ' the installer isn\u2019t signed yet, so Windows may ask: More info, then Run anyway.' : '') : 'opens the newest release on GitHub, so it is always up to date.',
+close: this.closeDlg, stop: this.stopDlg, prev: this.prevPic, next: this.nextPic };
+}
+return { pageZoom: st.pz, open: this.openers, ver, dlg, setCloseBtn: this.setCloseBtn };
+}
+}
+</script>
+<script type="text/x-dc" data-variant="phone">
+
+const SUITE = {"fpe": {"key": "fpe", "name": "FP Enhanced Mode", "mark": "FP+", "cardImg": "media/fpe-title.jpg", "color": "#ff3b3b", "repo": "fp-enhanced-pc2", "ver": "v1.0", "tag": "v1.0", "short": "a Planet Coaster 2 mod: walk your park in first person without getting thrown out.", "media": [["media/fpe-title.jpg", "Enhanced First Person Mode for Planet Coaster 2"]], "lede": "Walk your park in first person without getting thrown out. Right-click no longer exits, Esc leaves the camera where you are standing, movement is faster with better jumping, and you can open and close animated doors. Made for story-driven and walkthrough parks.", "feats": ["Stay in first person: right-click no longer exits; double right-click is a safety exit", "Leave where you stand: Esc keeps the overview camera at your spot", "Better movement: faster walking and running, higher jumps, jump across gaps and off paths and stairs", "Doors: look at an animated door and click to open or close it; trigger-only doors show as Locked for scripted moments", "Works with the game’s own event sequencers and ride boarding", "You can still close the end-of-day park report while in first person"], "needsLabel": "needs", "needs": "Planet Coaster 2 with ACSE and ForgeUtils (both on Nexus Mods). Tested on game version 1.13.2.", "links": [{"label": "GET IT ON NEXUS MODS", "href": "https://www.nexusmods.com/planetcoaster2/mods/89"}], "note": ""}};
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { pz: 1, open: null, pic: 0, rel: {} };
+this.setCloseBtn = (el) => { this.closeBtn = el; };
+this.openers = {}; Object.keys(SUITE).forEach((k) => { this.openers[k] = () => this.openApp(k); });
+this.closeDlg = () => { if (!this.state.open) return; const k = this.state.open; this.setState({ open: null }); setTimeout(() => { const b = document.querySelector('section[aria-label="' + SUITE[k].name + '"] .vh-btn'); if (b) b.focus(); }, 0); };
+this.stopDlg = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+this.prevPic = () => { const n = SUITE[this.state.open].media.length; this.setState({ pic: (this.state.pic + n - 1) % n }); };
+this.nextPic = () => { const n = SUITE[this.state.open].media.length; this.setState({ pic: (this.state.pic + 1) % n }); };
+}
+openApp(k) { if (this.state.open === k) return; this.setState({ open: k, pic: 0 }); setTimeout(() => { if (this.closeBtn) this.closeBtn.focus(); }, 30); }
+loadReleases() {
+// the newest release of each app, straight from GitHub, so the buttons follow every new version with no edits here
+Object.keys(SUITE).forEach((k) => {
+if (!SUITE[k].repo) return;
+fetch('https://api.github.com/repos/vanir-hiem/' + SUITE[k].repo + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+.then((r) => (r.ok ? r.json() : null)).then((j) => {
+if (!j || !j.tag_name) return;
+const files = (j.assets || []).filter((a) => !/\.sha256$|\.blockmap$|\.yml$/i.test(a.name)).map((a) => {
+const os = /\.exe$/i.test(a.name) ? 'WINDOWS' : /\.dmg$/i.test(a.name) ? 'MAC' : /\.(tar\.gz|tgz|zip)$/i.test(a.name) ? (/\.zip$/i.test(a.name) ? 'ZIP' : 'TAR.GZ') : 'FILE';
+return { href: a.browser_download_url, os, mb: Math.max(1, Math.round(a.size / 1048576)) }; });
+this.setState((st) => ({ rel: Object.assign({}, st.rel, { [k]: { tag: j.tag_name, files } }) }));
+}).catch(() => {});
+});
+}
+startPull() {
+// magnetic pull, same rule as Burrow UI: what is within reach leans toward the pointer, the closest most; whole-pixel moves only
+const PULL = 'a, button:not([aria-label="Poke my character"]):not([aria-label="Click to enter"]), h1, h2, h3, #tv, section[aria-label]:not([aria-label="My character"]), [data-pull]', CARD = '#tv, #apps a, section[aria-label], [data-card]';
+const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+let px = -1e4, py = -1e4, raf = 0, near = new Set();
+const drop = (e) => { e.classList.remove('vh-near'); e.style.removeProperty('translate'); };
+const pull = () => {
+raf = 0; const next = new Set();
+if (!reduce.matches && !(this.state && this.state.phase && this.state.phase !== 'done' && this.state.phase !== 'reveal')) {
+const els = [...document.querySelectorAll(PULL)].filter((e) => e.offsetParent && e.parentElement && !e.parentElement.closest(CARD) && !e.matches('[role="dialog"], [data-nopull]'));
+const rects = els.map((e) => e.getBoundingClientRect());
+els.forEach((e, i) => {
+const r = rects[i], big = e.matches(CARD) || r.width > 220, reach = big ? 24 : 46, most = big ? 4 : 7;
+const d = Math.hypot(Math.max(r.left - px, 0, px - r.right), Math.max(r.top - py, 0, py - r.bottom));
+if (d > reach || r.width > window.innerWidth * 0.9) return;
+const k = most * (1 - d / reach);
+const x = Math.round((px - (r.left + r.width / 2)) / (r.width / 2 + reach) * k), y = Math.round((py - (r.top + r.height / 2)) / (r.height / 2 + reach) * k);
+e.classList.add('vh-pull', 'vh-near'); if (x || y) e.style.translate = x + 'px ' + y + 'px'; else e.style.removeProperty('translate'); next.add(e);
+});
+}
+near.forEach((e) => { if (!next.has(e)) drop(e); }); near = next;
+};
+const queue = () => { if (!raf) raf = requestAnimationFrame(pull); };
+this.onPull = (e) => { px = e.clientX; py = e.clientY; queue(); };
+this.onPullOut = () => { px = py = -1e4; queue(); };
+window.addEventListener('pointermove', this.onPull, { passive: true }); document.documentElement.addEventListener('pointerleave', this.onPullOut);
+}
+startCursor() {
+if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches || this.curOff) return;
+const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true');
+c.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483647';
+document.body.appendChild(c);
+const st = document.createElement('style'); st.textContent = 'html,body,body *{cursor:none !important}'; document.head.appendChild(st);
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A = ['X...........', 'XX..........', 'XWX.........', 'XWWX........', 'XWWWX.......', 'XWWWWX......', 'XWWWWWX.....', 'XWWWWWWX....', 'XWWWWWWWX...', 'XWWWWWWWWX..', 'XWWWWWXXXXX.', 'XWWXWWX.....', 'XWX.XWWX....', 'XX..XWWX....', 'X....XWWX...', '.....XWWX...', '......XX....'];
+const P = 3; let mx = -99, my = -99, on = false, trail = [], hue = 0;
+const mv = (e) => { const nx = e.clientX, ny = e.clientY;
+if (on && !still) { const d = Math.hypot(nx - mx, ny - my), n = Math.min(8, Math.ceil(d / 9));
+for (let i = 0; i < n; i++) { hue = (hue + 9) % 360; trail.push({ x: mx + (nx - mx) * i / n + (Math.random() - 0.5) * 8, y: my + (ny - my) * i / n + (Math.random() - 0.5) * 8, t: performance.now(), h: hue, s: Math.random() < 0.4 ? 6 : 3 }); } }
+mx = nx; my = ny; on = true; };
+const out = () => { on = false; };
+window.addEventListener('pointermove', mv, { passive: true }); document.documentElement.addEventListener('mouseleave', out);
+const draw = (now) => {
+if (c.width !== window.innerWidth || c.height !== window.innerHeight) { c.width = window.innerWidth; c.height = window.innerHeight; }
+const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+trail = trail.filter((p) => now - p.t < 650);
+for (const p of trail) { const k = (now - p.t) / 650; g.globalAlpha = 1 - k; g.fillStyle = 'hsl(' + p.h + ',100%,60%)'; g.fillRect(Math.round(p.x / 3) * 3, Math.round((p.y + k * 18) / 3) * 3, p.s, p.s); }
+g.globalAlpha = 1;
+if (on) for (let y = 0; y < A.length; y++) for (let x = 0; x < A[y].length; x++) { const ch = A[y][x]; if (ch === '.') continue;
+g.fillStyle = ch === 'W' ? '#0a0010' : 'hsl(' + ((still ? 0 : now / 4) + (x + y) * 24) % 360 + ',100%,60%)'; g.fillRect(mx + x * P, my + y * P, P, P); }
+this.curRaf = requestAnimationFrame(draw); };
+this.curRaf = requestAnimationFrame(draw);
+this.curOff = () => { cancelAnimationFrame(this.curRaf); window.removeEventListener('pointermove', mv); document.documentElement.removeEventListener('mouseleave', out); c.remove(); st.remove(); this.curOff = null; };
+}
+startFrames() {
+// curved, irregular, pixel-stepped frames: each panel is redrawn as an SVG outline (fill, border ring, glow, hard shadow) that follows its size
+const SEL = '#apps, #apps h2, #apps a[aria-label], section[aria-label][style*="double"]:not(#apps *), #apps section[aria-label] .vh-tile, #apps div[style*="dashed"], #apps .vh-btn, section[aria-label][style*="double"] .vh-btn, #apps .vh-back, #apps h3[style*="border"]';
+const CLIP = 'section[aria-label][style*="double"]:not(#apps *) .vh-tile > div';
+const TILE = '#apps a[aria-label], #apps div[style*="dashed"], #apps .vh-tile';
+if (!this.cardKeys) { this.cardKeys = (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('section[role="button"]')) { e.preventDefault(); t.click(); } }; document.addEventListener('keydown', this.cardKeys); }
+const NS = 'http://www.w3.org/2000/svg', seen = new Map();
+const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const rngOf = (seed) => () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const shadows = (str) => { const out = []; (str || '').split(/,(?![^(]*\))/).forEach((p) => { const c = (p.match(/rgba?\([^)]*\)|#[0-9a-f]+/i) || [])[0]; const n = p.replace(/rgba?\([^)]*\)/, '').trim().split(/\s+/).map(parseFloat); if (c && n.length >= 3) out.push({ c, x: n[0], y: n[1], b: n[2] }); }); return out; };
+const outline = (w, h, P, seed, kind, A, time, ring) => {
+time = time || 0;
+// a clean, irregular, mirror-like blob: a rounded rect (different radius per corner) whose edge swells in and out in a few slow waves
+// measured along the outline, kept inside the element's own box, then stepped onto a pixel grid
+const R = rngOf(seed), mn = Math.min(w, h); A = Math.min(A, mn * 0.14);
+const rr = kind === 'dlg' ? [0.03, 0.07] : kind === 'box' ? [0.1, 0.22] : kind === 'pill' ? [0.42, 0.5] : kind === 'clip' ? [0.12, 0.3] : [0.12, 0.3];
+const I = A / 2, x0 = I, y0 = I, x1 = w - I, y1 = h - I, bw = x1 - x0, bh = y1 - y0, bm = Math.min(bw, bh);
+const r = [0, 1, 2, 3].map(() => Math.min(bm / 2, bm * (rr[0] + R() * (rr[1] - rr[0])) + (kind === 'box' ? 30 : 0)));
+const segs = [], arc = (cx, cy, rad, a0) => segs.push({ arc: 1, cx, cy, rad, a0, len: rad * Math.PI / 2 }), line = (ax, ay, bx, by) => segs.push({ ax, ay, bx, by, len: Math.hypot(bx - ax, by - ay) });
+line(x0 + r[0], y0, x1 - r[1], y0); arc(x1 - r[1], y0 + r[1], r[1], -Math.PI / 2);
+line(x1, y0 + r[1], x1, y1 - r[2]); arc(x1 - r[2], y1 - r[2], r[2], 0);
+line(x1 - r[2], y1, x0 + r[3], y1); arc(x0 + r[3], y1 - r[3], r[3], Math.PI / 2);
+line(x0, y1 - r[3], x0, y0 + r[0]); arc(x0 + r[0], y0 + r[0], r[0], Math.PI);
+const L = segs.reduce((t, g) => t + g.len, 0);
+const waves = (kind === 'pill' ? [2, 3] : kind === 'box' ? [2, 3, 4, 5, 6] : [2, 3, 4, 5]).map((k, j) => ({ k, p: R() * Math.PI * 2, a: (0.6 + R() * 0.8) / Math.sqrt(j + 1), s: (R() < 0.5 ? -1 : 1) * (0.25 + R() * 0.45) / k }));
+const amp = waves.reduce((t, q) => t + q.a, 0);
+const fine = kind === 'pill' || kind === 'clip' ? [] : (kind === 'box' ? [170, 120, 85] : [120, 80]).map((len, j) => ({ k: Math.max(7, Math.round(L / len) + j), p: R() * Math.PI * 2, a: 1 / (j + 1), s: (R() < 0.5 ? -1 : 1) * (0.6 + R() * 0.6) / Math.max(7, Math.round(L / len)) })), famp = fine.reduce((t, q) => t + q.a, 0) || 1, mix = fine.length ? 0.45 : 0;
+const soft = (x) => x / Math.sqrt(1 + x * x);
+const poly = [], n = Math.max(80, Math.ceil(L / 3));
+for (let i = 0; i < n; i++) {
+let d = i / n * L, g = segs[0]; for (const q of segs) { if (d <= q.len) { g = q; break; } d -= q.len; }
+let x, y, nx, ny;
+if (g.arc) { const t = g.a0 + (g.rad ? d / g.rad : 0); nx = Math.cos(t); ny = Math.sin(t); x = g.cx + g.rad * nx; y = g.cy + g.rad * ny; }
+else { const f = g.len ? d / g.len : 0; x = g.ax + (g.bx - g.ax) * f; y = g.ay + (g.by - g.ay) * f; nx = (g.by - g.ay) / (g.len || 1); ny = -(g.bx - g.ax) / (g.len || 1); }
+let v = 0; waves.forEach((q) => { v += q.a * Math.sin(q.k * 2 * Math.PI * i / n + q.p + q.s * time * q.k); });
+v = soft(2.2 * v / amp) / soft(2.2); let f = 0; fine.forEach((q) => { f += q.a * Math.sin(q.k * 2 * Math.PI * i / n + q.p + q.s * time * q.k); }); v = v * (1 - mix) + mix * f / famp;
+poly.push([x + nx * v * I, y + ny * v * I]);
+}
+if (!P) return poly;
+return raster(poly, w, h, P, ring || 0); };
+const raster = (poly, w, h, P, k) => {
+// fill the smooth outline onto a pixel grid (row scans, even-odd), peel a ring of exactly k pixels, trace both edges into stepped paths
+const cols = Math.ceil(w / P), rows = Math.ceil(h / P), M = new Uint8Array(cols * rows);
+for (let r = 0; r < rows; r++) { const yc = (r + 0.5) * P, xs = [];
+for (let i = 0; i < poly.length; i++) { const p = poly[i], q = poly[(i + 1) % poly.length]; if ((p[1] <= yc) !== (q[1] <= yc)) xs.push(p[0] + (q[0] - p[0]) * (yc - p[1]) / (q[1] - p[1])); }
+xs.sort((u, v) => u - v);
+for (let i = 0; i + 1 < xs.length; i += 2) { const c0 = Math.max(0, Math.ceil(xs[i] / P - 0.5)), c1 = Math.min(cols - 1, Math.floor(xs[i + 1] / P - 0.5)); for (let c = c0; c <= c1; c++) M[r * cols + c] = 1; } }
+const at = (m, c, r) => c >= 0 && r >= 0 && c < cols && r < rows && m[r * cols + c] === 1;
+let E = null;
+if (k > 0) { E = new Uint8Array(cols * rows); const off = []; for (let dy = -k; dy <= k; dy++) for (let dx = -k; dx <= k; dx++) if (dx * dx + dy * dy <= k * k + k) off.push([dx, dy]);
+for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (!M[r * cols + c]) continue; let ok = 1; for (const [dx, dy] of off) if (!at(M, c + dx, r + dy)) { ok = 0; break; } E[r * cols + c] = ok; } }
+const trace = (m) => {
+const nx = new Map(), key = (x, y) => x * 65536 + y, add = (x0, y0, x1, y1) => { const kk = key(x0, y0); if (!nx.has(kk)) nx.set(kk, []); nx.get(kk).push([x1, y1]); };
+for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (!m[r * cols + c]) continue;
+if (!at(m, c, r - 1)) add(c, r, c + 1, r); if (!at(m, c + 1, r)) add(c + 1, r, c + 1, r + 1); if (!at(m, c, r + 1)) add(c + 1, r + 1, c, r + 1); if (!at(m, c - 1, r)) add(c, r + 1, c, r); }
+const loops = [];
+for (const [kk] of nx) { while (nx.get(kk) && nx.get(kk).length) { let x = Math.floor(kk / 65536), y = kk % 65536; const sx = x, sy = y, pts = [[x, y]]; let guard = 0;
+do { const list = nx.get(key(x, y)); if (!list || !list.length) break; const [x1, y1] = list.pop(); x = x1; y = y1; pts.push([x, y]); } while ((x !== sx || y !== sy) && ++guard < 100000);
+const out = []; for (let i = 0; i < pts.length - 1; i++) { const p = pts[i], q = pts[(i + pts.length - 2) % (pts.length - 1)], n2 = pts[i + 1]; if ((p[0] - q[0]) * (n2[1] - p[1]) - (p[1] - q[1]) * (n2[0] - p[0]) !== 0) out.push(p); }
+if (out.length > 2) loops.push(out); } }
+return loops; };
+const path = (loops, ox, oy) => loops.map((l) => 'M' + l.map((p) => (p[0] * P + (ox || 0)) + ' ' + (p[1] * P + (oy || 0))).join('L') + 'Z').join('');
+const outer = trace(M), inner = E ? trace(E) : [];
+const bot = new Int16Array(cols).fill(-1); for (let c = 0; c < cols; c++) for (let r = rows - 1; r >= 0; r--) if (M[r * cols + c]) { bot[c] = r + 1; break; }
+return { bot, d: (ox, oy) => path(outer, ox, oy), in: (ox, oy) => path(inner, ox, oy), ring: path(outer) + path(inner) }; };
+const fit = (box) => { box.querySelectorAll('span').forEach((t) => { if (!t.textContent.trim()) return; const rg = document.createRange(); rg.selectNodeContents(t); let fs = Math.round(Math.min(54, box.clientHeight * 0.4)); t.style.fontSize = fs + 'px'; while (fs > 12 && rg.getBoundingClientRect().width > box.clientWidth - 28) { fs -= 2; t.style.fontSize = fs + 'px'; } }); };
+const draw = (el, force) => {
+const s = seen.get(el); if (!s) return; const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return; if (!force && s.w === w && s.h === h) return; s.w = w; s.h = h;
+if (s.clip) { const o = s.o, cp = outline(w, h, o.P, o.seed, 'clip', o.A); el.style.clipPath = "path('" + cp.d() + "')"; fit(el); return; }
+const o = s.o, pad = 70, sh = outline(w, h, o.P, o.seed, o.kind, o.A, s.t, o.dash || !o.bw ? 0 : Math.max(1, Math.round(o.bw / o.P))), d = sh.d();
+const svg = s.svg; svg.setAttribute('width', w + pad * 2); svg.setAttribute('height', h + pad * 2); svg.setAttribute('viewBox', (-pad) + ' ' + (-pad) + ' ' + (w + pad * 2) + ' ' + (h + pad * 2));
+svg.style.left = (-o.bl - pad) + 'px'; svg.style.top = (-o.bt - pad) + 'px';
+const id = 'vhf' + o.seed;
+svg.innerHTML = (o.hard ? '<path d="' + d + '" transform="translate(' + o.hard.x + ' ' + o.hard.y + ')" fill="' + o.hard.c + '"/>' : '')
++ '<path d="' + d + '" fill="' + (o.fill || 'none') + '"/>'
++ (o.dash ? '<defs><clipPath id="' + id + '"><path d="' + d + '"/></clipPath></defs><g clip-path="url(#' + id + ')"><path d="' + d + '" fill="none" stroke="' + o.ring + '" stroke-width="' + (o.bw * 2) + '" stroke-dasharray="' + o.P * 3 + ' ' + o.P * 2 + '"/></g>'
+: o.bw ? '<path d="' + sh.ring + '" fill="' + o.ring + '" fill-rule="evenodd"/>' : '');
+if (o.canvas) { s.bot = sh.bot; s.P = o.P; }
+if (o.canvas) o.canvas.style.clipPath = "path('" + sh.d(-o.bl, -o.bt) + "')";
+if (o.pic) { o.pic.style.clipPath = "path('" + sh.in(-(o.bl + o.pic.offsetLeft), -(o.bt + o.pic.offsetTop)) + "')"; if (!force) fit(o.pic); }
+};
+const drips = (el, st) => {
+// pixel drips: paint gathers at the blob's bottom edge, stretches into a hanging drop, lets go, falls with gravity and splats
+const cv = document.createElement('canvas'); cv.className = 'vh-drip'; cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv);
+const g = cv.getContext('2d'), flow = st.o.canvas, list = [], bits = [], FALL = 40; let last = 0, next = 0, fg = null;
+const pick = (x, y) => { try { if (!flow || !flow.width) return '#ff00ff'; if (!fg) fg = flow.getContext('2d'); const fx = Math.max(0, Math.min(flow.width - 1, Math.floor((x - st.o.bl) / flow.clientWidth * flow.width))), fy = Math.max(0, Math.min(flow.height - 1, Math.floor((y - st.o.bt) / flow.clientHeight * flow.height))); const d = fg.getImageData(fx, fy, 1, 1).data; return 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')'; } catch (e) { return '#ff00ff'; } };
+const tick = (ts) => {
+if (!el.isConnected) return; this.dripRaf = requestAnimationFrame(tick);
+if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
+const P = st.P || 5, bot = st.bot; if (!bot) return; const cols = bot.length, H = Math.max(...bot) + FALL + 8;
+if (cv.width !== cols || cv.height !== H) { cv.width = cols; cv.height = H; cv.style.width = cols * P + 'px'; cv.style.height = H * P + 'px'; cv.style.left = (-st.o.bl) + 'px'; cv.style.top = (-st.o.bt) + 'px'; }
+if (ts > next && list.filter((d) => d.s === 0).length < 5) { next = ts + 500 + Math.random() * 1100; let c = 0; for (let k = 0; k < 12; k++) { c = 4 + Math.floor(Math.random() * (cols - 8)); if (bot[c] > 0 && bot[c] >= bot[c - 1] - 1 && bot[c] >= bot[c + 1] - 1) break; } if (bot[c] > 0) list.push({ c, s: 0, len: 0, max: 3 + Math.random() * 6, sp: 2 + Math.random() * 3, w: Math.random() < 0.5 ? 1 : 2, col: pick(c * P, (bot[c] - 3) * P) }); }
+g.clearRect(0, 0, cv.width, cv.height);
+for (let i = list.length - 1; i >= 0; i--) { const d = list[i], b = bot[d.c]; if (b < 0) { list.splice(i, 1); continue; } g.fillStyle = d.col;
+// viscous: slow swelling, a sticky thread that stretches with the falling drop, drag limits the fall, slow pull-back, a puddle that spreads and fades
+if (d.s === 0) { d.len += d.sp * 0.45 * dt * (0.5 + d.len / d.max); const L = Math.floor(d.len), fat = d.len > d.max * 0.5;
+g.fillRect(d.c - 1, b, d.w + 2, 1); g.fillRect(d.c, b, d.w, L); if (L >= 2) g.fillRect(d.c - (fat ? 1 : 0), b + L - (fat ? 2 : 1), d.w + (fat ? 2 : 0), fat ? 3 : 2);
+if (d.len >= d.max) { d.s = 1; d.y = b + L; d.vy = 0.5; d.neck = L; d.thread = 1; } }
+else if (d.s === 1) { d.vy += (60 - 2.6 * d.vy) * dt; d.y += d.vy * dt; const y = Math.floor(d.y);
+if (d.thread && d.y - b > d.neck + 12 + d.max) d.thread = 0;
+if (d.thread) { g.fillRect(d.c, b, 1, Math.max(0, y - b)); d.back = d.neck; }
+else { d.back = Math.max(0, d.back - 7 * dt); const B = Math.floor(d.back); if (B > 0) { g.fillRect(d.c, b, 1, B); g.fillRect(d.c, b, d.w, Math.min(B, 2)); } }
+const fade = Math.max(0, Math.min(1, (b + FALL - d.y) / (FALL * 0.45))); g.globalAlpha = fade; g.fillRect(d.c - 1, y - 1, d.w + 2, 3); g.fillRect(d.c, y + 2, d.w, 1); g.fillRect(d.c, y - 2, d.w, 1); g.globalAlpha = 1;
+if (fade <= 0) list.splice(i, 1); } }
+for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.t -= dt; if (p.t <= 0) { bits.splice(i, 1); continue; } const sp = Math.min(4, Math.floor((1.6 - p.t) * 6)); g.globalAlpha = Math.min(1, p.t * 1.4); g.fillStyle = p.col; g.fillRect(p.x - 1 - sp, p.y, p.w + sp * 2, 1); if (sp < 3) g.fillRect(p.x - 1, p.y - 1, p.w, 1); g.globalAlpha = 1; }
+};
+this.dripRaf = requestAnimationFrame(tick); };
+const live = new Set();
+if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
+const ro = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => draw(e.target))) : null;
+const scan = () => {
+document.querySelectorAll('#apps a[aria-label] .vh-btn').forEach((b) => { if (b.classList.contains('vh-plain')) return; b.style.color = getComputedStyle(b).backgroundColor; b.classList.add('vh-plain'); });
+document.querySelectorAll(SEL).forEach((el, i) => {
+if (seen.has(el) || el.classList.contains('vh-plain')) return;
+const cs = getComputedStyle(el), sh = shadows(cs.boxShadow), box = el.id === 'apps';
+const btn = el.classList.contains('vh-btn') || el.classList.contains('vh-back'), card = !box && !btn && el.tagName !== 'H2' && el.tagName !== 'H3';
+const o = { P: box ? 5 : btn ? 3 : 3, kind: box ? 'box' : btn ? 'pill' : 'card', A: box ? (el.offsetWidth < 500 ? 24 : 62) : btn ? 6 : (card && el.closest('#apps') && !el.closest('section[aria-label]')) ? 18 : card ? 26 : 16, seed: hash((el.getAttribute('aria-label') || el.id || el.textContent.slice(0, 24)) + i), bl: parseFloat(cs.borderLeftWidth) || 0, bt: parseFloat(cs.borderTopWidth) || 0,
+ring: box ? '#d8d8d8' : cs.borderTopColor, bw: box ? 0 : btn ? 3 : el.tagName === 'H2' ? 8 : card ? 6 : Math.max(4, parseFloat(cs.borderTopWidth) || 4), dash: false, locked: cs.borderTopStyle === 'dashed',
+fill: box ? null : cs.borderTopStyle === 'dashed' ? '#000' : (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' ? cs.backgroundColor : null),
+hard: sh.find((x) => !x.b && (x.x || x.y)), glow: sh.find((x) => x.b > 0), canvas: box ? el.querySelector('canvas.vh-flow') : null };
+if (box || el.tagName === 'H2' || (el.closest('#apps') && !el.closest('section[aria-label]') && !btn)) o.hard = null;
+if (el.tagName === 'H3' && el.closest('#apps')) { o.bw = 8; o.A = 16; o.hard = null; }
+const tile = el.classList.contains('vh-tile') || (el.matches('#apps a[aria-label], #apps div[style*="dashed"]') && !el.closest('section[aria-label]'));
+if (tile) { o.ring = '#000'; o.bw = 6; o.A = 18; o.hard = null; o.glow = null; o.fill = el.tagName === 'DIV' && !el.classList.contains('vh-tile') ? '#26262e' : null; o.pic = el.tagName === 'A' || el.classList.contains('vh-tile') ? el.querySelector(':scope > div') : null; }
+const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'vh-frame'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('shape-rendering', 'crispEdges');
+if (o.glow) svg.style.filter = 'drop-shadow(0 0 ' + Math.round(o.glow.b * 0.7) + 'px ' + o.glow.c + ')';
+el.classList.add('vh-framed'); el.insertBefore(svg, o.canvas ? o.canvas.nextSibling : el.firstChild);
+const st = { o, svg, w: 0, h: 0, t: 0 }; seen.set(el, st); draw(el); if (ro) ro.observe(el);
+if (box && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) drips(el, st);
+if (box || el.tagName === 'H2' || (el.tagName === 'H3' && el.closest('#apps')) || tile || el.matches('section[aria-label][style*="double"]')) live.add(el);
+});
+document.querySelectorAll(CLIP).forEach((el, i) => { if (seen.has(el)) return; el.classList.add('vh-clipped'); seen.set(el, { o: { P: 3, A: 9, seed: hash('clip' + ((el.closest('section[aria-label]') || el.parentNode).getAttribute('aria-label') || '') + i) }, clip: 1, w: 0, h: 0 }); draw(el); if (ro) ro.observe(el); });
+seen.forEach((s, el) => { if (!el.isConnected) { if (ro) ro.unobserve(el); seen.delete(el); } });
+};
+let q = 0; const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; scan(); }); };
+this.frameMo = new MutationObserver(later); this.frameMo.observe(document.body, { childList: true, subtree: true });
+scan(); setTimeout(scan, 400);
+
+// the logo drips too: paint gathers under each letter (glyph shape measured once), hangs, stretches a sticky thread and falls, following the letters' wave
+const logoDrips = () => {
+if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const wm = document.querySelector('.vh-wm'); if (!wm || wm.dataset.drip) return; wm.dataset.drip = '1';
+if (getComputedStyle(wm).position === 'static') wm.style.position = 'relative';
+const cv = document.createElement('canvas'); cv.className = 'vh-ldrip'; cv.setAttribute('aria-hidden', 'true'); wm.appendChild(cv);
+const g = cv.getContext('2d'), FALL = 36, list = []; let shapes = null, last = 0, next = 0, P = 4, stable = 0, lastTop = null;
+const measure = () => { const sp = [...wm.querySelectorAll('.vh-wl')]; if (!sp.length) return null; const cs = getComputedStyle(sp[0]); const fs = parseFloat(cs.fontSize) || 40; P = Math.max(2, Math.round(fs / 28));
+const oc = document.createElement('canvas'), x = oc.getContext('2d');
+return sp.map((el) => { const ch = el.textContent; x.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; const m = x.measureText(ch), asc = Math.ceil(m.fontBoundingBoxAscent || fs * 0.8), w = Math.ceil(m.width) + 4, h = asc + Math.ceil(m.fontBoundingBoxDescent || fs * 0.25);
+oc.width = w; oc.height = h; x.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; x.clearRect(0, 0, w, h); x.fillStyle = '#000'; x.fillText(ch, 0, asc);
+const d = x.getImageData(0, 0, w, h).data, cols = []; for (let c = 0; c + P <= w; c += P) { let b = -1; for (let yy = h - 1; yy >= 0 && b < 0; yy--) for (let k = 0; k < P; k++) if (d[(yy * w + c + k) * 4 + 3] > 128) { b = yy; break; } cols.push(b); }
+return { el, cols, col: getComputedStyle(el).color }; }); };
+const tick = (ts) => {
+if (!wm.isConnected) return; this.logoRaf = requestAnimationFrame(tick);
+if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
+if (!shapes) { shapes = measure(); if (!shapes) return; }
+const R = wm.getBoundingClientRect(); if (!R.width) return;
+const W = Math.ceil(R.width / P) + 2, H = Math.ceil(R.height / P) + FALL + 8;
+if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; cv.style.width = W * P + 'px'; cv.style.height = H * P + 'px'; }
+// edge under every letter this frame, in canvas cells
+const edge = shapes.map((s) => { const r = s.el.getBoundingClientRect(); const ox = (r.left - R.left) / P, oy = r.top - R.top; return s.cols.map((b, i) => b < 0 ? null : { c: Math.round(ox + i), b: Math.round((oy + b) / P) + 1 }); });
+const intro = document.querySelector('[role="dialog"][aria-label="Intro"]'); stable = !intro && lastTop !== null && Math.abs(R.top + scrollY - lastTop) < 1 ? stable + 1 : 0; lastTop = R.top + scrollY;
+if (stable > 30 && ts > next && list.filter((d) => d.s === 0).length < 5) { next = ts + 450 + Math.random() * 1000; for (let k = 0; k < 10; k++) { const li = Math.floor(Math.random() * shapes.length), e = edge[li], i = Math.floor(Math.random() * e.length); if (!e[i] || /^rgb\(255, 255, 255\)$/.test(shapes[li].col) && Math.random() < 0.7) continue; const lo = (j) => e[j] ? e[j].b : -1; if (lo(i) >= lo(i - 1) - 1 && lo(i) >= lo(i + 1) - 1) { list.push({ li, i, s: 0, len: 0, max: 3 + Math.random() * 5, sp: 2 + Math.random() * 3, w: Math.random() < 0.6 ? 1 : 2, col: shapes[li].col }); break; } } }
+g.clearRect(0, 0, cv.width, cv.height);
+for (let n = list.length - 1; n >= 0; n--) { const d = list[n], p = edge[d.li][d.i]; if (!p) { list.splice(n, 1); continue; } const c = p.c, b = p.b; g.fillStyle = d.col;
+if (d.s === 0) { d.len += d.sp * 0.45 * dt * (0.5 + d.len / d.max); const L = Math.floor(d.len), fat = d.len > d.max * 0.5;
+g.fillRect(c - 1, b - 1, d.w + 2, 1); g.fillRect(c, b - 1, d.w, L + 1); if (L >= 2) g.fillRect(c - (fat ? 1 : 0), b + L - (fat ? 2 : 1), d.w + (fat ? 2 : 0), fat ? 3 : 2);
+if (d.len >= d.max) { d.s = 1; d.dy = L; d.vy = 0.5; d.neck = L; d.thread = 1; } }
+else { d.vy += (60 - 2.6 * d.vy) * dt; d.dy += d.vy * dt; const y = Math.floor(b + d.dy);
+if (d.thread && d.dy > d.neck + 12 + d.max) d.thread = 0;
+if (d.thread) { g.fillRect(c, b - 1, 1, Math.max(0, y - b + 1)); d.back = d.neck; }
+else { d.back = Math.max(0, d.back - 7 * dt); const B = Math.floor(d.back); if (B > 0) { g.fillRect(c, b - 1, 1, B + 1); g.fillRect(c, b - 1, d.w, Math.min(B, 2) + 1); } }
+const fade = Math.max(0, Math.min(1, (FALL - d.dy) / (FALL * 0.45))); g.globalAlpha = fade; g.fillRect(c - 1, y - 1, d.w + 2, 3); g.fillRect(c, y + 2, d.w, 1); g.fillRect(c, y - 2, d.w, 1); g.globalAlpha = 1;
+if (fade <= 0) list.splice(n, 1); } }
+};
+const go = () => { this.logoRaf = requestAnimationFrame(tick); };
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go(); };
+logoDrips();
+
+// barf: a canvas particle stream that always leaves the character's mouth (follows the head, look-around, bob and jumps), with gravity,
+// drag, the head's own motion passed on, a lot of rainbow pixels and twinkling sparkles. It runs whenever the mouth is open (drop and dizzy)
+const barf = () => {
+const mouth = document.querySelector('.vh-mouth'); if (!mouth || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+const cv = document.createElement('canvas'); cv.className = 'vh-barf'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+const g = cv.getContext('2d'), P = 4, RB = ['#ff3b3b', '#ff9f1c', '#ffff00', '#3bff6b', '#3bd5ff', '#b06bff', '#ff6bd5'], parts = [];
+let last = 0, prev = null, acc = 0;
+const size = () => { const W = Math.ceil(innerWidth / P), H = Math.ceil(innerHeight / P); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } };
+const tick = (ts) => {
+if (!mouth.isConnected) { cv.remove(); return; } this.barfRaf = requestAnimationFrame(tick);
+const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts; size();
+const r = mouth.getBoundingClientRect(), open = r.width > 0 && parseFloat(getComputedStyle(mouth).opacity) > 0.5;
+const face = mouth.closest('g[transform]'), look = face ? (face.getAttribute('transform').match(/-?\d+(\.\d+)?/g) || [0, 0]).map(Number) : [0, 0];
+const mx = r.left + r.width / 2, my = r.top + r.height * 0.6;
+const hv = prev ? [(mx - prev[0]) / Math.max(dt, 0.008), (my - prev[1]) / Math.max(dt, 0.008)] : [0, 0]; prev = [mx, my];
+if (open) { acc += dt * 680; while (acc >= 1) { acc--; const u = Math.random(), off = (u - 0.5) * r.width * 0.9, spark = Math.random() < 0.28;
+parts.push({ x: mx + off, y: my + Math.random() * 4, vx: off * 2.2 + look[0] * 160 + hv[0] * 0.5 + (Math.random() - 0.5) * 60, vy: 260 + Math.random() * 220 + look[1] * 60 + Math.max(0, hv[1]) * 0.4,
+col: RB[Math.min(6, Math.floor(u * 7))], spark, life: 0, max: spark ? 1.4 + Math.random() * 1.2 : 1.1 + Math.random() * 0.9, sz: spark ? 1 : (Math.random() < 0.55 ? 2 : 1), ph: Math.random() * 6 }); } }
+else acc = 0;
+g.clearRect(0, 0, cv.width, cv.height);
+for (let i = parts.length - 1; i >= 0; i--) { const q = parts[i]; q.life += dt; if (q.life > q.max) { parts.splice(i, 1); continue; }
+const drag = q.spark ? 2.4 : 0.9; q.vx -= q.vx * drag * dt; q.vy += (q.spark ? 520 : 1500) * dt; q.vy -= q.vy * drag * 0.35 * dt;
+q.vx += Math.sin(q.life * 9 + q.ph) * (q.spark ? 90 : 30) * dt; q.x += q.vx * dt; q.y += q.vy * dt;
+const fade = Math.min(1, (q.max - q.life) / 0.45), cx = Math.round(q.x / P), cy = Math.round(q.y / P);
+if (q.spark) { const tw = 0.5 + 0.5 * Math.sin(q.life * 22 + q.ph); g.globalAlpha = fade * 0.35; g.fillStyle = q.col; g.fillRect(cx - 2, cy - 2, 5, 5);
+g.globalAlpha = fade * (0.55 + 0.45 * tw); g.fillStyle = '#ffffff'; g.fillRect(cx, cy - 2, 1, 5); g.fillRect(cx - 2, cy, 5, 1); if (tw > 0.6) { g.fillStyle = q.col; g.fillRect(cx - 1, cy - 1, 1, 1); g.fillRect(cx + 1, cy + 1, 1, 1); g.fillRect(cx + 1, cy - 1, 1, 1); g.fillRect(cx - 1, cy + 1, 1, 1); } }
+else { g.globalAlpha = fade; g.fillStyle = q.col; g.fillRect(cx, cy, q.sz, q.sz + (q.vy > 500 ? 1 : 0)); if (Math.random() < 0.04) { g.fillStyle = '#fff'; g.fillRect(cx, cy, 1, 1); } } }
+g.globalAlpha = 1; };
+this.barfRaf = requestAnimationFrame(tick); };
+barf();
+
+// the logo and every link come out with the barf: each one launches from the live mouth position and flies on an arc into its place
+const spewOut = () => {
+const mouth = document.querySelector('.vh-mouth'), nav = document.querySelector('nav[aria-label="Find me elsewhere"]');
+if (!mouth || !nav || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+const links = [...nav.querySelectorAll('a')]; let seen = 0, timers = [];
+const at = () => { const r = mouth.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const launch = (el, i) => { const [mx, my] = at(), r = el.getBoundingClientRect(), sx = mx - (r.left + r.width / 2), sy = my - (r.top + r.height / 2), side = Math.sign(-sx) || (i % 2 ? 1 : -1), spin = (8 + Math.random() * 30) * side;
+el.style.opacity = '';
+el.animate([{ transform: 'translate(' + sx + 'px,' + sy + 'px) scale(.08) rotate(' + (-spin * 2) + 'deg)', opacity: 0 }, { opacity: 1, offset: 0.1 },
+{ transform: 'translate(' + (sx * 0.3) + 'px,' + (sy * 0.1 + 26) + 'px) scale(1.18) rotate(' + spin * 0.4 + 'deg)', offset: 0.62 },
+{ transform: 'translate(0,-8px) scale(.94) rotate(' + (-spin * 0.15) + 'deg)', offset: 0.82 }, { transform: 'none', opacity: 1 }],
+{ duration: 820 + Math.random() * 200, easing: 'cubic-bezier(.25,.7,.35,1)' }); };
+const watch = () => { if (!nav.isConnected) return; const pa = this.pageAt || 0;
+if (pa && pa !== seen) { seen = pa; timers.forEach(clearTimeout); timers = []; const now = performance.now(), base = pa - now;
+const logo = document.querySelector('.vh-emerge, .vh-epre');
+if (base + 3200 > 0) { links.forEach((a) => { a.style.opacity = '0'; });
+// the logo's CSS pop-out starts at its offset from the mouth: aim it at where the mouth is right before it leaves
+if (logo) timers.push(setTimeout(() => { const [mx, my] = at(), r = logo.getBoundingClientRect(); logo.style.setProperty('--ex', Math.round(mx - (r.left + r.width / 2)) + 'px'); logo.style.setProperty('--ey', Math.round(my - (r.top + r.height / 2)) + 'px'); }, Math.max(0, base + 3200)));
+const order = links.map((a, i) => i).sort(() => Math.random() - 0.5);
+order.forEach((i, n) => timers.push(setTimeout(() => launch(links[i], n), Math.max(0, base + 3250 + n * 70)))); } }
+this.spewT = setTimeout(watch, 120); };
+watch(); };
+spewOut();
+
+// the pop-up: a pixel-stepped curved outline in its own colour that slowly morphs. It sits OUTSIDE the scrolling box (so its glow is never cut
+// into straight edges), and the box itself is clipped to the inside of the blob, so no corner of it ever shows
+const dlgFrame = (el) => {
+if (el.dataset.frame) return; el.dataset.frame = '1';
+const host = el.parentNode, svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'vh-dframe'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('shape-rendering', 'crispEdges');
+const fill = document.createElementNS(NS, 'path'), ring = document.createElementNS(NS, 'path'); svg.appendChild(fill); svg.appendChild(ring); host.insertBefore(svg, el);
+const col = el.style.borderTopColor || getComputedStyle(el).borderTopColor || '#ff00ff'; el.classList.add('vh-dlgf');
+fill.setAttribute('fill', '#000'); ring.setAttribute('fill', col); ring.setAttribute('fill-rule', 'evenodd');
+svg.style.filter = 'drop-shadow(0 0 10px ' + col + ') drop-shadow(0 0 22px ' + col + ')';
+const seed = hash((el.querySelector('#vh-dlg-t') || el).textContent || 'dlg'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = 0;
+const paint = (ts) => { if (!el.isConnected) { svg.remove(); return; } if (!still) requestAnimationFrame(paint); if (ts && ts - last < 90) return; last = ts || 0;
+const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return; const small = w < 500, P = small ? 3 : 4, k = small ? 2 : 2;
+const hr = host.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = r.width / w || 1;
+svg.style.left = (r.left - hr.left) + 'px'; svg.style.top = (r.top - hr.top) + 'px'; svg.style.width = w + 'px'; svg.style.height = h + 'px'; svg.style.transform = 'scale(' + sc + ')';
+svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+const sh = outline(w, h, P, seed, 'dlg', small ? 16 : 28, (ts || 0) / 1000, k);
+fill.setAttribute('d', sh.d()); ring.setAttribute('d', sh.ring); el.style.clipPath = "path('" + sh.in() + "')"; };
+requestAnimationFrame(paint); paint(0); };
+const dlgScan = () => document.querySelectorAll('[role="dialog"][aria-modal="true"]').forEach(dlgFrame);
+new MutationObserver(dlgScan).observe(document.body, { childList: true, subtree: true }); dlgScan();
+}
+componentDidMount() {
+this.startFrames();
+this.loadReleases(); this.onKey = (e) => { if (!this.state.open) return; if (e.key === 'Escape') this.closeDlg(); else if (e.key === 'ArrowLeft' && SUITE[this.state.open].media.length > 1) this.prevPic(); else if (e.key === 'ArrowRight' && SUITE[this.state.open].media.length > 1) this.nextPic(); }; window.addEventListener('keydown', this.onKey);
+this.startCursor(); this.startPull(); this.onResize = () => this.setState({ pz: Math.min(1, window.innerWidth / 390) }); this.onResize(); window.addEventListener('resize', this.onResize); }
+componentWillUnmount() { if (this.cardKeys) document.removeEventListener('keydown', this.cardKeys); if (this.frameMo) this.frameMo.disconnect(); if (this.frameRaf) cancelAnimationFrame(this.frameRaf); if (this.dripRaf) cancelAnimationFrame(this.dripRaf); if (this.logoRaf) cancelAnimationFrame(this.logoRaf); if (this.barfRaf) cancelAnimationFrame(this.barfRaf); clearTimeout(this.spewT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('pointermove', this.onPull); document.documentElement.removeEventListener('pointerleave', this.onPullOut); if (this.curOff) this.curOff(); window.removeEventListener('resize', this.onResize); }
+renderVals() {
+const st = this.state, ver = {};
+Object.keys(SUITE).forEach((k) => { ver[k] = (st.rel[k] && st.rel[k].tag) || SUITE[k].ver; });
+let dlg = { on: false };
+if (st.open) {
+const a = SUITE[st.open], m = a.media[st.pic] || ['', 'pictures coming soon'], r = st.rel[st.open], page = 'https://github.com/vanir-hiem/' + a.repo + '/releases/latest';
+const files = r && r.files.length ? r.files : null;
+const dls = (a.repo ? (files ? files.map((f) => ({ href: f.href, label: 'DOWNLOAD ' + r.tag + (f.os !== 'FILE' ? ' \u00b7 ' + f.os : '') })) : [{ href: page, label: 'DOWNLOAD ' + ver[st.open] + ' >>' }]) : []).concat(a.links.map((l) => ({ href: l.href, label: l.label })));
+dlg = { on: true, name: a.name, color: a.color, glow: a.color + '88', ver: ver[st.open], img: m[0], cap: m[1], pos: (st.pic + 1) + ' of ' + a.media.length, many: a.media.length > 1, hasImg: a.media.length > 0 && !/\.mp4$/i.test(m[0]), hasVid: /\.mp4$/i.test(m[0]), poster: m[2] || '', hasCap: a.media.length > 0, noImg: a.media.length === 0, needsLabel: a.needsLabel,
+thumbs: (a.media.length > 1 ? a.media : []).map((x, i) => ({ src: x[2] || x[0], label: 'Show picture ' + (i + 1) + ': ' + x[1], go: () => this.setState({ pic: i }), border: i === st.pic ? a.color : '#444', op: i === st.pic ? 1 : 0.6 })),
+lede: a.lede, feats: a.feats.map((t) => ({ t })), needs: a.needs, showNeeds: a.needsLabel !== 'status', repo: a.repo ? 'https://github.com/vanir-hiem/' + a.repo : '',
+dls, dlnote: !a.repo ? a.note : files ? files.map((f) => f.os.toLowerCase() + ' ' + f.mb + ' MB').join(', ') + '. always the newest version, straight from GitHub.' + (files.some((f) => f.os === 'WINDOWS') ? ' the installer isn\u2019t signed yet, so Windows may ask: More info, then Run anyway.' : '') : 'opens the newest release on GitHub, so it is always up to date.',
+close: this.closeDlg, stop: this.stopDlg, prev: this.prevPic, next: this.nextPic };
+}
+return { pageZoom: st.pz, open: this.openers, ver, dlg, setCloseBtn: this.setCloseBtn };
+}
+}
+</script>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="vh.js"></script>
+</body>
+</html>

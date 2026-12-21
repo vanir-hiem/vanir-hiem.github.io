@@ -1,0 +1,10 @@
+# vanir.heim
+
+The vanir.heim website: apps, mods, projects and 3D art. Served by GitHub Pages at https://vanir-hiem.github.io.
+
+- `index.html`, `suite.html`, `mods.html`, `projects.html`, `portfolio.html`: one file per page. Each holds a desktop and a phone version; the screen width picks one.
+- `vh.js`: the small runtime that turns a page's template and its `Component` class into the live page.
+- `vendor/`: React 18.3.1 production builds (MIT, see `vendor/LICENSE-react.txt`).
+- `media/`: screenshots, pictures and clips.
+
+Download buttons ask the GitHub API for each app's latest release when a pop-up opens, so new releases show up without editing the site.
