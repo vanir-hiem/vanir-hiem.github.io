@@ -1005,6 +1005,7 @@ if (!this.openers) this.initSub(); this.loadReleases(); this.onKey = (e) => { if
 this.startCursor(); this.startPull(); this.startLook(); this.startDizzy();
 this.startFlow();
 this.onResize = () => { const w = window.innerWidth, h = window.innerHeight, board = h >= 2400; this.setState({ sc: Math.min(1, w / 1280, (board ? 820 : h) / 820), vh: board ? '820px' : '100vh', pz: Math.min(1, w / 1280) }); }; this.onResize(); window.addEventListener('resize', this.onResize);
+this.loadVoice();
 if (this.reduced() || this.state.phase === 'done') { this.setState({ phase: 'done' }); return; }
 this.loop(); let n = 0;
 const typeNext = () => { if (this.state.phase !== 'gate') return; n++; this.setState({ typed: n }); this.gateSfx('key'); if (n < 18) this.timers.push(setTimeout(typeNext, 70 + Math.random() * 90)); else this.blink(); };
@@ -1025,7 +1026,26 @@ const o = a.createOscillator(), g2 = a.createGain(); o.type = 'square'; o.freque
 }
 componentWillUnmount() { if (this.cardKeys) document.removeEventListener('keydown', this.cardKeys); if (this.frameMo) this.frameMo.disconnect(); if (this.frameRaf) cancelAnimationFrame(this.frameRaf); if (this.dripRaf) cancelAnimationFrame(this.dripRaf); if (this.logoRaf) cancelAnimationFrame(this.logoRaf); if (this.barfRaf) cancelAnimationFrame(this.barfRaf); clearTimeout(this.spewT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('pointermove', this.onPull); document.documentElement.removeEventListener('pointerleave', this.onPullOut); window.removeEventListener('pointermove', this.onDizzy); window.removeEventListener('pointermove', this.onLook); if (this.curOff) this.curOff(); cancelAnimationFrame(this.flowRaf); window.removeEventListener('resize', this.onResize); clearInterval(this.gateIv); this.stop(); cancelAnimationFrame(this.raf); }
 reduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-stop() { this.timers.forEach(clearTimeout); this.timers = []; if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+stop() { this.timers.forEach(clearTimeout); this.timers = []; if (window.speechSynthesis) window.speechSynthesis.cancel(); if (this.voiceSrc) { try { this.voiceSrc.stop(); } catch (e) {} this.voiceSrc = null; } }
+loadVoice() {
+// one recorded clip (media/intro-voice.mp3) so every device sounds the same; its .json says when each word starts
+if (this.voiceAsked) return; this.voiceAsked = true;
+try { const O = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!O || !window.fetch) return;
+Promise.all([fetch('media/intro-voice.mp3').then((r) => (r.ok ? r.arrayBuffer() : null)), fetch('media/intro-voice.json').then((r) => (r.ok ? r.json() : null))]).then(([raw, m]) => {
+if (!raw || !m) return; const o = new O(1, 1, 44100); const ok = (b) => { if (b) { this.voiceBuf = b; this.voiceMarks = m; } }; const p = o.decodeAudioData(raw, ok, () => {}); if (p && p.then) p.then(ok, () => {});
+}).catch(() => {}); } catch (e) {}
+}
+playClip(at) {
+const a = this.audio(), b = this.voiceBuf, M = this.voiceMarks; if (!a || !b || !M) return false;
+at(330, () => {
+this.zIn = performance.now(); const s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(); this.voiceSrc = s;
+const t0 = performance.now() + ((a.outputLatency || 0) + (a.baseLatency || 0)) * 1000;
+const at2 = (ms, fn) => this.timers.push(setTimeout(fn, Math.max(0, t0 + ms - performance.now())));
+this.ci = -1; this.W.forEach((w, k) => { const t = M['w' + k]; if (t != null) at2(t * 1000, () => { while (this.ci < k) this.advance(); }); });
+at2(M.end * 1000 + 150, () => { while (this.ci < this.W.length - 1) this.advance(); at2(M.end * 1000 + 530, () => { this.moveIris(0, 380); this.sfxIris(false); }); at2(M.end * 1000 + 950, () => { this.setState({ phase: 'reveal' }); this.moveIris(1, 650); this.sfxIris(true); }); at2(M.end * 1000 + 1650, () => this.setState({ phase: 'done' })); });
+});
+return true;
+}
 say(text, rate, pitch) {
 if (!this.sound || !window.speechSynthesis) return null;
 const u = new SpeechSynthesisUtterance(text);
@@ -1075,10 +1095,11 @@ this.iris.p = 1; this.moveIris(0, 260); this.sfxIris(false);
 if (this.state.phase !== 'gate') this.setState({ phase: 'closing' });
 at(280, () => { this.setState({ phase: 'hud', cur: -1 }); this.moveIris(1, 650); this.sfxIris(true); });
 this.zIn = 0; this.zOut = 0;
-at(330, () => { this.zIn = performance.now(); this.say('Vanner Hime.', 1.5, 1.15); });
-at(1000, () => { const u2 = this.say('Operation: Website.', 1.7, 1.15); if (u2) { let s0 = 0; u2.onstart = () => { s0 = performance.now(); }; u2.onend = () => { go(); if (s0) { const ms = (performance.now() - s0) / 'Operation: Website.'.length; if (ms > 15 && ms < 400) this.mpc = ms * 1.7 / 2.0; } }; } });
+const clip = sound && this.playClip(at);
+if (!clip) at(330, () => { this.zIn = performance.now(); this.say('Vanner Hime.', 1.5, 1.15); });
+if (!clip) at(1000, () => { const u2 = this.say('Operation: Website.', 1.7, 1.15); if (u2) { let s0 = 0; u2.onstart = () => { s0 = performance.now(); }; u2.onend = () => { go(); if (s0) { const ms = (performance.now() - s0) / 'Operation: Website.'.length; if (ms > 15 && ms < 400) this.mpc = ms * 1.7 / 2.0; } }; } });
 at(900, () => this.sfxBoot());
-let went = false; const go = () => { if (went) return; went = true; this.ci = -1; this.readOut(); }; this.readGo = go; at(this.sound && window.speechSynthesis ? 7000 : 1700, go);
+let went = false; const go = () => { if (went) return; went = true; this.ci = -1; this.readOut(); }; this.readGo = go; if (!clip) at(this.sound && window.speechSynthesis ? 7000 : 1700, go);
 if (!this.raf) this.loop();
 }
 loop() {
@@ -1710,6 +1731,7 @@ if (!this.openers) this.initSub(); this.loadReleases(); this.onKey = (e) => { if
 this.startCursor(); this.startPull(); this.startLook(); this.startDizzy();
 this.startFlow();
 this.onResize = () => { const w = window.innerWidth, h = window.innerHeight, board = h >= 1600; this.setState({ sc: Math.min(1, w / 390, (board ? 844 : h) / 844), vh: board ? '844px' : '100vh', pz: Math.min(1, w / 390) }); }; this.onResize(); window.addEventListener('resize', this.onResize);
+this.loadVoice();
 if (this.reduced() || this.state.phase === 'done') { this.setState({ phase: 'done' }); return; }
 this.loop(); let n = 0;
 const typeNext = () => { if (this.state.phase !== 'gate') return; n++; this.setState({ typed: n }); this.gateSfx('key'); if (n < 18) this.timers.push(setTimeout(typeNext, 70 + Math.random() * 90)); else this.blink(); };
@@ -1730,7 +1752,26 @@ const o = a.createOscillator(), g2 = a.createGain(); o.type = 'square'; o.freque
 }
 componentWillUnmount() { if (this.cardKeys) document.removeEventListener('keydown', this.cardKeys); if (this.frameMo) this.frameMo.disconnect(); if (this.frameRaf) cancelAnimationFrame(this.frameRaf); if (this.dripRaf) cancelAnimationFrame(this.dripRaf); if (this.logoRaf) cancelAnimationFrame(this.logoRaf); if (this.barfRaf) cancelAnimationFrame(this.barfRaf); clearTimeout(this.spewT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('pointermove', this.onPull); document.documentElement.removeEventListener('pointerleave', this.onPullOut); window.removeEventListener('pointermove', this.onDizzy); window.removeEventListener('pointermove', this.onLook); if (this.curOff) this.curOff(); cancelAnimationFrame(this.flowRaf); window.removeEventListener('resize', this.onResize); clearInterval(this.gateIv); this.stop(); cancelAnimationFrame(this.raf); }
 reduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-stop() { this.timers.forEach(clearTimeout); this.timers = []; if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+stop() { this.timers.forEach(clearTimeout); this.timers = []; if (window.speechSynthesis) window.speechSynthesis.cancel(); if (this.voiceSrc) { try { this.voiceSrc.stop(); } catch (e) {} this.voiceSrc = null; } }
+loadVoice() {
+// one recorded clip (media/intro-voice.mp3) so every device sounds the same; its .json says when each word starts
+if (this.voiceAsked) return; this.voiceAsked = true;
+try { const O = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!O || !window.fetch) return;
+Promise.all([fetch('media/intro-voice.mp3').then((r) => (r.ok ? r.arrayBuffer() : null)), fetch('media/intro-voice.json').then((r) => (r.ok ? r.json() : null))]).then(([raw, m]) => {
+if (!raw || !m) return; const o = new O(1, 1, 44100); const ok = (b) => { if (b) { this.voiceBuf = b; this.voiceMarks = m; } }; const p = o.decodeAudioData(raw, ok, () => {}); if (p && p.then) p.then(ok, () => {});
+}).catch(() => {}); } catch (e) {}
+}
+playClip(at) {
+const a = this.audio(), b = this.voiceBuf, M = this.voiceMarks; if (!a || !b || !M) return false;
+at(330, () => {
+this.zIn = performance.now(); const s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(); this.voiceSrc = s;
+const t0 = performance.now() + ((a.outputLatency || 0) + (a.baseLatency || 0)) * 1000;
+const at2 = (ms, fn) => this.timers.push(setTimeout(fn, Math.max(0, t0 + ms - performance.now())));
+this.ci = -1; this.W.forEach((w, k) => { const t = M['w' + k]; if (t != null) at2(t * 1000, () => { while (this.ci < k) this.advance(); }); });
+at2(M.end * 1000 + 150, () => { while (this.ci < this.W.length - 1) this.advance(); at2(M.end * 1000 + 530, () => { this.moveIris(0, 380); this.sfxIris(false); }); at2(M.end * 1000 + 950, () => { this.setState({ phase: 'reveal' }); this.moveIris(1, 650); this.sfxIris(true); }); at2(M.end * 1000 + 1650, () => this.setState({ phase: 'done' })); });
+});
+return true;
+}
 say(text, rate, pitch) {
 if (!this.sound || !window.speechSynthesis) return null;
 const u = new SpeechSynthesisUtterance(text);
@@ -1780,10 +1821,11 @@ this.iris.p = 1; this.moveIris(0, 260); this.sfxIris(false);
 if (this.state.phase !== 'gate') this.setState({ phase: 'closing' });
 at(280, () => { this.setState({ phase: 'hud', cur: -1 }); this.moveIris(1, 650); this.sfxIris(true); });
 this.zIn = 0; this.zOut = 0;
-at(330, () => { this.zIn = performance.now(); this.say('Vanner Hime.', 1.5, 1.15); });
-at(1000, () => { const u2 = this.say('Operation: Website.', 1.7, 1.15); if (u2) { let s0 = 0; u2.onstart = () => { s0 = performance.now(); }; u2.onend = () => { go(); if (s0) { const ms = (performance.now() - s0) / 'Operation: Website.'.length; if (ms > 15 && ms < 400) this.mpc = ms * 1.7 / 2.0; } }; } });
+const clip = sound && this.playClip(at);
+if (!clip) at(330, () => { this.zIn = performance.now(); this.say('Vanner Hime.', 1.5, 1.15); });
+if (!clip) at(1000, () => { const u2 = this.say('Operation: Website.', 1.7, 1.15); if (u2) { let s0 = 0; u2.onstart = () => { s0 = performance.now(); }; u2.onend = () => { go(); if (s0) { const ms = (performance.now() - s0) / 'Operation: Website.'.length; if (ms > 15 && ms < 400) this.mpc = ms * 1.7 / 2.0; } }; } });
 at(900, () => this.sfxBoot());
-let went = false; const go = () => { if (went) return; went = true; this.ci = -1; this.readOut(); }; this.readGo = go; at(this.sound && window.speechSynthesis ? 7000 : 1700, go);
+let went = false; const go = () => { if (went) return; went = true; this.ci = -1; this.readOut(); }; this.readGo = go; if (!clip) at(this.sound && window.speechSynthesis ? 7000 : 1700, go);
 if (!this.raf) this.loop();
 }
 loop() {
