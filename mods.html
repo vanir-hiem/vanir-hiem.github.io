@@ -371,7 +371,7 @@ const cv = document.createElement('canvas'); cv.className = 'vh-drip'; cv.setAtt
 const g = cv.getContext('2d'), flow = st.o.canvas, list = [], bits = [], FALL = 40; let last = 0, next = 0, fg = null;
 const pick = (x, y) => { try { if (!flow || !flow.width) return '#ff00ff'; if (!fg) fg = flow.getContext('2d'); const fx = Math.max(0, Math.min(flow.width - 1, Math.floor((x - st.o.bl) / flow.clientWidth * flow.width))), fy = Math.max(0, Math.min(flow.height - 1, Math.floor((y - st.o.bt) / flow.clientHeight * flow.height))); const d = fg.getImageData(fx, fy, 1, 1).data; return 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')'; } catch (e) { return '#ff00ff'; } };
 const tick = (ts) => {
-if (!el.isConnected) return; this.dripRaf = requestAnimationFrame(tick);
+if (!el.isConnected) return; this.dripRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
 const P = st.P || 5, bot = st.bot; if (!bot) return; const cols = bot.length, H = Math.max(...bot) + FALL + 8;
 if (cv.width !== cols || cv.height !== H) { cv.width = cols; cv.height = H; cv.style.width = cols * P + 'px'; cv.style.height = H * P + 'px'; cv.style.left = (-st.o.bl) + 'px'; cv.style.top = (-st.o.bt) + 'px'; }
@@ -392,7 +392,7 @@ for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.t -= dt; if (p
 };
 this.dripRaf = requestAnimationFrame(tick); };
 const live = new Set();
-if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
+if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90 && !(this.state && this.state.phase && this.state.phase !== 'done')) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
 const ro = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => draw(e.target))) : null;
 const scan = () => {
 document.querySelectorAll('#apps a[aria-label] .vh-btn').forEach((b) => { if (b.classList.contains('vh-plain')) return; b.style.color = getComputedStyle(b).backgroundColor; b.classList.add('vh-plain'); });
@@ -436,7 +436,7 @@ oc.width = w; oc.height = h; x.font = cs.fontWeight + ' ' + fs + 'px ' + cs.font
 const d = x.getImageData(0, 0, w, h).data, cols = []; for (let c = 0; c + P <= w; c += P) { let b = -1; for (let yy = h - 1; yy >= 0 && b < 0; yy--) for (let k = 0; k < P; k++) if (d[(yy * w + c + k) * 4 + 3] > 128) { b = yy; break; } cols.push(b); }
 return { el, cols, col: getComputedStyle(el).color }; }); };
 const tick = (ts) => {
-if (!wm.isConnected) return; this.logoRaf = requestAnimationFrame(tick);
+if (!wm.isConnected) return; this.logoRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
 if (!shapes) { shapes = measure(); if (!shapes) return; }
 const R = wm.getBoundingClientRect(); if (!R.width) return;
@@ -471,7 +471,7 @@ const g = cv.getContext('2d'), P = 4, RB = ['#ff3b3b', '#ff9f1c', '#ffff00', '#3
 let last = 0, prev = null, acc = 0;
 const size = () => { const W = Math.ceil(innerWidth / P), H = Math.ceil(innerHeight / P); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } };
 const tick = (ts) => {
-if (!mouth.isConnected) { cv.remove(); return; } this.barfRaf = requestAnimationFrame(tick);
+if (!mouth.isConnected) { cv.remove(); return; } this.barfRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts; size();
 const r = mouth.getBoundingClientRect(), open = r.width > 0 && parseFloat(getComputedStyle(mouth).opacity) > 0.5;
 const face = mouth.closest('g[transform]'), look = face ? (face.getAttribute('transform').match(/-?\d+(\.\d+)?/g) || [0, 0]).map(Number) : [0, 0];
@@ -730,7 +730,7 @@ const cv = document.createElement('canvas'); cv.className = 'vh-drip'; cv.setAtt
 const g = cv.getContext('2d'), flow = st.o.canvas, list = [], bits = [], FALL = 40; let last = 0, next = 0, fg = null;
 const pick = (x, y) => { try { if (!flow || !flow.width) return '#ff00ff'; if (!fg) fg = flow.getContext('2d'); const fx = Math.max(0, Math.min(flow.width - 1, Math.floor((x - st.o.bl) / flow.clientWidth * flow.width))), fy = Math.max(0, Math.min(flow.height - 1, Math.floor((y - st.o.bt) / flow.clientHeight * flow.height))); const d = fg.getImageData(fx, fy, 1, 1).data; return 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')'; } catch (e) { return '#ff00ff'; } };
 const tick = (ts) => {
-if (!el.isConnected) return; this.dripRaf = requestAnimationFrame(tick);
+if (!el.isConnected) return; this.dripRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
 const P = st.P || 5, bot = st.bot; if (!bot) return; const cols = bot.length, H = Math.max(...bot) + FALL + 8;
 if (cv.width !== cols || cv.height !== H) { cv.width = cols; cv.height = H; cv.style.width = cols * P + 'px'; cv.style.height = H * P + 'px'; cv.style.left = (-st.o.bl) + 'px'; cv.style.top = (-st.o.bt) + 'px'; }
@@ -751,7 +751,7 @@ for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.t -= dt; if (p
 };
 this.dripRaf = requestAnimationFrame(tick); };
 const live = new Set();
-if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
+if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90 && !(this.state && this.state.phase && this.state.phase !== 'done')) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
 const ro = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => draw(e.target))) : null;
 const scan = () => {
 document.querySelectorAll('#apps a[aria-label] .vh-btn').forEach((b) => { if (b.classList.contains('vh-plain')) return; b.style.color = getComputedStyle(b).backgroundColor; b.classList.add('vh-plain'); });
@@ -795,7 +795,7 @@ oc.width = w; oc.height = h; x.font = cs.fontWeight + ' ' + fs + 'px ' + cs.font
 const d = x.getImageData(0, 0, w, h).data, cols = []; for (let c = 0; c + P <= w; c += P) { let b = -1; for (let yy = h - 1; yy >= 0 && b < 0; yy--) for (let k = 0; k < P; k++) if (d[(yy * w + c + k) * 4 + 3] > 128) { b = yy; break; } cols.push(b); }
 return { el, cols, col: getComputedStyle(el).color }; }); };
 const tick = (ts) => {
-if (!wm.isConnected) return; this.logoRaf = requestAnimationFrame(tick);
+if (!wm.isConnected) return; this.logoRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
 if (!shapes) { shapes = measure(); if (!shapes) return; }
 const R = wm.getBoundingClientRect(); if (!R.width) return;
@@ -830,7 +830,7 @@ const g = cv.getContext('2d'), P = 4, RB = ['#ff3b3b', '#ff9f1c', '#ffff00', '#3
 let last = 0, prev = null, acc = 0;
 const size = () => { const W = Math.ceil(innerWidth / P), H = Math.ceil(innerHeight / P); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } };
 const tick = (ts) => {
-if (!mouth.isConnected) { cv.remove(); return; } this.barfRaf = requestAnimationFrame(tick);
+if (!mouth.isConnected) { cv.remove(); return; } this.barfRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts; size();
 const r = mouth.getBoundingClientRect(), open = r.width > 0 && parseFloat(getComputedStyle(mouth).opacity) > 0.5;
 const face = mouth.closest('g[transform]'), look = face ? (face.getAttribute('transform').match(/-?\d+(\.\d+)?/g) || [0, 0]).map(Number) : [0, 0];

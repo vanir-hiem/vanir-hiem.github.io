@@ -831,7 +831,7 @@ const cv = document.createElement('canvas'); cv.className = 'vh-drip'; cv.setAtt
 const g = cv.getContext('2d'), flow = st.o.canvas, list = [], bits = [], FALL = 40; let last = 0, next = 0, fg = null;
 const pick = (x, y) => { try { if (!flow || !flow.width) return '#ff00ff'; if (!fg) fg = flow.getContext('2d'); const fx = Math.max(0, Math.min(flow.width - 1, Math.floor((x - st.o.bl) / flow.clientWidth * flow.width))), fy = Math.max(0, Math.min(flow.height - 1, Math.floor((y - st.o.bt) / flow.clientHeight * flow.height))); const d = fg.getImageData(fx, fy, 1, 1).data; return 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')'; } catch (e) { return '#ff00ff'; } };
 const tick = (ts) => {
-if (!el.isConnected) return; this.dripRaf = requestAnimationFrame(tick);
+if (!el.isConnected) return; this.dripRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
 const P = st.P || 5, bot = st.bot; if (!bot) return; const cols = bot.length, H = Math.max(...bot) + FALL + 8;
 if (cv.width !== cols || cv.height !== H) { cv.width = cols; cv.height = H; cv.style.width = cols * P + 'px'; cv.style.height = H * P + 'px'; cv.style.left = (-st.o.bl) + 'px'; cv.style.top = (-st.o.bt) + 'px'; }
@@ -852,7 +852,7 @@ for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.t -= dt; if (p
 };
 this.dripRaf = requestAnimationFrame(tick); };
 const live = new Set();
-if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
+if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90 && !(this.state && this.state.phase && this.state.phase !== 'done')) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
 const ro = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => draw(e.target))) : null;
 const scan = () => {
 document.querySelectorAll('#apps a[aria-label] .vh-btn').forEach((b) => { if (b.classList.contains('vh-plain')) return; b.style.color = getComputedStyle(b).backgroundColor; b.classList.add('vh-plain'); });
@@ -896,7 +896,7 @@ oc.width = w; oc.height = h; x.font = cs.fontWeight + ' ' + fs + 'px ' + cs.font
 const d = x.getImageData(0, 0, w, h).data, cols = []; for (let c = 0; c + P <= w; c += P) { let b = -1; for (let yy = h - 1; yy >= 0 && b < 0; yy--) for (let k = 0; k < P; k++) if (d[(yy * w + c + k) * 4 + 3] > 128) { b = yy; break; } cols.push(b); }
 return { el, cols, col: getComputedStyle(el).color }; }); };
 const tick = (ts) => {
-if (!wm.isConnected) return; this.logoRaf = requestAnimationFrame(tick);
+if (!wm.isConnected) return; this.logoRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
 if (!shapes) { shapes = measure(); if (!shapes) return; }
 const R = wm.getBoundingClientRect(); if (!R.width) return;
@@ -931,7 +931,7 @@ const g = cv.getContext('2d'), P = 4, RB = ['#ff3b3b', '#ff9f1c', '#ffff00', '#3
 let last = 0, prev = null, acc = 0;
 const size = () => { const W = Math.ceil(innerWidth / P), H = Math.ceil(innerHeight / P); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } };
 const tick = (ts) => {
-if (!mouth.isConnected) { cv.remove(); return; } this.barfRaf = requestAnimationFrame(tick);
+if (!mouth.isConnected) { cv.remove(); return; } this.barfRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts; size();
 const r = mouth.getBoundingClientRect(), open = r.width > 0 && parseFloat(getComputedStyle(mouth).opacity) > 0.5;
 const face = mouth.closest('g[transform]'), look = face ? (face.getAttribute('transform').match(/-?\d+(\.\d+)?/g) || [0, 0]).map(Number) : [0, 0];
@@ -1008,6 +1008,7 @@ this.onResize = () => { const w = window.innerWidth, h = window.innerHeight, boa
 if (this.reduced() || this.state.phase === 'done') { this.setState({ phase: 'done' }); return; }
 this.loop(); let n = 0;
 const typeNext = () => { if (this.state.phase !== 'gate') return; n++; this.setState({ typed: n }); this.gateSfx('key'); if (n < 18) this.timers.push(setTimeout(typeNext, 70 + Math.random() * 90)); else this.blink(); };
+const unlock = () => { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; if (!this.gac) this.gac = new A(); if (this.gac.state === 'suspended') this.gac.resume(); } catch (e) {} }; ['pointerdown', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, unlock, { once: true, capture: true }));
 this.setState({ curOn: true }); this.timers.push(setTimeout(typeNext, 600));
 }
 blink() { let on = true; this.gateIv = setInterval(() => { if (this.state.phase !== 'gate') { clearInterval(this.gateIv); return; } on = !on; this.setState({ curOn: on }); if (on) this.gateSfx('beep'); }, 500); this.gateSfx('beep'); }
@@ -1168,7 +1169,7 @@ const CX = (FX0 + FX1) / 2, CY = (FY0 + FY1) / 2, kf = Math.min(1, (FX1 - FX0) /
 const nx0 = CX + (bx0 - CX) * kf, nx1 = CX + (bx1 - CX) * kf, ny0 = CY + (by0 - CY) * kf, ny1 = CY + (by1 - CY) * kf;
 const sx = nx0 < FX0 ? FX0 - nx0 : (nx1 > FX1 ? FX1 - nx1 : 0), sy2 = ny0 < FY0 ? FY0 - ny0 : (ny1 > FY1 ? FY1 - ny1 : 0);
 const pr = (u0, v0, z) => { const P = pr0(u0, v0, z); return [CX + (P[0] - CX) * kf + sx, CY + (P[1] - CY) * kf + sy2, P[2]]; };
-const line = (pts, dz, col, a, fz) => { x.strokeStyle = col; x.globalAlpha = a; x.beginPath(); pts.forEach((p, i) => { const P = pr(p[0], p[1], (fz == null ? zf(p[0], p[1]) : fz) + dz); if (i) x.lineTo(P[0], P[1]); else x.moveTo(P[0], P[1]); }); x.stroke(); };
+const line = (pts, dz, col, a, fz) => { x.strokeStyle = col; x.globalAlpha = a; x.beginPath(); pts.forEach((p, i) => { const P = pr(p[0], p[1], (fz == null ? zf(p[0], p[1]) : fz) + dz); if (i) x.lineTo(P[0], P[1]); else x.moveTo(P[0], P[1]); }); const b = x.shadowBlur; if (b > 0) { x.shadowBlur = 0; const lw = x.lineWidth; x.lineWidth = lw + b * 0.9; x.globalAlpha = a * 0.28; x.stroke(); x.lineWidth = lw; x.globalAlpha = a; x.stroke(); x.shadowBlur = b; } else x.stroke(); };
 const ribs = (pts, col, a, fz) => { x.strokeStyle = col; x.globalAlpha = a; x.beginPath(); pts.forEach((q) => { const z = fz == null ? zf(q[0], q[1]) : fz, A = pr(q[0], q[1], z - D), B = pr(q[0], q[1], z + D); x.moveTo(A[0], A[1]); x.lineTo(B[0], B[1]); }); x.stroke(); };
 const RIM = 1.1, rim = []; for (let j = 0; j <= 96; j++) { const a = j / 96 * TAU; rim.push([Math.cos(a) * RIM, Math.sin(a) * RIM]); }
 x.lineCap = 'round'; x.lineWidth = 3; line(rim, BK, DIM, 0.9); x.lineWidth = 1.2; ribs(rim.filter((q, j) => j % 4 === 0), '#1fd84a', 0.3);
@@ -1535,7 +1536,7 @@ const cv = document.createElement('canvas'); cv.className = 'vh-drip'; cv.setAtt
 const g = cv.getContext('2d'), flow = st.o.canvas, list = [], bits = [], FALL = 40; let last = 0, next = 0, fg = null;
 const pick = (x, y) => { try { if (!flow || !flow.width) return '#ff00ff'; if (!fg) fg = flow.getContext('2d'); const fx = Math.max(0, Math.min(flow.width - 1, Math.floor((x - st.o.bl) / flow.clientWidth * flow.width))), fy = Math.max(0, Math.min(flow.height - 1, Math.floor((y - st.o.bt) / flow.clientHeight * flow.height))); const d = fg.getImageData(fx, fy, 1, 1).data; return 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')'; } catch (e) { return '#ff00ff'; } };
 const tick = (ts) => {
-if (!el.isConnected) return; this.dripRaf = requestAnimationFrame(tick);
+if (!el.isConnected) return; this.dripRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
 const P = st.P || 5, bot = st.bot; if (!bot) return; const cols = bot.length, H = Math.max(...bot) + FALL + 8;
 if (cv.width !== cols || cv.height !== H) { cv.width = cols; cv.height = H; cv.style.width = cols * P + 'px'; cv.style.height = H * P + 'px'; cv.style.left = (-st.o.bl) + 'px'; cv.style.top = (-st.o.bt) + 'px'; }
@@ -1556,7 +1557,7 @@ for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.t -= dt; if (p
 };
 this.dripRaf = requestAnimationFrame(tick); };
 const live = new Set();
-if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
+if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90 && !(this.state && this.state.phase && this.state.phase !== 'done')) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
 const ro = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => draw(e.target))) : null;
 const scan = () => {
 document.querySelectorAll('#apps a[aria-label] .vh-btn').forEach((b) => { if (b.classList.contains('vh-plain')) return; b.style.color = getComputedStyle(b).backgroundColor; b.classList.add('vh-plain'); });
@@ -1600,7 +1601,7 @@ oc.width = w; oc.height = h; x.font = cs.fontWeight + ' ' + fs + 'px ' + cs.font
 const d = x.getImageData(0, 0, w, h).data, cols = []; for (let c = 0; c + P <= w; c += P) { let b = -1; for (let yy = h - 1; yy >= 0 && b < 0; yy--) for (let k = 0; k < P; k++) if (d[(yy * w + c + k) * 4 + 3] > 128) { b = yy; break; } cols.push(b); }
 return { el, cols, col: getComputedStyle(el).color }; }); };
 const tick = (ts) => {
-if (!wm.isConnected) return; this.logoRaf = requestAnimationFrame(tick);
+if (!wm.isConnected) return; this.logoRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 if (ts - last < 33) return; const dt = Math.min(0.06, (ts - (last || ts)) / 1000); last = ts;
 if (!shapes) { shapes = measure(); if (!shapes) return; }
 const R = wm.getBoundingClientRect(); if (!R.width) return;
@@ -1635,7 +1636,7 @@ const g = cv.getContext('2d'), P = 4, RB = ['#ff3b3b', '#ff9f1c', '#ffff00', '#3
 let last = 0, prev = null, acc = 0;
 const size = () => { const W = Math.ceil(innerWidth / P), H = Math.ceil(innerHeight / P); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } };
 const tick = (ts) => {
-if (!mouth.isConnected) { cv.remove(); return; } this.barfRaf = requestAnimationFrame(tick);
+if (!mouth.isConnected) { cv.remove(); return; } this.barfRaf = requestAnimationFrame(tick); if (this.state && this.state.phase && this.state.phase !== 'done') return;
 const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts; size();
 const r = mouth.getBoundingClientRect(), open = r.width > 0 && parseFloat(getComputedStyle(mouth).opacity) > 0.5;
 const face = mouth.closest('g[transform]'), look = face ? (face.getAttribute('transform').match(/-?\d+(\.\d+)?/g) || [0, 0]).map(Number) : [0, 0];
@@ -1712,6 +1713,7 @@ this.onResize = () => { const w = window.innerWidth, h = window.innerHeight, boa
 if (this.reduced() || this.state.phase === 'done') { this.setState({ phase: 'done' }); return; }
 this.loop(); let n = 0;
 const typeNext = () => { if (this.state.phase !== 'gate') return; n++; this.setState({ typed: n }); this.gateSfx('key'); if (n < 18) this.timers.push(setTimeout(typeNext, 70 + Math.random() * 90)); else this.blink(); };
+const unlock = () => { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; if (!this.gac) this.gac = new A(); if (this.gac.state === 'suspended') this.gac.resume(); } catch (e) {} }; ['pointerdown', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, unlock, { once: true, capture: true }));
 this.setState({ curOn: true }); this.timers.push(setTimeout(typeNext, 600));
 }
 blink() { let on = true; this.gateIv = setInterval(() => { if (this.state.phase !== 'gate') { clearInterval(this.gateIv); return; } on = !on; this.setState({ curOn: on }); if (on) this.gateSfx('beep'); }, 500); this.gateSfx('beep'); }
@@ -1847,7 +1849,7 @@ const figC = ['#3bd5ff', '#ffff00', '#ff9f1c', '#b06bff', '#b06bff', '#3bff6b', 
 return { rings, fig, figC };
 }
 drawModel(now) {
-const c = this.modelEl; if (!c) return; const W = 390, H = 844; const x = this.fit(c, W, H);
+const c = this.modelEl; if (!c) return; const W = 390, H = 844; const x = this.fit(c, W, H, 1);
 x.clearRect(0, 0, W, H); x.save();
 const TAU = Math.PI * 2, cur = this.state.cur, M = this.mesh, D = 0.1, FZ = 0;
 if (cur < 0 || !this.lockT) this.lockT = [];
@@ -1872,7 +1874,7 @@ const CX = (FX0 + FX1) / 2, CY = (FY0 + FY1) / 2, kf = Math.min(1, (FX1 - FX0) /
 const nx0 = CX + (bx0 - CX) * kf, nx1 = CX + (bx1 - CX) * kf, ny0 = CY + (by0 - CY) * kf, ny1 = CY + (by1 - CY) * kf;
 const sx = nx0 < FX0 ? FX0 - nx0 : (nx1 > FX1 ? FX1 - nx1 : 0), sy2 = ny0 < FY0 ? FY0 - ny0 : (ny1 > FY1 ? FY1 - ny1 : 0);
 const pr = (u0, v0, z) => { const P = pr0(u0, v0, z); return [CX + (P[0] - CX) * kf + sx, CY + (P[1] - CY) * kf + sy2, P[2]]; };
-const line = (pts, dz, col, a, fz) => { x.strokeStyle = col; x.globalAlpha = a; x.beginPath(); pts.forEach((p, i) => { const P = pr(p[0], p[1], (fz == null ? zf(p[0], p[1]) : fz) + dz); if (i) x.lineTo(P[0], P[1]); else x.moveTo(P[0], P[1]); }); x.stroke(); };
+const line = (pts, dz, col, a, fz) => { x.strokeStyle = col; x.globalAlpha = a; x.beginPath(); pts.forEach((p, i) => { const P = pr(p[0], p[1], (fz == null ? zf(p[0], p[1]) : fz) + dz); if (i) x.lineTo(P[0], P[1]); else x.moveTo(P[0], P[1]); }); const b = x.shadowBlur; if (b > 0) { x.shadowBlur = 0; const lw = x.lineWidth; x.lineWidth = lw + b * 0.9; x.globalAlpha = a * 0.28; x.stroke(); x.lineWidth = lw; x.globalAlpha = a; x.stroke(); x.shadowBlur = b; } else x.stroke(); };
 const ribs = (pts, col, a, fz) => { x.strokeStyle = col; x.globalAlpha = a; x.beginPath(); pts.forEach((q) => { const z = fz == null ? zf(q[0], q[1]) : fz, A = pr(q[0], q[1], z - D), B = pr(q[0], q[1], z + D); x.moveTo(A[0], A[1]); x.lineTo(B[0], B[1]); }); x.stroke(); };
 const RIM = 1.1, rim = []; for (let j = 0; j <= 96; j++) { const a = j / 96 * TAU; rim.push([Math.cos(a) * RIM, Math.sin(a) * RIM]); }
 x.lineCap = 'round'; x.lineWidth = 3; line(rim, BK, DIM, 0.9); x.lineWidth = 1.2; ribs(rim.filter((q, j) => j % 4 === 0), '#1fd84a', 0.3);
