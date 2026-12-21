@@ -1053,10 +1053,10 @@ if (!u) { tickAll(); return; }
 let started = false, gotB = false;
 const toWord = (ci) => { let k = 0; while (k + 1 < starts.length && starts[k + 1] <= ci) k++; return k; };
 u.onboundary = (e) => { if (ticking || (e.name && e.name !== 'word')) return; gotB = true; const k = toWord(e.charIndex || 0); while (this.ci < k) this.advance(); };
-u.onstart = () => { started = true; this.advance(); at(220, () => { if (!gotB && !ticking) { ticking = true; let t = 0; words.forEach((w, k) => { if (k) at(t, () => { while (this.ci < k) this.advance(); }); t += 60 + w.length * 42; }); at(t + 120, finish); } }); };
+u.onstart = () => { started = true; this.advance(); at(220, () => { if (!gotB && !ticking) { ticking = true; let t = 0; const mpc = this.mpc || 42; words.forEach((w, k) => { if (k) at(t, () => { while (this.ci < k) this.advance(); }); t += (w.length + 1) * mpc; }); at(t + 3000, () => { while (this.ci < this.W.length - 1) this.advance(); finish(); }); } }); };
 u.onend = () => { while (this.ci < this.W.length - 1) this.advance(); finish(); };
 at(2500, () => { if (!started) { window.speechSynthesis.cancel(); tickAll(); } });
-at(9000, () => { if (!ticking && !done) { while (this.ci < this.W.length - 1) this.advance(); finish(); } });
+at(15000, () => { if (!done) { while (this.ci < this.W.length - 1) this.advance(); finish(); } });
 }
 audio() { if (!this.sound) return null; if (!this.ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = new A(); } if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; }
 tone(f, at, dur, type, vol, f2) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0); const o = a.createOscillator(), g = a.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02); }
@@ -1075,9 +1075,9 @@ if (this.state.phase !== 'gate') this.setState({ phase: 'closing' });
 at(280, () => { this.setState({ phase: 'hud', cur: -1 }); this.moveIris(1, 650); this.sfxIris(true); });
 this.zIn = 0; this.zOut = 0;
 at(330, () => { this.zIn = performance.now(); this.say('Vanner Hime.', 1.5, 1.15); });
-at(1000, () => this.say('Operation: Website.', 1.7, 1.15));
+at(1000, () => { const u2 = this.say('Operation: Website.', 1.7, 1.15); if (u2) { let s0 = 0; u2.onstart = () => { s0 = performance.now(); }; u2.onend = () => { go(); if (s0) { const ms = (performance.now() - s0) / 'Operation: Website.'.length; if (ms > 15 && ms < 400) this.mpc = ms * 1.7 / 2.0; } }; } });
 at(900, () => this.sfxBoot());
-at(1700, () => { this.ci = -1; this.readOut(); });
+let went = false; const go = () => { if (went) return; went = true; this.ci = -1; this.readOut(); }; this.readGo = go; at(this.sound && window.speechSynthesis ? 7000 : 1700, go);
 if (!this.raf) this.loop();
 }
 loop() {
@@ -1757,10 +1757,10 @@ if (!u) { tickAll(); return; }
 let started = false, gotB = false;
 const toWord = (ci) => { let k = 0; while (k + 1 < starts.length && starts[k + 1] <= ci) k++; return k; };
 u.onboundary = (e) => { if (ticking || (e.name && e.name !== 'word')) return; gotB = true; const k = toWord(e.charIndex || 0); while (this.ci < k) this.advance(); };
-u.onstart = () => { started = true; this.advance(); at(220, () => { if (!gotB && !ticking) { ticking = true; let t = 0; words.forEach((w, k) => { if (k) at(t, () => { while (this.ci < k) this.advance(); }); t += 60 + w.length * 42; }); at(t + 120, finish); } }); };
+u.onstart = () => { started = true; this.advance(); at(220, () => { if (!gotB && !ticking) { ticking = true; let t = 0; const mpc = this.mpc || 42; words.forEach((w, k) => { if (k) at(t, () => { while (this.ci < k) this.advance(); }); t += (w.length + 1) * mpc; }); at(t + 3000, () => { while (this.ci < this.W.length - 1) this.advance(); finish(); }); } }); };
 u.onend = () => { while (this.ci < this.W.length - 1) this.advance(); finish(); };
 at(2500, () => { if (!started) { window.speechSynthesis.cancel(); tickAll(); } });
-at(9000, () => { if (!ticking && !done) { while (this.ci < this.W.length - 1) this.advance(); finish(); } });
+at(15000, () => { if (!done) { while (this.ci < this.W.length - 1) this.advance(); finish(); } });
 }
 audio() { if (!this.sound) return null; if (!this.ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = new A(); } if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; }
 tone(f, at, dur, type, vol, f2) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0); const o = a.createOscillator(), g = a.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02); }
@@ -1779,9 +1779,9 @@ if (this.state.phase !== 'gate') this.setState({ phase: 'closing' });
 at(280, () => { this.setState({ phase: 'hud', cur: -1 }); this.moveIris(1, 650); this.sfxIris(true); });
 this.zIn = 0; this.zOut = 0;
 at(330, () => { this.zIn = performance.now(); this.say('Vanner Hime.', 1.5, 1.15); });
-at(1000, () => this.say('Operation: Website.', 1.7, 1.15));
+at(1000, () => { const u2 = this.say('Operation: Website.', 1.7, 1.15); if (u2) { let s0 = 0; u2.onstart = () => { s0 = performance.now(); }; u2.onend = () => { go(); if (s0) { const ms = (performance.now() - s0) / 'Operation: Website.'.length; if (ms > 15 && ms < 400) this.mpc = ms * 1.7 / 2.0; } }; } });
 at(900, () => this.sfxBoot());
-at(1700, () => { this.ci = -1; this.readOut(); });
+let went = false; const go = () => { if (went) return; went = true; this.ci = -1; this.readOut(); }; this.readGo = go; at(this.sound && window.speechSynthesis ? 7000 : 1700, go);
 if (!this.raf) this.loop();
 }
 loop() {
