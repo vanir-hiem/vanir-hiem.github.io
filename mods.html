@@ -7,6 +7,13 @@
 <meta name="description" content="Game mods by vanir.heim, including Enhanced First Person Mode for Planet Coaster 2.">
 <meta property="og:title" content="Mods · vanir.heim">
 <meta property="og:description" content="Game mods by vanir.heim, including Enhanced First Person Mode for Planet Coaster 2.">
+<!-- share -->
+<link rel="icon" href="media/icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="media/icon-180.png">
+<link rel="canonical" href="https://vanir-hiem.github.io/mods.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="vanir.heim"><meta property="og:url" content="https://vanir-hiem.github.io/mods.html">
+<meta property="og:image" content="https://vanir-hiem.github.io/media/share-mods.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The vanir.heim pixel head and rainbow logo">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /share -->
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>html,body{margin:0;background:#000;color:#fff}noscript p{font:20px monospace;padding:24px}</style>
@@ -229,15 +236,21 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 
 const SUITE = {"fpe": {"key": "fpe", "name": "FP Enhanced Mode", "mark": "FP+", "cardImg": "media/fpe-title.jpg", "color": "#ff3b3b", "repo": "fp-enhanced-pc2", "ver": "v1.0", "tag": "v1.0", "short": "general QoL fixes for first person mode.", "media": [["media/fpe-title.jpg", "Enhanced First Person Mode for Planet Coaster 2"]], "lede": "Walk your park in first person without getting thrown out. Right-click no longer exits, Esc leaves the camera where you are standing, movement is faster with better jumping, and you can open and close animated doors. Made for story-driven and walkthrough parks.", "feats": ["Stay in first person: right-click no longer exits; double right-click is a safety exit", "Leave where you stand: Esc keeps the overview camera at your spot", "Better movement: faster walking and running, higher jumps, jump across gaps and off paths and stairs", "Doors: look at an animated door and click to open or close it; trigger-only doors show as Locked for scripted moments", "Works with the game’s own event sequencers and ride boarding", "You can still close the end-of-day park report while in first person"], "needsLabel": "needs", "needs": "Planet Coaster 2 with ACSE and ForgeUtils (both on Nexus Mods). Tested on game version 1.13.2.", "links": [{"label": "GET IT ON NEXUS MODS", "href": "https://www.nexusmods.com/planetcoaster2/mods/89"}], "note": ""}};
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { pz: 1, open: null, pic: 0, rel: {} };
+constructor(p) { super(p); this.links = vhLinks(SUITE, false); this.state = { pz: 1, open: this.links.now().open, pic: 0, rel: {} };
 this.setCloseBtn = (el) => { this.closeBtn = el; };
 this.openers = {}; Object.keys(SUITE).forEach((k) => { this.openers[k] = () => this.openApp(k); });
-this.closeDlg = () => { if (!this.state.open) return; const k = this.state.open; this.setState({ open: null }); setTimeout(() => { const b = document.querySelector('section[aria-label="' + SUITE[k].name + '"] .vh-btn'); if (b) b.focus(); }, 0); };
+this.closeDlg = () => { if (this.state.open) this.links.go('home', null); };
 this.stopDlg = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
 this.prevPic = () => { const n = SUITE[this.state.open].media.length; this.setState({ pic: (this.state.pic + n - 1) % n }); };
 this.nextPic = () => { const n = SUITE[this.state.open].media.length; this.setState({ pic: (this.state.pic + 1) % n }); };
 }
-openApp(k) { if (this.state.open === k) return; this.setState({ open: k, pic: 0 }); setTimeout(() => { if (this.closeBtn) this.closeBtn.focus(); }, 30); }
+openApp(k) { this.links.go('home', k); }
+show(to) {
+// the address changed: show what it names
+const was = this.state.open; if (was === to.open) return;
+this.setState({ open: to.open, pic: 0, zoom: false });
+setTimeout(() => { if (to.open) { if (this.closeBtn) this.closeBtn.focus(); } else if (was) { const b = document.querySelector('section[aria-label="' + SUITE[was].name + '"]'); if (b) b.focus(); } }, 30);
+}
 loadReleases() {
 // the newest release of each app, straight from GitHub, so the buttons follow every new version with no edits here
 Object.keys(SUITE).forEach((k) => {
@@ -245,9 +258,9 @@ if (!SUITE[k].repo) return;
 fetch('https://api.github.com/repos/vanir-hiem/' + SUITE[k].repo + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
 .then((r) => (r.ok ? r.json() : null)).then((j) => {
 if (!j || !j.tag_name) return;
-const files = (j.assets || []).filter((a) => !/\.sha256$|\.blockmap$|\.yml$/i.test(a.name)).map((a) => {
-const os = /\.exe$/i.test(a.name) ? 'WINDOWS' : /\.dmg$/i.test(a.name) ? 'MAC' : /\.(tar\.gz|tgz|zip)$/i.test(a.name) ? (/\.zip$/i.test(a.name) ? 'ZIP' : 'TAR.GZ') : 'FILE';
-return { href: a.browser_download_url, os, mb: Math.max(1, Math.round(a.size / 1048576)) }; });
+const files = (j.assets || []).filter((a) => !/\.sha256$|^sha256sums|\.blockmap$|\.yml$/i.test(a.name)).map((a) => {
+const os = /\.exe$/i.test(a.name) ? 'WINDOWS' : /\.dmg$/i.test(a.name) ? 'MAC' : /\.(tar\.gz|tgz|zip)$/i.test(a.name) ? (/\.zip$/i.test(a.name) ? 'ZIP' : 'LINUX') : 'FILE';
+return { href: a.browser_download_url, os, mb: Math.max(1, Math.round(a.size / 1048576)) }; }).sort((x, y) => ['WINDOWS', 'MAC', 'ZIP', 'LINUX', 'FILE'].indexOf(x.os) - ['WINDOWS', 'MAC', 'ZIP', 'LINUX', 'FILE'].indexOf(y.os));
 this.setState((st) => ({ rel: Object.assign({}, st.rel, { [k]: { tag: j.tag_name, files } }) }));
 }).catch(() => {});
 });
@@ -569,7 +582,7 @@ new MutationObserver(dlgScan).observe(document.body, { childList: true, subtree:
 }
 componentDidMount() {
 this.startFrames();
-this.loadReleases(); this.onKey = (e) => { if (this.state.zoom) { if (e.key === 'Escape') { this.setState({ zoom: false }); return; } } if (!this.state.open) return; if (e.key === 'Escape') this.closeDlg(); else if (e.key === 'ArrowLeft' && SUITE[this.state.open].media.length > 1) this.prevPic(); else if (e.key === 'ArrowRight' && SUITE[this.state.open].media.length > 1) this.nextPic(); }; window.addEventListener('keydown', this.onKey);
+this.links.follow((to) => this.show(to)); this.loadReleases(); this.onKey = (e) => { if (this.state.zoom) { if (e.key === 'Escape') { this.setState({ zoom: false }); return; } } if (!this.state.open) return; if (e.key === 'Escape') this.closeDlg(); else if (e.key === 'ArrowLeft' && SUITE[this.state.open].media.length > 1) this.prevPic(); else if (e.key === 'ArrowRight' && SUITE[this.state.open].media.length > 1) this.nextPic(); }; window.addEventListener('keydown', this.onKey);
 this.startCursor(); this.startPull(); this.onResize = () => this.setState({ pz: Math.min(1, window.innerWidth / 1280) }); this.onResize(); window.addEventListener('resize', this.onResize); }
 componentWillUnmount() { if (this.cardKeys) document.removeEventListener('keydown', this.cardKeys); if (this.frameMo) this.frameMo.disconnect(); if (this.frameRaf) cancelAnimationFrame(this.frameRaf); if (this.dripRaf) cancelAnimationFrame(this.dripRaf); if (this.logoRaf) cancelAnimationFrame(this.logoRaf); if (this.barfRaf) cancelAnimationFrame(this.barfRaf); clearTimeout(this.spewT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('pointermove', this.onPull); document.documentElement.removeEventListener('pointerleave', this.onPullOut); if (this.curOff) this.curOff(); window.removeEventListener('resize', this.onResize); }
 zoomInit() {
@@ -607,15 +620,21 @@ return { pageZoom: st.pz, open: this.openers, ver, dlg, zoom: this.zoomVals(st),
 
 const SUITE = {"fpe": {"key": "fpe", "name": "FP Enhanced Mode", "mark": "FP+", "cardImg": "media/fpe-title.jpg", "color": "#ff3b3b", "repo": "fp-enhanced-pc2", "ver": "v1.0", "tag": "v1.0", "short": "general QoL fixes for first person mode.", "media": [["media/fpe-title.jpg", "Enhanced First Person Mode for Planet Coaster 2"]], "lede": "Walk your park in first person without getting thrown out. Right-click no longer exits, Esc leaves the camera where you are standing, movement is faster with better jumping, and you can open and close animated doors. Made for story-driven and walkthrough parks.", "feats": ["Stay in first person: right-click no longer exits; double right-click is a safety exit", "Leave where you stand: Esc keeps the overview camera at your spot", "Better movement: faster walking and running, higher jumps, jump across gaps and off paths and stairs", "Doors: look at an animated door and click to open or close it; trigger-only doors show as Locked for scripted moments", "Works with the game’s own event sequencers and ride boarding", "You can still close the end-of-day park report while in first person"], "needsLabel": "needs", "needs": "Planet Coaster 2 with ACSE and ForgeUtils (both on Nexus Mods). Tested on game version 1.13.2.", "links": [{"label": "GET IT ON NEXUS MODS", "href": "https://www.nexusmods.com/planetcoaster2/mods/89"}], "note": ""}};
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { pz: 1, open: null, pic: 0, rel: {} };
+constructor(p) { super(p); this.links = vhLinks(SUITE, false); this.state = { pz: 1, open: this.links.now().open, pic: 0, rel: {} };
 this.setCloseBtn = (el) => { this.closeBtn = el; };
 this.openers = {}; Object.keys(SUITE).forEach((k) => { this.openers[k] = () => this.openApp(k); });
-this.closeDlg = () => { if (!this.state.open) return; const k = this.state.open; this.setState({ open: null }); setTimeout(() => { const b = document.querySelector('section[aria-label="' + SUITE[k].name + '"] .vh-btn'); if (b) b.focus(); }, 0); };
+this.closeDlg = () => { if (this.state.open) this.links.go('home', null); };
 this.stopDlg = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
 this.prevPic = () => { const n = SUITE[this.state.open].media.length; this.setState({ pic: (this.state.pic + n - 1) % n }); };
 this.nextPic = () => { const n = SUITE[this.state.open].media.length; this.setState({ pic: (this.state.pic + 1) % n }); };
 }
-openApp(k) { if (this.state.open === k) return; this.setState({ open: k, pic: 0 }); setTimeout(() => { if (this.closeBtn) this.closeBtn.focus(); }, 30); }
+openApp(k) { this.links.go('home', k); }
+show(to) {
+// the address changed: show what it names
+const was = this.state.open; if (was === to.open) return;
+this.setState({ open: to.open, pic: 0, zoom: false });
+setTimeout(() => { if (to.open) { if (this.closeBtn) this.closeBtn.focus(); } else if (was) { const b = document.querySelector('section[aria-label="' + SUITE[was].name + '"]'); if (b) b.focus(); } }, 30);
+}
 loadReleases() {
 // the newest release of each app, straight from GitHub, so the buttons follow every new version with no edits here
 Object.keys(SUITE).forEach((k) => {
@@ -623,9 +642,9 @@ if (!SUITE[k].repo) return;
 fetch('https://api.github.com/repos/vanir-hiem/' + SUITE[k].repo + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
 .then((r) => (r.ok ? r.json() : null)).then((j) => {
 if (!j || !j.tag_name) return;
-const files = (j.assets || []).filter((a) => !/\.sha256$|\.blockmap$|\.yml$/i.test(a.name)).map((a) => {
-const os = /\.exe$/i.test(a.name) ? 'WINDOWS' : /\.dmg$/i.test(a.name) ? 'MAC' : /\.(tar\.gz|tgz|zip)$/i.test(a.name) ? (/\.zip$/i.test(a.name) ? 'ZIP' : 'TAR.GZ') : 'FILE';
-return { href: a.browser_download_url, os, mb: Math.max(1, Math.round(a.size / 1048576)) }; });
+const files = (j.assets || []).filter((a) => !/\.sha256$|^sha256sums|\.blockmap$|\.yml$/i.test(a.name)).map((a) => {
+const os = /\.exe$/i.test(a.name) ? 'WINDOWS' : /\.dmg$/i.test(a.name) ? 'MAC' : /\.(tar\.gz|tgz|zip)$/i.test(a.name) ? (/\.zip$/i.test(a.name) ? 'ZIP' : 'LINUX') : 'FILE';
+return { href: a.browser_download_url, os, mb: Math.max(1, Math.round(a.size / 1048576)) }; }).sort((x, y) => ['WINDOWS', 'MAC', 'ZIP', 'LINUX', 'FILE'].indexOf(x.os) - ['WINDOWS', 'MAC', 'ZIP', 'LINUX', 'FILE'].indexOf(y.os));
 this.setState((st) => ({ rel: Object.assign({}, st.rel, { [k]: { tag: j.tag_name, files } }) }));
 }).catch(() => {});
 });
@@ -947,7 +966,7 @@ new MutationObserver(dlgScan).observe(document.body, { childList: true, subtree:
 }
 componentDidMount() {
 this.startFrames();
-this.loadReleases(); this.onKey = (e) => { if (this.state.zoom) { if (e.key === 'Escape') { this.setState({ zoom: false }); return; } } if (!this.state.open) return; if (e.key === 'Escape') this.closeDlg(); else if (e.key === 'ArrowLeft' && SUITE[this.state.open].media.length > 1) this.prevPic(); else if (e.key === 'ArrowRight' && SUITE[this.state.open].media.length > 1) this.nextPic(); }; window.addEventListener('keydown', this.onKey);
+this.links.follow((to) => this.show(to)); this.loadReleases(); this.onKey = (e) => { if (this.state.zoom) { if (e.key === 'Escape') { this.setState({ zoom: false }); return; } } if (!this.state.open) return; if (e.key === 'Escape') this.closeDlg(); else if (e.key === 'ArrowLeft' && SUITE[this.state.open].media.length > 1) this.prevPic(); else if (e.key === 'ArrowRight' && SUITE[this.state.open].media.length > 1) this.nextPic(); }; window.addEventListener('keydown', this.onKey);
 this.startCursor(); this.startPull(); this.onResize = () => this.setState({ pz: Math.min(1, window.innerWidth / 390) }); this.onResize(); window.addEventListener('resize', this.onResize); }
 componentWillUnmount() { if (this.cardKeys) document.removeEventListener('keydown', this.cardKeys); if (this.frameMo) this.frameMo.disconnect(); if (this.frameRaf) cancelAnimationFrame(this.frameRaf); if (this.dripRaf) cancelAnimationFrame(this.dripRaf); if (this.logoRaf) cancelAnimationFrame(this.logoRaf); if (this.barfRaf) cancelAnimationFrame(this.barfRaf); clearTimeout(this.spewT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('pointermove', this.onPull); document.documentElement.removeEventListener('pointerleave', this.onPullOut); if (this.curOff) this.curOff(); window.removeEventListener('resize', this.onResize); }
 zoomInit() {
@@ -983,6 +1002,7 @@ return { pageZoom: st.pz, open: this.openers, ver, dlg, zoom: this.zoomVals(st),
 </script>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
+<script src="links.js"></script>
 <script src="vh.js"></script>
 <script src="nero.js"></script>
 </body>
