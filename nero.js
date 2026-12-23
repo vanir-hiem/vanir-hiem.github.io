@@ -230,7 +230,7 @@
   const placeBed = () => { const tv = $('#tv'); if (!tv) { bedBack.remove(); bedFront.remove(); return; }
     const keys = pc(tv, 'keys', 64, 8, 46), r = keys.range(), z = zoomOf(tv), s = tv.querySelector('svg'), w = parseFloat(s.getAttribute('width')) * z, m = rect(tv);
     if (phone) { bed.x = Math.min(stage.clientWidth - 26 * PX - 1, m.r + 6); bed.y = keys.top(r[1]) + 26; } else { bed.x = (m.l + m.r) / 2 - w / 2 - 26 * PX - 6; bed.y = keys.top(r[0]) + 30; }
-    [bedBack, bedFront].forEach((c) => { if (!c.isConnected) stage.appendChild(c); c.style.left = Math.round(bed.x - 26 * PX) + 'px'; c.style.top = Math.round(bed.y - 28 * PX) + 'px'; }); };
+    [bedBack, bedFront].forEach((c) => { if (!c.isConnected) stage.appendChild(c); const l = Math.round(bed.x - 26 * PX) + 'px', t = Math.round(bed.y - 28 * PX) + 'px'; if (c.style.left !== l) c.style.left = l; if (c.style.top !== t) c.style.top = t; }); };
   (() => { // the bed: a squashy blue ring, a cream blanket and his name on the front
     const f = (c, x, y, w, h, q) => { c.fillStyle = q; c.fillRect(x, y, w, h); }, B = bedBack.getContext('2d'), F = bedFront.getContext('2d');
     const oval = (c, cx, cy, rx, ry, q, from, to) => { for (let y = Math.max(from ?? -99, Math.ceil(cy - ry)); y <= Math.min(to ?? 99, cy + ry); y++) { const w = Math.floor(rx * Math.sqrt(Math.max(0, 1 - ((y - cy) / ry) ** 2))); f(c, cx - w, y, w * 2, 1, q); } };
@@ -379,7 +379,7 @@
   let born = 0, before = 0, drawn = 0, lastLook = '', ready = false;
   const introOn = () => !!$('[role="dialog"][aria-label="Intro"]');
   const frame = (ts) => { requestAnimationFrame(frame); const dt = Math.min(0.05, (ts - before) / 1000 || 0); before = ts; const away = !ready || introOn();
-    if (away !== held) { held = away; [cv, bedBack, bedFront, cup].forEach((c) => { c.style.visibility = away ? 'hidden' : ''; }); if (away) says.style.display = 'none'; } if (away) return;
+    if (away !== held) { held = away; [cv, cup].forEach((c) => { c.style.visibility = away ? 'hidden' : ''; }); if (away) says.style.display = 'none'; } if (away) return;
     mouse.run *= Math.pow(0.35, dt);
     if (cat.on) { if (!cat.on.ok()) { cat.on = null; layer('front'); cat.sink = 0; if (!still) interrupt(ACTS.fall); } else { const r = cat.on.range(); cat.x = clamp(r[0] + cat.u, r[0], Math.max(r[0], r[1])); const y = cat.on.top(cat.x) + PX; cat.y = Math.abs(y - cat.y) > 60 ? y : cat.y + (y - cat.y) * Math.min(1, dt * 16); } }
     if (job) { const j = job; j.t += dt; let done; try { done = j.fn(dt, j.t); } catch (e) { job = null; j.no(e); return; } if (done && job === j) { job = null; j.ok(); } }
@@ -402,8 +402,11 @@
     if (e.target.closest && e.target.closest('a, button, input, [role="button"], [role="dialog"]')) return; if (!hit(e)) return; // links and buttons always win over the cat
     if (cat.asleep) { if (!cat.poked) { cat.poked = performance.now() + 2200; quip('poke'); } else { cat.asleep = false; interrupt(ACTS.pet); } } else interrupt(ACTS.pet); });
 
+  // his bed is part of the furniture: there from the first moment, and it moves with the computer
+  const furnish = () => { requestAnimationFrame(furnish); stage = HOME.firstElementChild || stage; if (stage) placeBed(); }; furnish();
+
   const begin = () => { stage = HOME.firstElementChild; if (!stage || introOn()) return setTimeout(begin, 300); const first = $('.vh-grow') && !still ? 5600 : 900;
-    setTimeout(async () => { try { await document.fonts.ready; } catch (e) {} if (introOn()) return begin(); born = performance.now(); placeBed(); setInterval(() => { if (stage.isConnected) placeBed(); }, 1000); layer('front'); ready = true; held = true;
+    setTimeout(async () => { try { await document.fonts.ready; } catch (e) {} if (introOn()) return begin(); born = performance.now(); layer('front'); ready = true; held = true;
       if (still) { const p = bed.ok() ? bed : perches().find((q) => q.kind === 'panel' || q.kind === 'logo'); if (p) { const r = p.range(); cat.x = r[0] + 1; setOn(p); act('curl', {}, 0); } requestAnimationFrame(frame); return; } // calm version: he sleeps
       requestAnimationFrame(frame); live(); }, first); };
   const go = (n) => () => { if (ready && !still) interrupt(ACTS[n]); };
