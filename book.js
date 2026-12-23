@@ -2,7 +2,7 @@
    KEY is the form's Web3Forms access key. It is meant to be public: it only lets the form send to the inbox it was made for. */
 (function () {
   'use strict';
-  const KEY = '';
+  const KEY = '0b7a3a67-b7e0-43a6-8b5b-c29853785154';
   const SERVICES = [ // [name, small line under it, price]
     ['DJ LOGOS + VISUALS', 'made in Blender', '$25'],
     ['MEDIA DIGITIZATION', 'DVDs and CDs', '$25 per hour'],
