@@ -79,12 +79,12 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </div>
 <div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<div style="position: relative; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
 <img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
 </sc-if>
 <sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline controls aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
+<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
 </sc-if>
 <sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
@@ -123,6 +123,17 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </div>
 </div>
 </div>
+</div>
+</sc-if>
+<sc-if value="{{zoom.on}}" hint-placeholder-val="{{ false }}">
+<div data-nopull class="vh-zoom" role="dialog" aria-label="Enlarged picture" onClick="{{zoom.close}}" style="position: fixed; inset: 0; z-index: 470; background: rgba(0,0,0,.94); display: flex; align-items: center; justify-content: center; padding: 5vh 7vw; box-sizing: border-box; cursor: zoom-out">
+<sc-if value="{{zoom.img}}" hint-placeholder-val="{{ true }}"><img src="{{zoom.src}}" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block; image-rendering: auto"></sc-if>
+<sc-if value="{{zoom.vid}}" hint-placeholder-val="{{ false }}"><video src="{{zoom.src}}" poster="{{zoom.poster}}" autoplay loop playsinline controls onClick="{{zoom.stop}}" style="max-width: 100%; max-height: 100%; display: block; background: #000"></video></sc-if>
+<sc-if value="{{zoom.many}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="Previous picture" onClick="{{zoom.prev}}" class="vh-garr" style="position: absolute; left: 14px; top: 50%; color: {{zoom.color}}; font-size: 64px">&lt;</button>
+<button type="button" aria-label="Next picture" onClick="{{zoom.next}}" class="vh-garr" style="position: absolute; right: 14px; top: 50%; color: {{zoom.color}}; font-size: 64px">&gt;</button>
+</sc-if>
+<div style="position: absolute; top: 14px; right: 18px; width: 60px; height: 60px"><button type="button" aria-label="Close" onClick="{{zoom.close}}" class="vh-x" style="color: {{zoom.color}}; font-size: 52px">X</button></div>
 </div>
 </sc-if>
 <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 400; pointer-events: none; background-image: linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px); background-size: 3px 3px"></div>
@@ -195,12 +206,12 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<div style="position: relative; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
 <img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
 </sc-if>
 <sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline controls aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
+<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
 </sc-if>
 <sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
@@ -239,6 +250,17 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </div>
 </div>
 </div>
+</div>
+</sc-if>
+<sc-if value="{{zoom.on}}" hint-placeholder-val="{{ false }}">
+<div data-nopull class="vh-zoom" role="dialog" aria-label="Enlarged picture" onClick="{{zoom.close}}" style="position: fixed; inset: 0; z-index: 470; background: rgba(0,0,0,.94); display: flex; align-items: center; justify-content: center; padding: 60px 8px; box-sizing: border-box; cursor: zoom-out">
+<sc-if value="{{zoom.img}}" hint-placeholder-val="{{ true }}"><img src="{{zoom.src}}" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block; image-rendering: auto"></sc-if>
+<sc-if value="{{zoom.vid}}" hint-placeholder-val="{{ false }}"><video src="{{zoom.src}}" poster="{{zoom.poster}}" autoplay loop playsinline controls onClick="{{zoom.stop}}" style="max-width: 100%; max-height: 100%; display: block; background: #000"></video></sc-if>
+<sc-if value="{{zoom.many}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="Previous picture" onClick="{{zoom.prev}}" class="vh-garr" style="position: absolute; left: 2px; top: 50%; color: {{zoom.color}}; font-size: 44px">&lt;</button>
+<button type="button" aria-label="Next picture" onClick="{{zoom.next}}" class="vh-garr" style="position: absolute; right: 2px; top: 50%; color: {{zoom.color}}; font-size: 44px">&gt;</button>
+</sc-if>
+<div style="position: absolute; top: 8px; right: 8px; width: 60px; height: 60px"><button type="button" aria-label="Close" onClick="{{zoom.close}}" class="vh-x" style="color: {{zoom.color}}; font-size: 40px">X</button></div>
 </div>
 </sc-if>
 <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 400; pointer-events: none; background-image: linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px); background-size: 3px 3px"></div>
@@ -589,12 +611,25 @@ new MutationObserver(dlgScan).observe(document.body, { childList: true, subtree:
 }
 componentDidMount() {
 this.startFrames();
-this.loadReleases(); this.onKey = (e) => { if (!this.state.open) return; if (e.key === 'Escape') this.closeDlg(); else if (e.key === 'ArrowLeft' && SUITE[this.state.open].media.length > 1) this.prevPic(); else if (e.key === 'ArrowRight' && SUITE[this.state.open].media.length > 1) this.nextPic(); }; window.addEventListener('keydown', this.onKey);
+this.loadReleases(); this.onKey = (e) => { if (this.state.zoom) { if (e.key === 'Escape') { this.setState({ zoom: false }); return; } } if (!this.state.open) return; if (e.key === 'Escape') this.closeDlg(); else if (e.key === 'ArrowLeft' && SUITE[this.state.open].media.length > 1) this.prevPic(); else if (e.key === 'ArrowRight' && SUITE[this.state.open].media.length > 1) this.nextPic(); }; window.addEventListener('keydown', this.onKey);
 this.startCursor(); this.startPull(); this.onResize = () => this.setState({ pz: Math.min(1, window.innerWidth / 1280) }); this.onResize(); window.addEventListener('resize', this.onResize); }
 componentWillUnmount() { if (this.cardKeys) document.removeEventListener('keydown', this.cardKeys); if (this.frameMo) this.frameMo.disconnect(); if (this.frameRaf) cancelAnimationFrame(this.frameRaf); if (this.dripRaf) cancelAnimationFrame(this.dripRaf); if (this.logoRaf) cancelAnimationFrame(this.logoRaf); if (this.barfRaf) cancelAnimationFrame(this.barfRaf); clearTimeout(this.spewT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('pointermove', this.onPull); document.documentElement.removeEventListener('pointerleave', this.onPullOut); if (this.curOff) this.curOff(); window.removeEventListener('resize', this.onResize); }
+zoomInit() {
+this.zoomIn = () => { if (SUITE[this.state.open] && SUITE[this.state.open].media.length) this.setState({ zoom: true }); };
+this.zoomOut = () => this.setState({ zoom: false });
+this.zStop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+this.zPrev = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.prevPic(); };
+this.zNext = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.nextPic(); };
+}
+zoomVals(st) {
+if (!st.zoom || !st.open) return { on: false };
+const a = SUITE[st.open], m = a.media[st.pic] || ['', ''], vid = /\.mp4$/i.test(m[0]);
+return { on: true, src: m[0], poster: m[2] || '', img: !vid, vid, many: a.media.length > 1, color: a.color, close: this.zoomOut, stop: this.zStop, prev: this.zPrev, next: this.zNext };
+}
 renderVals() {
 const st = this.state, ver = {};
 Object.keys(SUITE).forEach((k) => { ver[k] = (st.rel[k] && st.rel[k].tag) || SUITE[k].ver; });
+if (!this.zoomIn) this.zoomInit(); if (this.state.zoom && !this.state.open) this.state.zoom = false;
 let dlg = { on: false };
 if (st.open) {
 const a = SUITE[st.open], m = a.media[st.pic] || ['', 'pictures coming soon'], r = st.rel[st.open], page = 'https://github.com/vanir-hiem/' + a.repo + '/releases/latest';
@@ -604,9 +639,9 @@ dlg = { on: true, name: a.name, color: a.color, glow: a.color + '88', ver: ver[s
 thumbs: (a.media.length > 1 ? a.media : []).map((x, i) => ({ src: x[2] || x[0], label: 'Show picture ' + (i + 1) + ': ' + x[1], go: () => this.setState({ pic: i }), border: i === st.pic ? a.color : '#444', op: i === st.pic ? 1 : 0.6 })),
 lede: a.lede, feats: a.feats.map((t) => ({ t })), needs: a.needs, showNeeds: a.needsLabel !== 'status', repo: a.repo ? 'https://github.com/vanir-hiem/' + a.repo : '',
 dls, dlnote: !a.repo ? a.note : files ? files.map((f) => f.os.toLowerCase() + ' ' + f.mb + ' MB').join(', ') + '. always the newest version, straight from GitHub.' + (files.some((f) => f.os === 'WINDOWS') ? ' the installer isn\u2019t signed yet, so Windows may ask: More info, then Run anyway.' : '') : 'opens the newest release on GitHub, so it is always up to date.',
-close: this.closeDlg, stop: this.stopDlg, prev: this.prevPic, next: this.nextPic };
+close: this.closeDlg, stop: this.stopDlg, prev: this.zPrev, next: this.zNext, zoomIn: this.zoomIn };
 }
-return { pageZoom: st.pz, open: this.openers, ver, dlg, setCloseBtn: this.setCloseBtn };
+return { pageZoom: st.pz, open: this.openers, ver, dlg, zoom: this.zoomVals(st), setCloseBtn: this.setCloseBtn };
 }
 }
 </script>
@@ -954,12 +989,25 @@ new MutationObserver(dlgScan).observe(document.body, { childList: true, subtree:
 }
 componentDidMount() {
 this.startFrames();
-this.loadReleases(); this.onKey = (e) => { if (!this.state.open) return; if (e.key === 'Escape') this.closeDlg(); else if (e.key === 'ArrowLeft' && SUITE[this.state.open].media.length > 1) this.prevPic(); else if (e.key === 'ArrowRight' && SUITE[this.state.open].media.length > 1) this.nextPic(); }; window.addEventListener('keydown', this.onKey);
+this.loadReleases(); this.onKey = (e) => { if (this.state.zoom) { if (e.key === 'Escape') { this.setState({ zoom: false }); return; } } if (!this.state.open) return; if (e.key === 'Escape') this.closeDlg(); else if (e.key === 'ArrowLeft' && SUITE[this.state.open].media.length > 1) this.prevPic(); else if (e.key === 'ArrowRight' && SUITE[this.state.open].media.length > 1) this.nextPic(); }; window.addEventListener('keydown', this.onKey);
 this.startCursor(); this.startPull(); this.onResize = () => this.setState({ pz: Math.min(1, window.innerWidth / 390) }); this.onResize(); window.addEventListener('resize', this.onResize); }
 componentWillUnmount() { if (this.cardKeys) document.removeEventListener('keydown', this.cardKeys); if (this.frameMo) this.frameMo.disconnect(); if (this.frameRaf) cancelAnimationFrame(this.frameRaf); if (this.dripRaf) cancelAnimationFrame(this.dripRaf); if (this.logoRaf) cancelAnimationFrame(this.logoRaf); if (this.barfRaf) cancelAnimationFrame(this.barfRaf); clearTimeout(this.spewT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('pointermove', this.onPull); document.documentElement.removeEventListener('pointerleave', this.onPullOut); if (this.curOff) this.curOff(); window.removeEventListener('resize', this.onResize); }
+zoomInit() {
+this.zoomIn = () => { if (SUITE[this.state.open] && SUITE[this.state.open].media.length) this.setState({ zoom: true }); };
+this.zoomOut = () => this.setState({ zoom: false });
+this.zStop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+this.zPrev = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.prevPic(); };
+this.zNext = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.nextPic(); };
+}
+zoomVals(st) {
+if (!st.zoom || !st.open) return { on: false };
+const a = SUITE[st.open], m = a.media[st.pic] || ['', ''], vid = /\.mp4$/i.test(m[0]);
+return { on: true, src: m[0], poster: m[2] || '', img: !vid, vid, many: a.media.length > 1, color: a.color, close: this.zoomOut, stop: this.zStop, prev: this.zPrev, next: this.zNext };
+}
 renderVals() {
 const st = this.state, ver = {};
 Object.keys(SUITE).forEach((k) => { ver[k] = (st.rel[k] && st.rel[k].tag) || SUITE[k].ver; });
+if (!this.zoomIn) this.zoomInit(); if (this.state.zoom && !this.state.open) this.state.zoom = false;
 let dlg = { on: false };
 if (st.open) {
 const a = SUITE[st.open], m = a.media[st.pic] || ['', 'pictures coming soon'], r = st.rel[st.open], page = 'https://github.com/vanir-hiem/' + a.repo + '/releases/latest';
@@ -969,9 +1017,9 @@ dlg = { on: true, name: a.name, color: a.color, glow: a.color + '88', ver: ver[s
 thumbs: (a.media.length > 1 ? a.media : []).map((x, i) => ({ src: x[2] || x[0], label: 'Show picture ' + (i + 1) + ': ' + x[1], go: () => this.setState({ pic: i }), border: i === st.pic ? a.color : '#444', op: i === st.pic ? 1 : 0.6 })),
 lede: a.lede, feats: a.feats.map((t) => ({ t })), needs: a.needs, showNeeds: a.needsLabel !== 'status', repo: a.repo ? 'https://github.com/vanir-hiem/' + a.repo : '',
 dls, dlnote: !a.repo ? a.note : files ? files.map((f) => f.os.toLowerCase() + ' ' + f.mb + ' MB').join(', ') + '. always the newest version, straight from GitHub.' + (files.some((f) => f.os === 'WINDOWS') ? ' the installer isn\u2019t signed yet, so Windows may ask: More info, then Run anyway.' : '') : 'opens the newest release on GitHub, so it is always up to date.',
-close: this.closeDlg, stop: this.stopDlg, prev: this.prevPic, next: this.nextPic };
+close: this.closeDlg, stop: this.stopDlg, prev: this.zPrev, next: this.zNext, zoomIn: this.zoomIn };
 }
-return { pageZoom: st.pz, open: this.openers, ver, dlg, setCloseBtn: this.setCloseBtn };
+return { pageZoom: st.pz, open: this.openers, ver, dlg, zoom: this.zoomVals(st), setCloseBtn: this.setCloseBtn };
 }
 }
 </script>
