@@ -3,6 +3,7 @@
 The vanir.heim website: apps, mods, projects and 3D art. Served by GitHub Pages at https://vanir-hiem.github.io.
 
 - `index.html`, `suite.html`, `mods.html`, `projects.html`, `portfolio.html`: one file per page. Each holds a desktop and a phone version; the screen width picks one.
+- `book.html`: the booking form. `book.js` checks it and sends it to the owner's inbox through [Web3Forms](https://web3forms.com); the services on offer and the (public) form key are at the top of that file.
 - `vh.js`: the small runtime that turns a page's template and its `Component` class into the live page.
 - `nero.js`: Nero the cat, who roams the panels, chases the cursor and sleeps next to the computer. Stands alone; with reduced motion on he just sleeps.
 - `vendor/`: React 18.3.1 production builds (MIT, see `vendor/LICENSE-react.txt`).
