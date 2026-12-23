@@ -3,12 +3,12 @@
 (function () {
   'use strict';
   const KEY = '';
-  const SERVICES = [ // [name, small line under it]
-    ['DJ LOGOS + VISUALS', 'made in Blender'],
-    ['MEDIA DIGITIZATION', 'DVDs and CDs'],
-    ['AD-FREE TV', 'a clean, ad-free OS installed on your TV'],
-    ['RUNESCAPE THUMBNAILS', 'for YouTube, made in Blender'],
-    ['SOMETHING ELSE', 'tell me below']
+  const SERVICES = [ // [name, small line under it, price]
+    ['DJ LOGOS + VISUALS', 'made in Blender', '$25'],
+    ['MEDIA DIGITIZATION', 'DVDs and CDs', '$25 per hour'],
+    ['TV FACELIFT', 'a clean, ad-free OS installed on your TV', '$25-100'],
+    ['RUNESCAPE THUMBNAILS', 'for YouTube, made in Blender', '$15'],
+    ['SOMETHING ELSE', 'tell me below', 'price varies']
   ];
   const COLORS = ['#ff3b3b', '#ff9f1c', '#ffff3b', '#3bff6b', '#3bd5ff', '#b06bff', '#ff6bd5'];
   const DISCORD = 'https://discord.gg/VSBN2dfMnp';
@@ -16,8 +16,8 @@
   const start = () => {
     const $ = (q) => document.querySelector(q), form = $('#bk'); if (!form) return void setTimeout(start, 30);
     const status = $('#bk-status'), send = form.querySelector('.bk-send'), done = $('#bk-done'), opened = Date.now();
-    SERVICES.forEach(([s, about], i) => { const l = document.createElement('label'), b = document.createElement('input'), t = document.createElement('span'), d = document.createElement('small');
-      b.type = 'checkbox'; b.name = 'service'; b.value = s; t.textContent = s; d.textContent = about; t.append(d); l.style.setProperty('--c', COLORS[i % COLORS.length]); l.append(b, t); $('#bk-services').append(l); });
+    SERVICES.forEach(([s, about, price], i) => { const l = document.createElement('label'), b = document.createElement('input'), t = document.createElement('span'), d = document.createElement('small'), c = document.createElement('b');
+      b.type = 'checkbox'; b.name = 'service'; b.value = s; t.textContent = s; d.textContent = about; c.textContent = price; t.append(c, d); l.style.setProperty('--c', COLORS[i % COLORS.length]); l.append(b, t); $('#bk-services').append(l); });
     const now = new Date(); form.date.min = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
     const picked = () => [...form.querySelectorAll('[name=service]:checked')].map((b) => b.value);

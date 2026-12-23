@@ -46,7 +46,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 .bk-chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bk-chips label{position:relative;font-size:22px;cursor:pointer}
 .bk-chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.bk-chips small{display:block;margin-top:3px;font-family:VT323,monospace;font-weight:400;font-size:21px;line-height:1;color:#ddd}.bk-chips input:checked+span small{color:#000}.bk-chips span{display:block;box-sizing:border-box;height:100%;padding:9px 14px;border:3px solid var(--c);color:var(--c);background:#000}
+.bk-chips b{display:block;margin-top:4px;font-family:VT323,monospace;font-weight:400;font-size:30px;line-height:1;color:#fff}.bk-chips input:checked+span b{color:#000}.bk-noai{margin:0 0 24px;text-align:center;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:26px;line-height:1.15;color:#3bff6b;text-shadow:0 0 8px #3bff6b}.bk-chips small{display:block;margin-top:3px;font-family:VT323,monospace;font-weight:400;font-size:21px;line-height:1;color:#ddd}.bk-chips input:checked+span small{color:#000}.bk-chips span{display:block;box-sizing:border-box;height:100%;padding:9px 14px;border:3px solid var(--c);color:var(--c);background:#000}
 .bk-chips input:checked+span{background:var(--c);color:#000;box-shadow:0 0 14px var(--c)}
 .bk-chips input:focus-visible+span{outline:3px dashed #fff;outline-offset:3px}
 .bk-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -59,7 +59,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 .bk-note{margin:0;font-size:20px;line-height:1.1;color:#aaa}
 #bk-done{outline:none;text-align:center;padding:50px 0;font-size:26px;line-height:1.15}
 #bk-done h2{margin:0;font-family:'Pixelify Sans',monospace;font-size:54px;line-height:1;color:#3bff6b;text-shadow:0 0 10px #3bff6b}
-@media (max-width:700px){.bk-two{grid-template-columns:1fr}.bk-f label,.bk-f legend{font-size:23px}.bk-chips label{font-size:19px}.bk-chips{grid-template-columns:1fr;gap:10px}.bk-chips span{padding:9px 11px}.bk-send{font-size:36px}#bk-done h2{font-size:36px}}
+@media (max-width:700px){.bk-noai{font-size:22px}.bk-two{grid-template-columns:1fr}.bk-f label,.bk-f legend{font-size:23px}.bk-chips label{font-size:19px}.bk-chips{grid-template-columns:1fr;gap:10px}.bk-chips span{padding:9px 11px}.bk-send{font-size:36px}#bk-done h2{font-size:36px}}
 </style>
 </helmet>
 <div style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; background-color: #000000; background-image: linear-gradient(#1c1c22 2px, transparent 2px), linear-gradient(90deg, #1c1c22 2px, transparent 2px); background-size: 46px 46px; background-position: center top; font-family: VT323, monospace; color: #ffffff">
@@ -71,6 +71,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 <h1 class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 72px; line-height: 1; color: #ff6bd5; text-align: center">BOOK ME</h1>
 <div class="vh-bookh" style="position: relative; width: 100%; max-width: 900px">
 <div class="vh-bookp" data-nopull style="position: relative; box-sizing: border-box; width: 100%; background: #000; border: 5px double #ff6bd5; padding: 48px 56px 44px; font-family: VT323, monospace; color: #fff">
+<p class="bk-noai">No AI is used during any paid service.</p>
 <form id="bk" novalidate>
 <div class="bk-two">
 <div class="bk-f" data-f="name"><label for="bk-name">your name</label><input id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-e"><p class="bk-err" id="bk-name-e" hidden></p></div>
@@ -127,7 +128,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 .bk-chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bk-chips label{position:relative;font-size:22px;cursor:pointer}
 .bk-chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.bk-chips small{display:block;margin-top:3px;font-family:VT323,monospace;font-weight:400;font-size:21px;line-height:1;color:#ddd}.bk-chips input:checked+span small{color:#000}.bk-chips span{display:block;box-sizing:border-box;height:100%;padding:9px 14px;border:3px solid var(--c);color:var(--c);background:#000}
+.bk-chips b{display:block;margin-top:4px;font-family:VT323,monospace;font-weight:400;font-size:30px;line-height:1;color:#fff}.bk-chips input:checked+span b{color:#000}.bk-noai{margin:0 0 24px;text-align:center;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:26px;line-height:1.15;color:#3bff6b;text-shadow:0 0 8px #3bff6b}.bk-chips small{display:block;margin-top:3px;font-family:VT323,monospace;font-weight:400;font-size:21px;line-height:1;color:#ddd}.bk-chips input:checked+span small{color:#000}.bk-chips span{display:block;box-sizing:border-box;height:100%;padding:9px 14px;border:3px solid var(--c);color:var(--c);background:#000}
 .bk-chips input:checked+span{background:var(--c);color:#000;box-shadow:0 0 14px var(--c)}
 .bk-chips input:focus-visible+span{outline:3px dashed #fff;outline-offset:3px}
 .bk-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -140,7 +141,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 .bk-note{margin:0;font-size:20px;line-height:1.1;color:#aaa}
 #bk-done{outline:none;text-align:center;padding:50px 0;font-size:26px;line-height:1.15}
 #bk-done h2{margin:0;font-family:'Pixelify Sans',monospace;font-size:54px;line-height:1;color:#3bff6b;text-shadow:0 0 10px #3bff6b}
-@media (max-width:700px){.bk-two{grid-template-columns:1fr}.bk-f label,.bk-f legend{font-size:23px}.bk-chips label{font-size:19px}.bk-chips{grid-template-columns:1fr;gap:10px}.bk-chips span{padding:9px 11px}.bk-send{font-size:36px}#bk-done h2{font-size:36px}}
+@media (max-width:700px){.bk-noai{font-size:22px}.bk-two{grid-template-columns:1fr}.bk-f label,.bk-f legend{font-size:23px}.bk-chips label{font-size:19px}.bk-chips{grid-template-columns:1fr;gap:10px}.bk-chips span{padding:9px 11px}.bk-send{font-size:36px}#bk-done h2{font-size:36px}}
 </style>
 </helmet>
 <div style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; background-color: #000000; background-image: linear-gradient(#1c1c22 2px, transparent 2px), linear-gradient(90deg, #1c1c22 2px, transparent 2px); background-size: 46px 46px; background-position: center top; font-family: VT323, monospace; color: #ffffff">
@@ -152,6 +153,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 <h1 class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 40px; line-height: 1; color: #ff6bd5; text-align: center">BOOK ME</h1>
 <div class="vh-bookh" style="position: relative; width: 100%; max-width: 900px">
 <div class="vh-bookp" data-nopull style="position: relative; box-sizing: border-box; width: 100%; background: #000; border: 5px double #ff6bd5; padding: 30px 24px 32px; font-family: VT323, monospace; color: #fff">
+<p class="bk-noai">No AI is used during any paid service.</p>
 <form id="bk" novalidate>
 <div class="bk-two">
 <div class="bk-f" data-f="name"><label for="bk-name">your name</label><input id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-e"><p class="bk-err" id="bk-name-e" hidden></p></div>
