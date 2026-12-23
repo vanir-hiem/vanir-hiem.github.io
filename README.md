@@ -4,6 +4,7 @@ The vanir.heim website: apps, mods, projects and 3D art. Served by GitHub Pages 
 
 - `index.html`, `suite.html`, `mods.html`, `projects.html`, `portfolio.html`: one file per page. Each holds a desktop and a phone version; the screen width picks one.
 - `vh.js`: the small runtime that turns a page's template and its `Component` class into the live page.
+- `nero.js`: Nero the cat, who roams the panels, chases the cursor and sleeps next to the computer. Stands alone; with reduced motion on he just sleeps.
 - `vendor/`: React 18.3.1 production builds (MIT, see `vendor/LICENSE-react.txt`).
 - `media/`: screenshots, pictures and clips.
 
