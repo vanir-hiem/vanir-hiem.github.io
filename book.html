@@ -48,37 +48,44 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 .vh-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:20px;background:#fff;border:0;border-radius:0}
 .vh-seek::-moz-range-thumb{width:12px;height:20px;background:#fff;border:0;border-radius:0}
 .vh-seek:focus-visible{outline:3px dashed #fff;outline-offset:3px}
-.vh-bookp{color-scheme:dark}
-.bk-f{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:6px}
-#bk{display:flex;flex-direction:column;gap:22px}#bk[hidden]{display:none}
-.bk-two{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
-.bk-f label,.bk-f legend{padding:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:26px;line-height:1.1;color:#fff}
-.bk-f legend{margin-bottom:10px}
-.bk-hint{font-family:VT323,monospace;font-weight:400;font-size:20px;color:#aaa}
-.bk-f input,.bk-f textarea{box-sizing:border-box;width:100%;margin:0;padding:10px 12px;border:3px solid #55555f;border-radius:0;background:#0a0a12;color:#fff;font-family:VT323,monospace;font-size:24px;line-height:1.15}
-.bk-f input[type=date]{min-height:54px;-webkit-appearance:none;appearance:none}
-.bk-f textarea{resize:vertical;min-height:130px}
-.bk-f input:hover,.bk-f textarea:hover{border-color:#8a8a96}
-.bk-f input:focus,.bk-f textarea:focus{outline:none;border-color:#ff6bd5;box-shadow:0 0 12px #ff6bd5}
-.bk-f [aria-invalid=true]{border-color:#ff3b3b}
-.bk-err{margin:0;font-size:21px;line-height:1.1;color:#ff7a7a}
-.bk-chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bk-chips label{position:relative;font-size:22px;cursor:pointer}
-.bk-chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.bk-chips b{display:block;margin-top:4px;font-family:VT323,monospace;font-weight:400;font-size:30px;line-height:1;color:#fff}.bk-chips input:checked+span b{color:#000}.bk-noai{margin:0 0 24px;text-align:center;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:26px;line-height:1.15;color:#3bff6b;text-shadow:0 0 8px #3bff6b}.bk-chips small{display:block;margin-top:3px;font-family:VT323,monospace;font-weight:400;font-size:21px;line-height:1;color:#ddd}.bk-chips input:checked+span small{color:#000}.bk-chips span{display:block;box-sizing:border-box;height:100%;padding:9px 14px;border:3px solid var(--c);color:var(--c);background:#000}
-.bk-chips input:checked+span{background:var(--c);color:#000;box-shadow:0 0 14px var(--c)}
-.bk-chips input:focus-visible+span{outline:3px dashed #fff;outline-offset:3px}
+.vh-brk{flex-basis:100%;height:0}.vh-bookb{display:inline-block;text-decoration:none;filter:drop-shadow(0 0 8px #ff6bd5) drop-shadow(0 0 20px #ff00ff88);animation:vhbookg 2.4s ease-in-out infinite}.vh-bookb,.vh-bookin{--s:6px}.vh-bookb::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ff3b3b 0 24px,#ff9f1c 24px 48px,#ffff00 48px 72px,#3bff6b 72px 96px,#3bd5ff 96px 120px,#b06bff 120px 144px,#ff6bd5 144px 168px);background-size:168px 100%;animation:vhbookr 2.4s steps(28) infinite}.vh-bookb{position:relative}.vh-bookb::before,.vh-bookin{clip-path:polygon(0 calc(var(--s)*2),var(--s) calc(var(--s)*2),var(--s) var(--s),calc(var(--s)*2) var(--s),calc(var(--s)*2) 0,calc(100% - var(--s)*2) 0,calc(100% - var(--s)*2) var(--s),calc(100% - var(--s)) var(--s),calc(100% - var(--s)) calc(var(--s)*2),100% calc(var(--s)*2),100% calc(100% - var(--s)*2),calc(100% - var(--s)) calc(100% - var(--s)*2),calc(100% - var(--s)) calc(100% - var(--s)),calc(100% - var(--s)*2) calc(100% - var(--s)),calc(100% - var(--s)*2) 100%,calc(var(--s)*2) 100%,calc(var(--s)*2) calc(100% - var(--s)),var(--s) calc(100% - var(--s)),var(--s) calc(100% - var(--s)*2),0 calc(100% - var(--s)*2))}.vh-bookin{position:relative;display:flex;align-items:center;gap:16px;margin:6px;padding:7px 26px 9px;background:#000;white-space:nowrap}.vh-bookin b{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:42px;line-height:1;color:#ff6bd5;text-shadow:0 0 10px #ff6bd5}.vh-bookin small{font-family:VT323,monospace;font-size:28px;line-height:1;color:#fff}.vh-bookb:hover .vh-bookin,.vh-bookb:focus-visible .vh-bookin{background:#ff6bd5}.vh-bookb:hover b,.vh-bookb:focus-visible b,.vh-bookb:hover small,.vh-bookb:focus-visible small{color:#000;text-shadow:none}.vh-bookb:focus-visible{outline:3px dashed #fff;outline-offset:6px}@keyframes vhbookr{to{background-position:168px 0}}@keyframes vhbookg{50%{filter:drop-shadow(0 0 12px #ff6bd5) drop-shadow(0 0 34px #ff00ff)}}@media (max-width:700px){.vh-bookb,.vh-bookin{--s:5px}.vh-bookin{margin:5px;padding:7px 20px 8px;gap:12px}.vh-bookin b{font-size:33px}.vh-bookin small{font-size:24px}}@media (prefers-reduced-motion: reduce){.vh-bookb,.vh-bookb::before{animation:none}}.vh-flow{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0;pointer-events:none}
+.vh-flowed>*:not(.vh-flow){position:relative;z-index:1}
+#apps.bk-box{position:relative;width:100%!important;max-width:1120px!important;margin:0 auto!important;padding:64px 74px 78px!important;box-sizing:border-box;color-scheme:dark;font-family:VT323,monospace;color:#fff}
+#bk{display:flex;flex-direction:column;gap:34px}#bk[hidden]{display:none}#bk fieldset{margin:0;padding:0;border:0;min-width:0}
+.bk-title{width:fit-content;margin:0 auto 34px!important;padding:16px 40px;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:72px;line-height:1;color:#ff6bd5}
+.bk-out{text-shadow:3px 0 0 #000,-3px 0 0 #000,0 3px 0 #000,0 -3px 0 #000,3px 3px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000}
+#bk legend{width:100%;padding:0;margin:0 0 24px;text-align:center;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1}#bk legend span{display:block;font-family:VT323,monospace;font-weight:400;font-size:28px}
+.bk-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 30px}
+.bk-card{position:relative;flex:0 1 calc(33.33% - 20px);min-width:0;display:flex;flex-direction:column;gap:12px;cursor:pointer;text-align:center}.bk-card.big{flex-basis:calc(50% - 15px)}
+.bk-card>input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;z-index:2;cursor:pointer}
+#apps .bk-card .vh-tile>div{height:112px!important;display:flex;align-items:center;justify-content:center;background:var(--c)}
+#apps .bk-card .vh-tile>div.bk-pic{height:auto!important;aspect-ratio:16/9;background:#0a0a12}.bk-pic>*{width:100%;height:100%;object-fit:cover;display:block}
+.bk-card .vh-tile span{font-family:'Pixelify Sans',monospace;font-weight:700;white-space:nowrap}
+.bk-card>p{margin:0;font-size:27px;line-height:1}.bk-card>p b{display:block;margin-bottom:4px;font-weight:400;font-size:44px;line-height:.95}.bk-card>p i{display:block;margin-top:5px;font-style:normal;font-size:23px;color:#ddd}
+.bk-card:hover .vh-frame path:last-child{fill:#fff}.bk-card>input:checked~.vh-tile .vh-frame path:last-child{fill:#fff}.bk-card>input:checked~.vh-tile{filter:drop-shadow(0 0 10px #fff)}
+.bk-card>input:focus-visible~.vh-tile:first-of-type{outline:3px dashed #fff;outline-offset:6px}
+.bk-tick{position:absolute;right:-6px;top:-14px;z-index:3!important;width:44px;height:44px;opacity:0;scale:.3;transition:opacity .15s steps(2),scale .15s steps(3);pointer-events:none}.bk-card>input:checked~.bk-tick{opacity:1;scale:1}
+.bk-two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.bk-f{box-sizing:border-box;min-width:0;padding:24px 34px 26px;display:flex;flex-direction:column;gap:8px}
+.bk-f label{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:30px;line-height:1.1;color:var(--c);text-shadow:0 0 8px var(--c)}
+.bk-hint{font-family:VT323,monospace;font-weight:400;font-size:23px;color:#bbb;text-shadow:none}
+.bk-f input,.bk-f textarea{box-sizing:border-box;width:100%;margin:0;padding:6px 2px;border:0;border-bottom:4px dashed #6a6a78;border-radius:0;background:transparent;color:#fff;font-family:VT323,monospace;font-size:30px;line-height:1.15;caret-color:var(--c);caret-shape:block}
+.bk-f input[type=date]{min-height:48px;-webkit-appearance:none;appearance:none}
+.bk-f textarea{resize:vertical;min-height:150px;line-height:38px;padding:0 2px;border-bottom:0;background:repeating-linear-gradient(transparent 0 34px,#44444f 34px 38px) local}
+.bk-f input:focus,.bk-f textarea:focus{outline:none;border-bottom-color:var(--c)}.bk-f:focus-within .vh-frame path:last-child{fill:#fff}.bk-f:has([aria-invalid=true]) .vh-frame path:last-child{fill:#ff3b3b}
+.bk-err{margin:0;font-size:25px;line-height:1.05;color:#ff8a8a}.bk-chip{width:fit-content;background:#000;padding:8px 16px;border:4px solid #000}.bk-chip:empty,.bk-chip[hidden]{display:none}#bk-service-e{margin:20px auto 0}
+.bk-noai{width:fit-content;margin:0 auto!important;padding:16px 34px 18px;text-align:center;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:28px;line-height:1.1;color:#3bff6b;text-shadow:0 0 8px #3bff6b}
 .bk-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.bk-end{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
-.bk-send,.bk-link{background:none;border:0;padding:4px 0;cursor:pointer;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:44px;line-height:1.1;color:#ff6bd5;text-shadow:0 0 8px currentColor,0 0 18px currentColor}
-.bk-link{font-size:28px;color:#00ffff}
-.bk-send:hover,.bk-link:hover{text-decoration:underline}.bk-send:focus-visible,.bk-link:focus-visible{outline:3px dashed #fff;outline-offset:6px}
-.bk-send[disabled]{opacity:.55;cursor:default}
-#bk-status{margin:0;font-size:23px;line-height:1.1;flex:1 1 260px;color:#ffff3b}#bk-status:empty{flex:0 0 0}
-.bk-note{margin:0;font-size:20px;line-height:1.1;color:#aaa}
-#bk-done{outline:none;text-align:center;padding:50px 0;font-size:26px;line-height:1.15}
-#bk-done h2{margin:0;font-family:'Pixelify Sans',monospace;font-size:54px;line-height:1;color:#3bff6b;text-shadow:0 0 10px #3bff6b}
-@media (max-width:700px){.bk-noai{font-size:22px}.bk-two{grid-template-columns:1fr}.bk-f label,.bk-f legend{font-size:23px}.bk-chips label{font-size:19px}.bk-chips{grid-template-columns:1fr;gap:10px}.bk-chips span{padding:9px 11px}.bk-send{font-size:36px}#bk-done h2{font-size:36px}}
+.bk-end{display:flex;flex-direction:column;align-items:center;gap:18px}.bk-send{border:0;padding:0;background:none;cursor:pointer}.bk-send .vh-bookin b{font-size:54px}.bk-send .vh-bookin{padding:12px 40px 14px}.bk-send[disabled]{opacity:.55;cursor:default}
+#bk-status{margin:0;font-size:27px;line-height:1.1;color:#ffff3b;text-align:center}#bk-status a{color:#00ffff}
+.bk-note{margin:0;text-align:center;font-size:25px;line-height:1.1}
+.bk-link{background:none;border:0;padding:4px 0;cursor:pointer;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:32px;color:#00ffff;text-shadow:0 0 8px currentColor}.bk-link:hover{text-decoration:underline}.bk-link:focus-visible{outline:3px dashed #fff;outline-offset:6px}
+#bk-done{outline:none;text-align:center;padding:60px 40px;font-size:32px;line-height:1.15}#bk-done[hidden]{display:none}
+#bk-done h2{margin:0;font-family:'Pixelify Sans',monospace;font-size:58px;line-height:1;color:#3bff6b;text-shadow:0 0 10px #3bff6b}
+@media (max-width:700px){#apps.bk-box{padding:36px 22px 46px!important}#bk{gap:26px}.bk-title{font-size:46px;padding:14px 30px;margin-bottom:24px!important}#bk legend{font-size:29px;margin-bottom:18px}#bk legend span{font-size:23px}
+.bk-cards{gap:26px 16px}.bk-card{flex-basis:100%}.bk-card.big{flex-basis:100%}#apps .bk-card .vh-tile>div{height:92px!important}.bk-tick{right:-4px}
+.bk-two{grid-template-columns:minmax(0,1fr);gap:20px}.bk-f{padding:20px 24px 22px}.bk-f label{font-size:25px}.bk-noai{font-size:21px;padding:16px 24px}.bk-send .vh-bookin b{font-size:40px}.bk-send .vh-bookin{padding:10px 28px 12px}#bk-done{padding:44px 24px;font-size:26px}#bk-done h2{font-size:36px}}
+@media (prefers-reduced-motion: reduce){.bk-tick{transition:none}}
 </style>
 </helmet>
 <div style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; background-color: #000000; background-image: linear-gradient(#1c1c22 2px, transparent 2px), linear-gradient(90deg, #1c1c22 2px, transparent 2px); background-size: 46px 46px; background-position: center top; font-family: VT323, monospace; color: #ffffff">
@@ -87,28 +94,26 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 <a href="index.html" class="vh-wm" aria-label="vanir.heim home" style="font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 64px; line-height: 1; text-decoration: none; text-shadow: 3px 3px 0 #ff00ff, 5px 5px 0 #0000ff"><span class="vh-wl" style="animation-delay: -0.00s; color: #ff3b3b">v</span><span class="vh-wl" style="animation-delay: -0.22s; color: #ff9f1c">a</span><span class="vh-wl" style="animation-delay: -0.44s; color: #ffff00">n</span><span class="vh-wl" style="animation-delay: -0.66s; color: #3bff6b">i</span><span class="vh-wl" style="animation-delay: -0.88s; color: #3bd5ff">r</span><span class="vh-wl" style="animation-delay: -1.10s; color: #ffffff">.</span><span class="vh-wl" style="animation-delay: -1.32s; color: #b06bff">h</span><span class="vh-wl" style="animation-delay: -1.54s; color: #ff6bd5">e</span><span class="vh-wl" style="animation-delay: -1.76s; color: #ff3b3b">i</span><span class="vh-wl" style="animation-delay: -1.98s; color: #ffff00">m</span></a>
 <a href="index.html" class="vh-glow vh-back" style="font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 28px; color: #00ffff; text-decoration: none"><span class="vh-arr" aria-hidden="true">&lt;</span><span class="vh-arr" aria-hidden="true" style="animation-delay: .15s">&lt;</span> back home</a>
 </nav>
-<h1 class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 72px; line-height: 1; color: #ff6bd5; text-align: center">BOOK ME</h1>
-<div class="vh-bookh" style="position: relative; width: 100%; max-width: 900px">
-<div class="vh-bookp" data-nopull style="position: relative; box-sizing: border-box; width: 100%; background: #000; border: 5px double #ff6bd5; padding: 48px 56px 44px; font-family: VT323, monospace; color: #fff">
-<p class="bk-noai">No AI is used during any paid service.</p>
+<section id="apps" class="vh-flowed bk-box" aria-labelledby="bk-t"><canvas class="vh-flow" aria-hidden="true"></canvas>
+<div>
+<h1 id="bk-t" class="bk-b bk-title vh-glow" style="border: 8px solid #ff6bd5; background: #000">BOOK ME</h1>
 <form id="bk" novalidate>
+<fieldset data-f="service"><legend class="bk-out">what do you need? <span>pick as many as you like</span></legend><div id="bk-services" class="bk-cards"></div><p class="bk-err bk-chip" id="bk-service-e" hidden></p></fieldset>
+<p class="bk-b bk-noai" style="border: 6px solid #3bff6b; background: #000">No AI is used during any paid service.</p>
 <div class="bk-two">
-<div class="bk-f" data-f="name"><label for="bk-name">your name</label><input id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-e"><p class="bk-err" id="bk-name-e" hidden></p></div>
-<div class="bk-f" data-f="email"><label for="bk-email">your email</label><input id="bk-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="bk-email-e"><p class="bk-err" id="bk-email-e" hidden></p></div>
+<div class="bk-b bk-f" data-f="name" style="border: 6px solid #ff3b3b; background: #000; --c: #ff3b3b"><label for="bk-name">your name</label><input id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-e"><p class="bk-err" id="bk-name-e" hidden></p></div>
+<div class="bk-b bk-f" data-f="email" style="border: 6px solid #ff9f1c; background: #000; --c: #ff9f1c"><label for="bk-email">your email</label><input id="bk-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="bk-email-e"><p class="bk-err" id="bk-email-e" hidden></p></div>
+<div class="bk-b bk-f" data-f="date" style="border: 6px solid #ffff3b; background: #000; --c: #ffff3b"><label for="bk-date">date or deadline <span class="bk-hint">optional</span></label><input id="bk-date" name="date" type="date"><p class="bk-err" id="bk-date-e" hidden></p></div>
+<div class="bk-b bk-f" data-f="budget" style="border: 6px solid #3bd5ff; background: #000; --c: #3bd5ff"><label for="bk-budget">budget <span class="bk-hint">optional</span></label><input id="bk-budget" name="budget" type="text" maxlength="100"><p class="bk-err" id="bk-budget-e" hidden></p></div>
 </div>
-<fieldset class="bk-f" data-f="service"><legend>what do you need? <span class="bk-hint">pick as many as you like</span></legend><div id="bk-services" class="bk-chips"></div><p class="bk-err" id="bk-service-e" hidden></p></fieldset>
-<div class="bk-two">
-<div class="bk-f" data-f="date"><label for="bk-date">date or deadline <span class="bk-hint">optional</span></label><input id="bk-date" name="date" type="date"><p class="bk-err" id="bk-date-e" hidden></p></div>
-<div class="bk-f" data-f="budget"><label for="bk-budget">budget <span class="bk-hint">optional</span></label><input id="bk-budget" name="budget" type="text" maxlength="100"><p class="bk-err" id="bk-budget-e" hidden></p></div>
-</div>
-<div class="bk-f" data-f="details"><label for="bk-details">tell me about it</label><textarea id="bk-details" name="details" rows="6" maxlength="4000" aria-describedby="bk-details-e"></textarea><p class="bk-err" id="bk-details-e" hidden></p></div>
+<div class="bk-b bk-f" data-f="details" style="border: 6px solid #b06bff; background: #000; --c: #b06bff"><label for="bk-details">tell me about it</label><textarea id="bk-details" name="details" rows="5" maxlength="4000" aria-describedby="bk-details-e"></textarea><p class="bk-err" id="bk-details-e" hidden></p></div>
 <div class="bk-trap" aria-hidden="true"><label>leave this empty <input type="checkbox" name="botcheck" tabindex="-1"></label></div>
-<div class="bk-end"><button type="submit" class="bk-send">SEND IT &gt;&gt;</button><p id="bk-status" role="status"></p></div>
-<p class="bk-note">Your answers are emailed to me through Web3Forms. I only use them to reply to you.</p>
+<div class="bk-end"><button type="submit" class="vh-bookb bk-send"><span class="vh-bookin"><b>SEND IT &gt;&gt;</b></span></button><p id="bk-status" class="bk-chip" role="status"></p></div>
+<p class="bk-note bk-out">Your answers are emailed to me through Web3Forms. I only use them to reply to you.</p>
 </form>
-<div id="bk-done" tabindex="-1" hidden><h2>REQUEST SENT</h2><p>Thanks! I read every one and will reply to the email you gave.</p><p><button type="button" id="bk-again" class="bk-link">send another</button></p></div>
+<div id="bk-done" class="bk-b" style="border: 6px solid #3bff6b; background: #000" tabindex="-1" hidden><h2>REQUEST SENT</h2><p>Thanks! I read every one and will reply to the email you gave.</p><p><button type="button" id="bk-again" class="bk-link">send another</button></p></div>
 </div>
-</div>
+</section>
 </div>
 <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 400; pointer-events: none; background-image: linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px); background-size: 3px 3px"></div>
 </div>
@@ -142,37 +147,44 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 .vh-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:20px;background:#fff;border:0;border-radius:0}
 .vh-seek::-moz-range-thumb{width:12px;height:20px;background:#fff;border:0;border-radius:0}
 .vh-seek:focus-visible{outline:3px dashed #fff;outline-offset:3px}
-.vh-bookp{color-scheme:dark}
-.bk-f{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:6px}
-#bk{display:flex;flex-direction:column;gap:22px}#bk[hidden]{display:none}
-.bk-two{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
-.bk-f label,.bk-f legend{padding:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:26px;line-height:1.1;color:#fff}
-.bk-f legend{margin-bottom:10px}
-.bk-hint{font-family:VT323,monospace;font-weight:400;font-size:20px;color:#aaa}
-.bk-f input,.bk-f textarea{box-sizing:border-box;width:100%;margin:0;padding:10px 12px;border:3px solid #55555f;border-radius:0;background:#0a0a12;color:#fff;font-family:VT323,monospace;font-size:24px;line-height:1.15}
-.bk-f input[type=date]{min-height:54px;-webkit-appearance:none;appearance:none}
-.bk-f textarea{resize:vertical;min-height:130px}
-.bk-f input:hover,.bk-f textarea:hover{border-color:#8a8a96}
-.bk-f input:focus,.bk-f textarea:focus{outline:none;border-color:#ff6bd5;box-shadow:0 0 12px #ff6bd5}
-.bk-f [aria-invalid=true]{border-color:#ff3b3b}
-.bk-err{margin:0;font-size:21px;line-height:1.1;color:#ff7a7a}
-.bk-chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bk-chips label{position:relative;font-size:22px;cursor:pointer}
-.bk-chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.bk-chips b{display:block;margin-top:4px;font-family:VT323,monospace;font-weight:400;font-size:30px;line-height:1;color:#fff}.bk-chips input:checked+span b{color:#000}.bk-noai{margin:0 0 24px;text-align:center;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:26px;line-height:1.15;color:#3bff6b;text-shadow:0 0 8px #3bff6b}.bk-chips small{display:block;margin-top:3px;font-family:VT323,monospace;font-weight:400;font-size:21px;line-height:1;color:#ddd}.bk-chips input:checked+span small{color:#000}.bk-chips span{display:block;box-sizing:border-box;height:100%;padding:9px 14px;border:3px solid var(--c);color:var(--c);background:#000}
-.bk-chips input:checked+span{background:var(--c);color:#000;box-shadow:0 0 14px var(--c)}
-.bk-chips input:focus-visible+span{outline:3px dashed #fff;outline-offset:3px}
+.vh-brk{flex-basis:100%;height:0}.vh-bookb{display:inline-block;text-decoration:none;filter:drop-shadow(0 0 8px #ff6bd5) drop-shadow(0 0 20px #ff00ff88);animation:vhbookg 2.4s ease-in-out infinite}.vh-bookb,.vh-bookin{--s:6px}.vh-bookb::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ff3b3b 0 24px,#ff9f1c 24px 48px,#ffff00 48px 72px,#3bff6b 72px 96px,#3bd5ff 96px 120px,#b06bff 120px 144px,#ff6bd5 144px 168px);background-size:168px 100%;animation:vhbookr 2.4s steps(28) infinite}.vh-bookb{position:relative}.vh-bookb::before,.vh-bookin{clip-path:polygon(0 calc(var(--s)*2),var(--s) calc(var(--s)*2),var(--s) var(--s),calc(var(--s)*2) var(--s),calc(var(--s)*2) 0,calc(100% - var(--s)*2) 0,calc(100% - var(--s)*2) var(--s),calc(100% - var(--s)) var(--s),calc(100% - var(--s)) calc(var(--s)*2),100% calc(var(--s)*2),100% calc(100% - var(--s)*2),calc(100% - var(--s)) calc(100% - var(--s)*2),calc(100% - var(--s)) calc(100% - var(--s)),calc(100% - var(--s)*2) calc(100% - var(--s)),calc(100% - var(--s)*2) 100%,calc(var(--s)*2) 100%,calc(var(--s)*2) calc(100% - var(--s)),var(--s) calc(100% - var(--s)),var(--s) calc(100% - var(--s)*2),0 calc(100% - var(--s)*2))}.vh-bookin{position:relative;display:flex;align-items:center;gap:16px;margin:6px;padding:7px 26px 9px;background:#000;white-space:nowrap}.vh-bookin b{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:42px;line-height:1;color:#ff6bd5;text-shadow:0 0 10px #ff6bd5}.vh-bookin small{font-family:VT323,monospace;font-size:28px;line-height:1;color:#fff}.vh-bookb:hover .vh-bookin,.vh-bookb:focus-visible .vh-bookin{background:#ff6bd5}.vh-bookb:hover b,.vh-bookb:focus-visible b,.vh-bookb:hover small,.vh-bookb:focus-visible small{color:#000;text-shadow:none}.vh-bookb:focus-visible{outline:3px dashed #fff;outline-offset:6px}@keyframes vhbookr{to{background-position:168px 0}}@keyframes vhbookg{50%{filter:drop-shadow(0 0 12px #ff6bd5) drop-shadow(0 0 34px #ff00ff)}}@media (max-width:700px){.vh-bookb,.vh-bookin{--s:5px}.vh-bookin{margin:5px;padding:7px 20px 8px;gap:12px}.vh-bookin b{font-size:33px}.vh-bookin small{font-size:24px}}@media (prefers-reduced-motion: reduce){.vh-bookb,.vh-bookb::before{animation:none}}.vh-flow{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0;pointer-events:none}
+.vh-flowed>*:not(.vh-flow){position:relative;z-index:1}
+#apps.bk-box{position:relative;width:100%!important;max-width:1120px!important;margin:0 auto!important;padding:64px 74px 78px!important;box-sizing:border-box;color-scheme:dark;font-family:VT323,monospace;color:#fff}
+#bk{display:flex;flex-direction:column;gap:34px}#bk[hidden]{display:none}#bk fieldset{margin:0;padding:0;border:0;min-width:0}
+.bk-title{width:fit-content;margin:0 auto 34px!important;padding:16px 40px;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:72px;line-height:1;color:#ff6bd5}
+.bk-out{text-shadow:3px 0 0 #000,-3px 0 0 #000,0 3px 0 #000,0 -3px 0 #000,3px 3px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000}
+#bk legend{width:100%;padding:0;margin:0 0 24px;text-align:center;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:40px;line-height:1.1}#bk legend span{display:block;font-family:VT323,monospace;font-weight:400;font-size:28px}
+.bk-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 30px}
+.bk-card{position:relative;flex:0 1 calc(33.33% - 20px);min-width:0;display:flex;flex-direction:column;gap:12px;cursor:pointer;text-align:center}.bk-card.big{flex-basis:calc(50% - 15px)}
+.bk-card>input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;z-index:2;cursor:pointer}
+#apps .bk-card .vh-tile>div{height:112px!important;display:flex;align-items:center;justify-content:center;background:var(--c)}
+#apps .bk-card .vh-tile>div.bk-pic{height:auto!important;aspect-ratio:16/9;background:#0a0a12}.bk-pic>*{width:100%;height:100%;object-fit:cover;display:block}
+.bk-card .vh-tile span{font-family:'Pixelify Sans',monospace;font-weight:700;white-space:nowrap}
+.bk-card>p{margin:0;font-size:27px;line-height:1}.bk-card>p b{display:block;margin-bottom:4px;font-weight:400;font-size:44px;line-height:.95}.bk-card>p i{display:block;margin-top:5px;font-style:normal;font-size:23px;color:#ddd}
+.bk-card:hover .vh-frame path:last-child{fill:#fff}.bk-card>input:checked~.vh-tile .vh-frame path:last-child{fill:#fff}.bk-card>input:checked~.vh-tile{filter:drop-shadow(0 0 10px #fff)}
+.bk-card>input:focus-visible~.vh-tile:first-of-type{outline:3px dashed #fff;outline-offset:6px}
+.bk-tick{position:absolute;right:-6px;top:-14px;z-index:3!important;width:44px;height:44px;opacity:0;scale:.3;transition:opacity .15s steps(2),scale .15s steps(3);pointer-events:none}.bk-card>input:checked~.bk-tick{opacity:1;scale:1}
+.bk-two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.bk-f{box-sizing:border-box;min-width:0;padding:24px 34px 26px;display:flex;flex-direction:column;gap:8px}
+.bk-f label{font-family:'Pixelify Sans',monospace;font-weight:700;font-size:30px;line-height:1.1;color:var(--c);text-shadow:0 0 8px var(--c)}
+.bk-hint{font-family:VT323,monospace;font-weight:400;font-size:23px;color:#bbb;text-shadow:none}
+.bk-f input,.bk-f textarea{box-sizing:border-box;width:100%;margin:0;padding:6px 2px;border:0;border-bottom:4px dashed #6a6a78;border-radius:0;background:transparent;color:#fff;font-family:VT323,monospace;font-size:30px;line-height:1.15;caret-color:var(--c);caret-shape:block}
+.bk-f input[type=date]{min-height:48px;-webkit-appearance:none;appearance:none}
+.bk-f textarea{resize:vertical;min-height:150px;line-height:38px;padding:0 2px;border-bottom:0;background:repeating-linear-gradient(transparent 0 34px,#44444f 34px 38px) local}
+.bk-f input:focus,.bk-f textarea:focus{outline:none;border-bottom-color:var(--c)}.bk-f:focus-within .vh-frame path:last-child{fill:#fff}.bk-f:has([aria-invalid=true]) .vh-frame path:last-child{fill:#ff3b3b}
+.bk-err{margin:0;font-size:25px;line-height:1.05;color:#ff8a8a}.bk-chip{width:fit-content;background:#000;padding:8px 16px;border:4px solid #000}.bk-chip:empty,.bk-chip[hidden]{display:none}#bk-service-e{margin:20px auto 0}
+.bk-noai{width:fit-content;margin:0 auto!important;padding:16px 34px 18px;text-align:center;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:28px;line-height:1.1;color:#3bff6b;text-shadow:0 0 8px #3bff6b}
 .bk-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.bk-end{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
-.bk-send,.bk-link{background:none;border:0;padding:4px 0;cursor:pointer;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:44px;line-height:1.1;color:#ff6bd5;text-shadow:0 0 8px currentColor,0 0 18px currentColor}
-.bk-link{font-size:28px;color:#00ffff}
-.bk-send:hover,.bk-link:hover{text-decoration:underline}.bk-send:focus-visible,.bk-link:focus-visible{outline:3px dashed #fff;outline-offset:6px}
-.bk-send[disabled]{opacity:.55;cursor:default}
-#bk-status{margin:0;font-size:23px;line-height:1.1;flex:1 1 260px;color:#ffff3b}#bk-status:empty{flex:0 0 0}
-.bk-note{margin:0;font-size:20px;line-height:1.1;color:#aaa}
-#bk-done{outline:none;text-align:center;padding:50px 0;font-size:26px;line-height:1.15}
-#bk-done h2{margin:0;font-family:'Pixelify Sans',monospace;font-size:54px;line-height:1;color:#3bff6b;text-shadow:0 0 10px #3bff6b}
-@media (max-width:700px){.bk-noai{font-size:22px}.bk-two{grid-template-columns:1fr}.bk-f label,.bk-f legend{font-size:23px}.bk-chips label{font-size:19px}.bk-chips{grid-template-columns:1fr;gap:10px}.bk-chips span{padding:9px 11px}.bk-send{font-size:36px}#bk-done h2{font-size:36px}}
+.bk-end{display:flex;flex-direction:column;align-items:center;gap:18px}.bk-send{border:0;padding:0;background:none;cursor:pointer}.bk-send .vh-bookin b{font-size:54px}.bk-send .vh-bookin{padding:12px 40px 14px}.bk-send[disabled]{opacity:.55;cursor:default}
+#bk-status{margin:0;font-size:27px;line-height:1.1;color:#ffff3b;text-align:center}#bk-status a{color:#00ffff}
+.bk-note{margin:0;text-align:center;font-size:25px;line-height:1.1}
+.bk-link{background:none;border:0;padding:4px 0;cursor:pointer;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:32px;color:#00ffff;text-shadow:0 0 8px currentColor}.bk-link:hover{text-decoration:underline}.bk-link:focus-visible{outline:3px dashed #fff;outline-offset:6px}
+#bk-done{outline:none;text-align:center;padding:60px 40px;font-size:32px;line-height:1.15}#bk-done[hidden]{display:none}
+#bk-done h2{margin:0;font-family:'Pixelify Sans',monospace;font-size:58px;line-height:1;color:#3bff6b;text-shadow:0 0 10px #3bff6b}
+@media (max-width:700px){#apps.bk-box{padding:36px 22px 46px!important}#bk{gap:26px}.bk-title{font-size:46px;padding:14px 30px;margin-bottom:24px!important}#bk legend{font-size:29px;margin-bottom:18px}#bk legend span{font-size:23px}
+.bk-cards{gap:26px 16px}.bk-card{flex-basis:100%}.bk-card.big{flex-basis:100%}#apps .bk-card .vh-tile>div{height:92px!important}.bk-tick{right:-4px}
+.bk-two{grid-template-columns:minmax(0,1fr);gap:20px}.bk-f{padding:20px 24px 22px}.bk-f label{font-size:25px}.bk-noai{font-size:21px;padding:16px 24px}.bk-send .vh-bookin b{font-size:40px}.bk-send .vh-bookin{padding:10px 28px 12px}#bk-done{padding:44px 24px;font-size:26px}#bk-done h2{font-size:36px}}
+@media (prefers-reduced-motion: reduce){.bk-tick{transition:none}}
 </style>
 </helmet>
 <div style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; background-color: #000000; background-image: linear-gradient(#1c1c22 2px, transparent 2px), linear-gradient(90deg, #1c1c22 2px, transparent 2px); background-size: 46px 46px; background-position: center top; font-family: VT323, monospace; color: #ffffff">
@@ -181,28 +193,26 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 <a href="index.html" class="vh-wm" aria-label="vanir.heim home" style="font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 40px; line-height: 1; text-decoration: none; text-shadow: 3px 3px 0 #ff00ff, 5px 5px 0 #0000ff"><span class="vh-wl" style="animation-delay: -0.00s; color: #ff3b3b">v</span><span class="vh-wl" style="animation-delay: -0.22s; color: #ff9f1c">a</span><span class="vh-wl" style="animation-delay: -0.44s; color: #ffff00">n</span><span class="vh-wl" style="animation-delay: -0.66s; color: #3bff6b">i</span><span class="vh-wl" style="animation-delay: -0.88s; color: #3bd5ff">r</span><span class="vh-wl" style="animation-delay: -1.10s; color: #ffffff">.</span><span class="vh-wl" style="animation-delay: -1.32s; color: #b06bff">h</span><span class="vh-wl" style="animation-delay: -1.54s; color: #ff6bd5">e</span><span class="vh-wl" style="animation-delay: -1.76s; color: #ff3b3b">i</span><span class="vh-wl" style="animation-delay: -1.98s; color: #ffff00">m</span></a>
 <a href="index.html" class="vh-glow vh-back" style="font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 22px; color: #00ffff; text-decoration: none"><span class="vh-arr" aria-hidden="true">&lt;</span><span class="vh-arr" aria-hidden="true" style="animation-delay: .15s">&lt;</span> back home</a>
 </nav>
-<h1 class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 40px; line-height: 1; color: #ff6bd5; text-align: center">BOOK ME</h1>
-<div class="vh-bookh" style="position: relative; width: 100%; max-width: 900px">
-<div class="vh-bookp" data-nopull style="position: relative; box-sizing: border-box; width: 100%; background: #000; border: 5px double #ff6bd5; padding: 30px 24px 32px; font-family: VT323, monospace; color: #fff">
-<p class="bk-noai">No AI is used during any paid service.</p>
+<section id="apps" class="vh-flowed bk-box" aria-labelledby="bk-t"><canvas class="vh-flow" aria-hidden="true"></canvas>
+<div>
+<h1 id="bk-t" class="bk-b bk-title vh-glow" style="border: 8px solid #ff6bd5; background: #000">BOOK ME</h1>
 <form id="bk" novalidate>
+<fieldset data-f="service"><legend class="bk-out">what do you need? <span>pick as many as you like</span></legend><div id="bk-services" class="bk-cards"></div><p class="bk-err bk-chip" id="bk-service-e" hidden></p></fieldset>
+<p class="bk-b bk-noai" style="border: 6px solid #3bff6b; background: #000">No AI is used during any paid service.</p>
 <div class="bk-two">
-<div class="bk-f" data-f="name"><label for="bk-name">your name</label><input id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-e"><p class="bk-err" id="bk-name-e" hidden></p></div>
-<div class="bk-f" data-f="email"><label for="bk-email">your email</label><input id="bk-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="bk-email-e"><p class="bk-err" id="bk-email-e" hidden></p></div>
+<div class="bk-b bk-f" data-f="name" style="border: 6px solid #ff3b3b; background: #000; --c: #ff3b3b"><label for="bk-name">your name</label><input id="bk-name" name="name" type="text" autocomplete="name" maxlength="100" aria-describedby="bk-name-e"><p class="bk-err" id="bk-name-e" hidden></p></div>
+<div class="bk-b bk-f" data-f="email" style="border: 6px solid #ff9f1c; background: #000; --c: #ff9f1c"><label for="bk-email">your email</label><input id="bk-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="bk-email-e"><p class="bk-err" id="bk-email-e" hidden></p></div>
+<div class="bk-b bk-f" data-f="date" style="border: 6px solid #ffff3b; background: #000; --c: #ffff3b"><label for="bk-date">date or deadline <span class="bk-hint">optional</span></label><input id="bk-date" name="date" type="date"><p class="bk-err" id="bk-date-e" hidden></p></div>
+<div class="bk-b bk-f" data-f="budget" style="border: 6px solid #3bd5ff; background: #000; --c: #3bd5ff"><label for="bk-budget">budget <span class="bk-hint">optional</span></label><input id="bk-budget" name="budget" type="text" maxlength="100"><p class="bk-err" id="bk-budget-e" hidden></p></div>
 </div>
-<fieldset class="bk-f" data-f="service"><legend>what do you need? <span class="bk-hint">pick as many as you like</span></legend><div id="bk-services" class="bk-chips"></div><p class="bk-err" id="bk-service-e" hidden></p></fieldset>
-<div class="bk-two">
-<div class="bk-f" data-f="date"><label for="bk-date">date or deadline <span class="bk-hint">optional</span></label><input id="bk-date" name="date" type="date"><p class="bk-err" id="bk-date-e" hidden></p></div>
-<div class="bk-f" data-f="budget"><label for="bk-budget">budget <span class="bk-hint">optional</span></label><input id="bk-budget" name="budget" type="text" maxlength="100"><p class="bk-err" id="bk-budget-e" hidden></p></div>
-</div>
-<div class="bk-f" data-f="details"><label for="bk-details">tell me about it</label><textarea id="bk-details" name="details" rows="6" maxlength="4000" aria-describedby="bk-details-e"></textarea><p class="bk-err" id="bk-details-e" hidden></p></div>
+<div class="bk-b bk-f" data-f="details" style="border: 6px solid #b06bff; background: #000; --c: #b06bff"><label for="bk-details">tell me about it</label><textarea id="bk-details" name="details" rows="5" maxlength="4000" aria-describedby="bk-details-e"></textarea><p class="bk-err" id="bk-details-e" hidden></p></div>
 <div class="bk-trap" aria-hidden="true"><label>leave this empty <input type="checkbox" name="botcheck" tabindex="-1"></label></div>
-<div class="bk-end"><button type="submit" class="bk-send">SEND IT &gt;&gt;</button><p id="bk-status" role="status"></p></div>
-<p class="bk-note">Your answers are emailed to me through Web3Forms. I only use them to reply to you.</p>
+<div class="bk-end"><button type="submit" class="vh-bookb bk-send"><span class="vh-bookin"><b>SEND IT &gt;&gt;</b></span></button><p id="bk-status" class="bk-chip" role="status"></p></div>
+<p class="bk-note bk-out">Your answers are emailed to me through Web3Forms. I only use them to reply to you.</p>
 </form>
-<div id="bk-done" tabindex="-1" hidden><h2>REQUEST SENT</h2><p>Thanks! I read every one and will reply to the email you gave.</p><p><button type="button" id="bk-again" class="bk-link">send another</button></p></div>
+<div id="bk-done" class="bk-b" style="border: 6px solid #3bff6b; background: #000" tabindex="-1" hidden><h2>REQUEST SENT</h2><p>Thanks! I read every one and will reply to the email you gave.</p><p><button type="button" id="bk-again" class="bk-link">send another</button></p></div>
 </div>
-</div>
+</section>
 </div>
 <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 400; pointer-events: none; background-image: linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px); background-size: 3px 3px"></div>
 </div>
@@ -291,7 +301,7 @@ this.curOff = () => { cancelAnimationFrame(this.curRaf); window.removeEventListe
 }
 startFrames() {
 // curved, irregular, pixel-stepped frames: each panel is redrawn as an SVG outline (fill, border ring, glow, hard shadow) that follows its size
-const SEL = '#apps, #apps h2, #apps a[aria-label], section[aria-label][style*="double"]:not(#apps *), #apps section[aria-label] .vh-tile, #apps div[style*="dashed"], #apps .vh-btn, section[aria-label][style*="double"] .vh-btn, #apps .vh-back, #apps h3[style*="border"]';
+const SEL = '#apps, #apps h2, #apps a[aria-label], section[aria-label][style*="double"]:not(#apps *), #apps section[aria-label] .vh-tile, #apps div[style*="dashed"], #apps .vh-btn, section[aria-label][style*="double"] .vh-btn, #apps .vh-back, #apps h3[style*="border"], .bk-b, .bk-card .vh-tile';
 const CLIP = 'section[aria-label][style*="double"]:not(#apps *) .vh-tile > div';
 const TILE = '#apps a[aria-label], #apps div[style*="dashed"], #apps .vh-tile';
 if (!this.cardKeys) { this.cardKeys = (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('section[role="button"]')) { e.preventDefault(); t.click(); } }; document.addEventListener('keydown', this.cardKeys); }
@@ -419,7 +429,7 @@ if (o.glow) svg.style.filter = 'drop-shadow(0 0 ' + Math.round(o.glow.b * 0.7) +
 el.classList.add('vh-framed'); el.insertBefore(svg, o.canvas ? o.canvas.nextSibling : el.firstChild);
 const st = { o, svg, w: 0, h: 0, t: 0 }; seen.set(el, st); draw(el); if (ro) ro.observe(el);
 if (box && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) drips(el, st);
-if (box || el.tagName === 'H2' || (el.tagName === 'H3' && el.closest('#apps')) || tile || el.classList.contains('vh-orb') || el.classList.contains('vh-back') || el.matches('section[aria-label][style*="double"]')) live.add(el);
+if (box || el.tagName === 'H2' || (el.tagName === 'H3' && el.closest('#apps')) || tile || el.classList.contains('vh-orb') || el.classList.contains('vh-back') || el.classList.contains('bk-title') || el.matches('section[aria-label][style*="double"]')) live.add(el);
 });
 document.querySelectorAll(CLIP).forEach((el, i) => { if (seen.has(el)) return; el.classList.add('vh-clipped'); seen.set(el, { o: { P: 3, A: 9, seed: hash('clip' + ((el.closest('section[aria-label]') || el.parentNode).getAttribute('aria-label') || '') + i) }, clip: 1, w: 0, h: 0 }); draw(el); if (ro) ro.observe(el); });
 seen.forEach((s, el) => { if (!el.isConnected) { if (ro) ro.unobserve(el); seen.delete(el); } });
@@ -542,12 +552,12 @@ let last = 0;
 const paint = (ts) => { if (!el.isConnected) { svg.remove(); return; } if (!still) requestAnimationFrame(paint); if (ts && ts - last < 90) return; last = ts || 0;
 const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return; const small = w < 500, P = small ? 3 : 4, k = small ? 2 : 2;
 const hr = host.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = r.width / w || 1;
-svg.style.left = svg.style.top = '0'; svg.style.width = w + 'px'; svg.style.height = h + 'px';
+svg.style.left = (r.left - hr.left) + 'px'; svg.style.top = (r.top - hr.top) + 'px'; svg.style.width = w + 'px'; svg.style.height = h + 'px'; svg.style.transform = 'scale(' + sc + ')';
 svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
 const sh = outline(w, h, P, seed, 'dlg', small ? 16 : 28, (ts || 0) / 1000, k);
 fill.setAttribute('d', sh.d()); ring.setAttribute('d', sh.ring); el.style.clipPath = "path('" + sh.in() + "')"; };
-requestAnimationFrame(paint); paint(0); if (still && window.ResizeObserver) new ResizeObserver(() => paint(0)).observe(el); };
-const dlgScan = () => document.querySelectorAll('.vh-bookp').forEach(dlgFrame);
+requestAnimationFrame(paint); paint(0); if (still) setTimeout(() => paint(0), 400); };
+const dlgScan = () => document.querySelectorAll('[role="dialog"][aria-modal="true"], .vh-detail').forEach(dlgFrame);
 new MutationObserver(dlgScan).observe(document.body, { childList: true, subtree: true }); dlgScan();
 }
 componentDidMount() {
@@ -669,7 +679,7 @@ this.curOff = () => { cancelAnimationFrame(this.curRaf); window.removeEventListe
 }
 startFrames() {
 // curved, irregular, pixel-stepped frames: each panel is redrawn as an SVG outline (fill, border ring, glow, hard shadow) that follows its size
-const SEL = '#apps, #apps h2, #apps a[aria-label], section[aria-label][style*="double"]:not(#apps *), #apps section[aria-label] .vh-tile, #apps div[style*="dashed"], #apps .vh-btn, section[aria-label][style*="double"] .vh-btn, #apps .vh-back, #apps h3[style*="border"]';
+const SEL = '#apps, #apps h2, #apps a[aria-label], section[aria-label][style*="double"]:not(#apps *), #apps section[aria-label] .vh-tile, #apps div[style*="dashed"], #apps .vh-btn, section[aria-label][style*="double"] .vh-btn, #apps .vh-back, #apps h3[style*="border"], .bk-b, .bk-card .vh-tile';
 const CLIP = 'section[aria-label][style*="double"]:not(#apps *) .vh-tile > div';
 const TILE = '#apps a[aria-label], #apps div[style*="dashed"], #apps .vh-tile';
 if (!this.cardKeys) { this.cardKeys = (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('section[role="button"]')) { e.preventDefault(); t.click(); } }; document.addEventListener('keydown', this.cardKeys); }
@@ -797,7 +807,7 @@ if (o.glow) svg.style.filter = 'drop-shadow(0 0 ' + Math.round(o.glow.b * 0.7) +
 el.classList.add('vh-framed'); el.insertBefore(svg, o.canvas ? o.canvas.nextSibling : el.firstChild);
 const st = { o, svg, w: 0, h: 0, t: 0 }; seen.set(el, st); draw(el); if (ro) ro.observe(el);
 if (box && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) drips(el, st);
-if (box || el.tagName === 'H2' || (el.tagName === 'H3' && el.closest('#apps')) || tile || el.classList.contains('vh-orb') || el.classList.contains('vh-back') || el.matches('section[aria-label][style*="double"]')) live.add(el);
+if (box || el.tagName === 'H2' || (el.tagName === 'H3' && el.closest('#apps')) || tile || el.classList.contains('vh-orb') || el.classList.contains('vh-back') || el.classList.contains('bk-title') || el.matches('section[aria-label][style*="double"]')) live.add(el);
 });
 document.querySelectorAll(CLIP).forEach((el, i) => { if (seen.has(el)) return; el.classList.add('vh-clipped'); seen.set(el, { o: { P: 3, A: 9, seed: hash('clip' + ((el.closest('section[aria-label]') || el.parentNode).getAttribute('aria-label') || '') + i) }, clip: 1, w: 0, h: 0 }); draw(el); if (ro) ro.observe(el); });
 seen.forEach((s, el) => { if (!el.isConnected) { if (ro) ro.unobserve(el); seen.delete(el); } });
@@ -920,12 +930,12 @@ let last = 0;
 const paint = (ts) => { if (!el.isConnected) { svg.remove(); return; } if (!still) requestAnimationFrame(paint); if (ts && ts - last < 90) return; last = ts || 0;
 const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return; const small = w < 500, P = small ? 3 : 4, k = small ? 2 : 2;
 const hr = host.getBoundingClientRect(), r = el.getBoundingClientRect(), sc = r.width / w || 1;
-svg.style.left = svg.style.top = '0'; svg.style.width = w + 'px'; svg.style.height = h + 'px';
+svg.style.left = (r.left - hr.left) + 'px'; svg.style.top = (r.top - hr.top) + 'px'; svg.style.width = w + 'px'; svg.style.height = h + 'px'; svg.style.transform = 'scale(' + sc + ')';
 svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
 const sh = outline(w, h, P, seed, 'dlg', small ? 16 : 28, (ts || 0) / 1000, k);
 fill.setAttribute('d', sh.d()); ring.setAttribute('d', sh.ring); el.style.clipPath = "path('" + sh.in() + "')"; };
-requestAnimationFrame(paint); paint(0); if (still && window.ResizeObserver) new ResizeObserver(() => paint(0)).observe(el); };
-const dlgScan = () => document.querySelectorAll('.vh-bookp').forEach(dlgFrame);
+requestAnimationFrame(paint); paint(0); if (still) setTimeout(() => paint(0), 400); };
+const dlgScan = () => document.querySelectorAll('[role="dialog"][aria-modal="true"], .vh-detail').forEach(dlgFrame);
 new MutationObserver(dlgScan).observe(document.body, { childList: true, subtree: true }); dlgScan();
 }
 componentDidMount() {
