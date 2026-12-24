@@ -9,6 +9,7 @@ The vanir.heim website: apps, mods, projects and 3D art. Served by GitHub Pages 
 - `nero.js`: Nero the cat, who roams the panels, chases the cursor and sleeps next to the computer. Stands alone; with reduced motion on he just sleeps.
 - `links.js`: gives every item its own address (`#apps/writer`), so the Back button works and anything can be linked to.
 - `vendor/`: React 18.3.1 production builds (MIT, see `vendor/LICENSE-react.txt`).
+- The intro: its sounds (shutter, letter beeps, data chatter, scan sweeps, hum) are made in the page with Web Audio; only the voice is a recording (`media/intro-voice.mp3`, with each word's start time in `media/intro-voice.json`).
 - `media/`: screenshots, pictures and clips. `share-*.png` are the pictures shown when a page is shared; `icon-*.png` are the tab and phone icons.
 
 Download buttons ask the GitHub API for each app's latest release when a pop-up opens, so new releases show up without editing the site.
