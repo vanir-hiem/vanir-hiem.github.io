@@ -50,7 +50,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 @keyframes vhflash{0%{box-shadow:0 0 0 0 #fff;background:#ffffffcc}100%{box-shadow:0 0 40px 20px #ff000000;background:#ffffff00}}
 @keyframes vhbar{0%,100%{transform:scaleY(.25)}35%{transform:scaleY(.9)}70%{transform:scaleY(.5)}}
 .vh-flash{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;animation:vhflash .6s ease-out forwards;pointer-events:none}
-.vh-bar{transform-origin:bottom;animation:vhbar 1.6s ease-in-out infinite}
+.vh-bar{transform-origin:bottom;animation:vhbar 1.6s ease-in-out infinite,vhload 1.6s steps(12) both;animation-delay:0s,.4s}@keyframes vhload{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion: reduce){.vh-marq,.vh-wob,.vh-blink,.vh-stamp,.vh-slide,.vh-type,.vh-out2,.vh-scan,.vh-flash,.vh-bar{animation:none}}
 @keyframes vharr{0%,100%{translate:0 0;opacity:1}50%{translate:-7px 0;opacity:.45}}.vh-arr{display:inline-block;animation:vharr .9s ease-in-out infinite}.vh-back:hover .vh-arr{animation-duration:.45s}@keyframes vhpop{from{transform:scale(.6) rotate(-4deg);opacity:0}}@keyframes vhdlg{0%,100%{box-shadow:4px 4px 0 #00ffff}50%{box-shadow:4px 4px 0 #ff00ff,0 0 16px currentColor}}.vh-dl{animation:vhdlg 1.4s steps(2) infinite}@media (prefers-reduced-motion: reduce){.vh-dl,.vh-arr{animation:none}}[role=dialog] .vh-btn{cursor:pointer}
 .vh-tvl{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;cursor:pointer}.vh-tvl:focus-visible{outline:3px dashed #fff;outline-offset:8px}.vh-bub{position:absolute;left:50%;top:-18px;z-index:6;translate:-50% -100%;background:#fff;color:#000;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:22px;line-height:1.1;padding:8px 14px;white-space:nowrap;pointer-events:none;opacity:0;scale:.4;transform-origin:30% 100%;transition:opacity .2s steps(3),scale .2s steps(3);box-shadow:0 -4px 0 #fff,0 4px 0 #fff,-4px 0 0 #fff,4px 0 0 #fff,0 -8px 0 #000,0 8px 0 #000,-8px 0 0 #000,8px 0 0 #000,-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 0 18px #ff00ff}.vh-bub i{position:absolute;background:#fff;box-shadow:0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000}.vh-bub i:first-of-type{width:12px;height:12px;left:30%;bottom:-22px}.vh-bub i:last-of-type{width:6px;height:6px;left:calc(30% - 14px);bottom:-38px}.vh-tvl:hover .vh-bub,.vh-tvl:focus-visible .vh-bub{opacity:1;scale:1}@media (prefers-reduced-motion: reduce){.vh-bub{transition:none}}
@@ -1114,7 +1114,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 @keyframes vhflash{0%{box-shadow:0 0 0 0 #fff;background:#ffffffcc}100%{box-shadow:0 0 40px 20px #ff000000;background:#ffffff00}}
 @keyframes vhbar{0%,100%{transform:scaleY(.25)}35%{transform:scaleY(.9)}70%{transform:scaleY(.5)}}
 .vh-flash{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;animation:vhflash .6s ease-out forwards;pointer-events:none}
-.vh-bar{transform-origin:bottom;animation:vhbar 1.6s ease-in-out infinite}
+.vh-bar{transform-origin:bottom;animation:vhbar 1.6s ease-in-out infinite,vhload 1.6s steps(12) both;animation-delay:0s,.4s}@keyframes vhload{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion: reduce){.vh-marq,.vh-wob,.vh-blink,.vh-stamp,.vh-slide,.vh-type,.vh-out2,.vh-scan,.vh-flash,.vh-bar{animation:none}}
 @keyframes vharr{0%,100%{translate:0 0;opacity:1}50%{translate:-7px 0;opacity:.45}}.vh-arr{display:inline-block;animation:vharr .9s ease-in-out infinite}.vh-back:hover .vh-arr{animation-duration:.45s}@keyframes vhpop{from{transform:scale(.6) rotate(-4deg);opacity:0}}@keyframes vhdlg{0%,100%{box-shadow:4px 4px 0 #00ffff}50%{box-shadow:4px 4px 0 #ff00ff,0 0 16px currentColor}}.vh-dl{animation:vhdlg 1.4s steps(2) infinite}@media (prefers-reduced-motion: reduce){.vh-dl,.vh-arr{animation:none}}[role=dialog] .vh-btn{cursor:pointer}
 .vh-tvl{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;cursor:pointer}.vh-tvl:focus-visible{outline:3px dashed #fff;outline-offset:8px}.vh-bub{position:absolute;left:50%;top:-18px;z-index:6;translate:-50% -100%;background:#fff;color:#000;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:15px;line-height:1.1;padding:8px 14px;white-space:nowrap;pointer-events:none;opacity:0;scale:.4;transform-origin:30% 100%;transition:opacity .2s steps(3),scale .2s steps(3);box-shadow:0 -4px 0 #fff,0 4px 0 #fff,-4px 0 0 #fff,4px 0 0 #fff,0 -8px 0 #000,0 8px 0 #000,-8px 0 0 #000,8px 0 0 #000,-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 0 18px #ff00ff}.vh-bub i{position:absolute;background:#fff;box-shadow:0 -4px 0 #000,0 4px 0 #000,-4px 0 0 #000,4px 0 0 #000}.vh-bub i:first-of-type{width:12px;height:12px;left:30%;bottom:-22px}.vh-bub i:last-of-type{width:6px;height:6px;left:calc(30% - 14px);bottom:-38px}.vh-tvl:hover .vh-bub,.vh-tvl:focus-visible .vh-bub{opacity:1;scale:1}@media (prefers-reduced-motion: reduce){.vh-bub{transition:none}}
@@ -2551,7 +2551,7 @@ const o = a.createOscillator(), g2 = a.createGain(); o.type = 'square'; o.freque
 }
 componentWillUnmount() { if (this.cardKeys) document.removeEventListener('keydown', this.cardKeys); if (this.frameMo) this.frameMo.disconnect(); if (this.frameRaf) cancelAnimationFrame(this.frameRaf); if (this.dripRaf) cancelAnimationFrame(this.dripRaf); if (this.logoRaf) cancelAnimationFrame(this.logoRaf); if (this.barfRaf) cancelAnimationFrame(this.barfRaf); clearTimeout(this.spewT); clearInterval(this.clearT); window.removeEventListener('keydown', this.onKey); clearInterval(this.onAirIv); window.removeEventListener('pointermove', this.onPull); document.documentElement.removeEventListener('pointerleave', this.onPullOut); window.removeEventListener('pointermove', this.onDizzy); window.removeEventListener('pointermove', this.onLook); if (this.curOff) this.curOff(); cancelAnimationFrame(this.flowRaf); window.removeEventListener('resize', this.onResize); clearInterval(this.gateIv); this.stop(); cancelAnimationFrame(this.raf); }
 reduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-stop() { this.timers.forEach(clearTimeout); this.timers = []; if (window.speechSynthesis) window.speechSynthesis.cancel(); if (this.voiceSrc) { try { this.voiceSrc.stop(); } catch (e) {} this.voiceSrc = null; } }
+stop() { this.timers.forEach(clearTimeout); this.timers = []; if (window.speechSynthesis) window.speechSynthesis.cancel(); if (this.voiceSrc) { try { this.voiceSrc.stop(); } catch (e) {} this.voiceSrc = null; } this.hush(); }
 loadOnAir() {
 // what's on the 24/7 channel right now: a still and the title, posted by Burrow Hub (Share what's on) to the now-playing branch
 const B = 'https://raw.githubusercontent.com/vanir-hiem/vanir-hiem.github.io/now-playing/';
@@ -2577,14 +2577,17 @@ Promise.all([fetch('media/intro-voice.mp3').then((r) => (r.ok ? r.arrayBuffer() 
 if (!raw || !m) return; const o = new O(1, 1, 44100); const ok = (b) => { if (b) { this.voiceBuf = b; this.voiceMarks = m; } }; const p = o.decodeAudioData(raw, ok, () => {}); if (p && p.then) p.then(ok, () => {});
 }).catch(() => {}); } catch (e) {}
 }
-playClip(at) {
-const a = this.audio(), b = this.voiceBuf, M = this.voiceMarks; if (!a || !b || !M) return false;
-at(330, () => {
-this.zIn = performance.now(); const s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(); this.voiceSrc = s;
-const t0 = performance.now() + ((a.outputLatency || 0) + (a.baseLatency || 0)) * 1000;
+playClip(at, V0) {
+const a = this.audio(), b = this.voiceBuf, M = this.voiceMarks, out = this.out(); if (!a || !b || !M || !out) return false;
+this.clipOn = true;
+at(V0, () => {
+this.zIn = performance.now(); const s = a.createBufferSource(), vg = a.createGain(), ta = 0.03; s.buffer = b; vg.gain.value = 0.9; s.connect(vg); vg.connect(out); s.start(a.currentTime + ta); this.voiceSrc = s;
+const t0 = performance.now() + (ta + (a.outputLatency || 0) + (a.baseLatency || 0)) * 1000;
 const at2 = (ms, fn) => this.timers.push(setTimeout(fn, Math.max(0, t0 + ms - performance.now())));
-this.ci = -1; this.W.forEach((w, k) => { const t = M['w' + k]; if (t != null) at2(t * 1000, () => { while (this.ci < k) this.advance(); }); });
-at2(M.end * 1000 + 150, () => { while (this.ci < this.W.length - 1) this.advance(); this.backT = performance.now(); at2(M.end * 1000 + 530, () => { this.moveIris(0, 380); this.sfxIris(false); }); at2(M.end * 1000 + 950, () => { this.setState({ phase: 'reveal' }); this.moveIris(1, 650); this.sfxIris(true); }); at2(M.end * 1000 + 1650, () => this.setState({ phase: 'done' })); });
+// the beeps are booked on the sound's own clock, so each one lands exactly on its word; the letters light when that moment is heard
+this.ci = -1; this.W.forEach((w, k) => { const t = M['w' + k]; if (t == null) return; this.sfxLetter(k, ta + t); if (k % 2) this.sfxChatter(2, ta + t + 0.17, 0.13); at2(t * 1000, () => { while (this.ci < k) this.advance(); }); });
+if (M.w0 > 0.45) this.sfxSweep(ta + M.w0 - 0.36, 0.32, 2400, 5800);
+at2(M.end * 1000 + 150, () => { while (this.ci < this.W.length - 1) this.advance(); this.outro((ms, fn) => at2(M.end * 1000 + 150 + ms, fn)); });
 });
 return true;
 }
@@ -2601,13 +2604,22 @@ return u;
 }
 advance() {
 if (this.ci >= this.W.length - 1) return;
-const i = ++this.ci; this.retT = performance.now(); this.setState({ cur: i }); this.sfxLetter(i);
+const i = ++this.ci; this.retT = performance.now(); this.setState({ cur: i }); if (!this.clipOn) this.sfxLetter(i, 0);
+}
+outro(at) {
+// the last beat: the picture settles while the last word ends, a rising scan, then the shutter snaps over the screen and opens on the page
+this.backT = performance.now();
+at(200, () => this.sfxSweep(0, 0.32, 2600, 6200));
+at(520, () => { this.sfxShutter(0.1); this.hum(false); });
+at(620, () => this.moveIris(0, 240));
+at(920, () => { this.setState({ phase: 'reveal' }); this.moveIris(1, 280); });
+at(1280, () => this.setState({ phase: 'done' }));
 }
 readOut() {
 const at = (t, fn) => this.timers.push(setTimeout(fn, t));
 let done = false, ticking = false;
-const finish = () => { if (done) return; done = true; this.backT = performance.now(); at(380, () => { this.moveIris(0, 380); this.sfxIris(false); }); at(800, () => { this.setState({ phase: 'reveal' }); this.moveIris(1, 650); this.sfxIris(true); }); at(1500, () => this.setState({ phase: 'done' })); };
-const tickAll = () => { if (ticking) return; ticking = true; for (let k = 0; k < this.W.length; k++) at(k * 330, () => this.advance()); at(this.W.length * 330 + 150, finish); };
+const finish = () => { if (done) return; done = true; this.outro(at); };
+const tickAll = () => { if (ticking) return; ticking = true; for (let k = 0; k < this.W.length; k++) at(k * 430, () => this.advance()); at(this.W.length * 430 + 150, finish); };
 if (!this.sound || !window.speechSynthesis) { tickAll(); return; }
 const words = this.W.map((w) => w[0] + w[1]), starts = []; let pos = 0;
 words.forEach((w) => { starts.push(pos); pos += w.length + 1; });
@@ -2622,26 +2634,83 @@ at(2500, () => { if (!started) { window.speechSynthesis.cancel(); tickAll(); } }
 at(15000, () => { if (!done) { while (this.ci < this.W.length - 1) this.advance(); finish(); } });
 }
 audio() { if (!this.sound) return null; if (!this.ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = new A(); } if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; }
-tone(f, at, dur, type, vol, f2) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0); const o = a.createOscillator(), g = a.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02); }
-whoosh(dur, up) { const a = this.audio(); if (!a) return; const t = a.currentTime, n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; const src = a.createBufferSource(); src.buffer = b; const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2; bp.frequency.setValueAtTime(up ? 300 : 2400, t); bp.frequency.exponentialRampToValueAtTime(up ? 2400 : 300, t + dur); const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); src.connect(bp); bp.connect(g); g.connect(a.destination); src.start(t); }
-sfxIris(open) { this.whoosh(open ? 0.6 : 0.3, open); if (!open) { this.tone(90, 0.26, 0.22, 'sine', 0.35, 45); this.tone(180, 0.26, 0.08, 'square', 0.05); } else { this.tone(60, 0, 0.2, 'sine', 0.2, 120); } }
-sfxBoot() { for (let i = 0; i < 14; i++) this.tone(400 + Math.random() * 1400, i * 0.045, 0.04, 'square', 0.03); }
-sfxLetter(i) { [880, 1320, 1760].forEach((f, k) => this.tone(f * (1 + i * 0.03), k * 0.045, 0.05, 'square', 0.045)); this.tone(1500, 0.22, 0.05, 'sine', 0.08); this.tone(1500, 0.3, 0.05, 'sine', 0.08); }
+out() {
+// one volume for the whole intro, with a soft limiter, so the voice and the effects sit together and nothing clips
+const a = this.audio(); if (!a) return null;
+if (!this.bus) { const g = a.createGain(); g.gain.value = 0.85; let end = a.destination; try { const c = a.createDynamicsCompressor(); c.threshold.value = -3; c.knee.value = 3; c.ratio.value = 12; c.attack.value = 0.003; c.release.value = 0.15; c.connect(a.destination); end = c; } catch (e) {} g.connect(end); this.bus = g; }
+return this.bus;
+}
+hush() {
+// skipping or starting over: everything that is still sounding fades in a blink
+const a = this.ac; if (!a) return;
+if (this.humN) { this.humN.forEach((o) => { try { o.stop(a.currentTime + 0.1); } catch (e) {} }); this.humN = null; this.humG = null; }
+if (this.bus) { try { this.bus.gain.cancelScheduledValues(a.currentTime); this.bus.gain.setTargetAtTime(0, a.currentTime, 0.015); } catch (e) {} this.bus = null; }
+}
+noise() { const a = this.ac; if (!this.nz || this.nz.sampleRate !== a.sampleRate) { const n = Math.floor(a.sampleRate * 1.2), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this.nz = b; } return this.nz; }
+tone(f, at, dur, type, vol, f2) { const a = this.audio(), out = this.out(); if (!a || !out) return; const t = a.currentTime + (at || 0); const o = a.createOscillator(), g = a.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.06, t + Math.min(0.01, dur * 0.3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02); }
+blip(f, at, dur, vol) {
+// one short, clean beep: the note with a little of its octave on top
+const a = this.audio(), out = this.out(); if (!a || !out) return; const t = a.currentTime + (at || 0), g = a.createGain(), o = a.createOscillator();
+if (!this.wave || this.waveOf !== a) { this.wave = a.createPeriodicWave(new Float32Array([0, 0, 0, 0]), new Float32Array([0, 1, 0.42, 0.1])); this.waveOf = a; }
+o.setPeriodicWave(this.wave); o.frequency.value = f;
+g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.setValueAtTime(vol, t + dur * 0.55); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02);
+}
+clack(at, v) {
+// metal meeting metal
+const a = this.audio(), out = this.out(); if (!a || !out) return; const t = a.currentTime + (at || 0);
+const s = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain(); s.buffer = this.noise(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.6;
+g.gain.setValueAtTime(0.4 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05); s.connect(bp); bp.connect(g); g.connect(out); s.start(t, Math.random() * 0.6, 0.07);
+this.tone(150, at, 0.12, 'sine', 0.24 * v, 58); this.tone(880, at, 0.035, 'square', 0.05 * v, 400);
+}
+sfxShutter(lead) {
+// the shutter closing and opening again: a motor whir with a ring of thin metal tones in it, a clack when the blades meet and a softer one when they park.
+// lead: how long the motor is heard before the blades start to move
+const a = this.audio(), out = this.out(); if (!a || !out) return; const L = lead || 0, t = a.currentTime + 0.005, D = 0.84 + L;
+const src = a.createBufferSource(), env = a.createGain(), flut = a.createGain(), lfo = a.createOscillator(), lg = a.createGain(); src.buffer = this.noise();
+env.gain.setValueAtTime(0.0001, t); env.gain.exponentialRampToValueAtTime(1, t + 0.03); env.gain.setValueAtTime(1, t + 0.54 + L); env.gain.linearRampToValueAtTime(0.0001, t + D);
+flut.gain.value = 0.5; lfo.type = 'triangle'; lfo.frequency.value = 43; lg.gain.value = 0.14; lfo.connect(lg); lg.connect(flut.gain); lfo.start(t); lfo.stop(t + D + 0.05);
+env.connect(flut); flut.connect(out);
+const band = (f, q, v) => { const b = a.createBiquadFilter(), g = a.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.value = v; src.connect(b); b.connect(g); g.connect(env); };
+band(1700, 0.7, 0.2); band(4400, 1, 0.16);
+[2130, 3940, 6480, 6950, 7430, 7890, 8260, 8840, 9530].forEach((f) => band(f * (0.985 + Math.random() * 0.03), 48, 1.5));
+src.start(t); src.stop(t + D + 0.05);
+this.clack(L + 0.25, 1); this.clack(L + 0.57, 0.4);
+}
+sfxLetter(i, at) { this.blip(1568, at, 0.062, 0.11); }
+sfxChatter(n, at, span) {
+// the computer thinking: a scatter of tiny high beeps
+const F = [1865, 2349, 2794, 3322, 3951, 4435, 4978, 5588, 6272]; let t = at || 0;
+for (let i = 0; i < n; i++) { this.tone(F[Math.floor(Math.random() * F.length)], t, 0.03 + Math.random() * 0.018, 'sine', 0.045); t += (span / n) * (0.45 + Math.random() * 1.1); }
+}
+sfxSweep(at, dur, f0, f1, vol) {
+// a rising scan: three thin lines sliding up together
+const a = this.audio(), out = this.out(); if (!a || !out) return; const t = a.currentTime + (at || 0);
+[1, 1.26, 1.5].forEach((m, k) => { const o = a.createOscillator(), g = a.createGain(), v = (vol || 0.03) / (1 + k * 0.7); o.type = 'sine'; o.frequency.setValueAtTime(f0 * m, t); o.frequency.exponentialRampToValueAtTime(f1 * m, t + dur);
+g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + dur * 0.4); g.gain.setValueAtTime(v, t + dur * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02); });
+}
+hum(on) {
+// a low machine hum under the screen, so the gaps between the words are never dead air
+const a = this.audio(), out = this.out(); if (!a || !out) return; const t = a.currentTime;
+if (on && !this.humG) { const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1, t + 0.3); g.connect(out);
+this.humN = [[55, 'sine', 0.012], [110, 'sine', 0.008], [110.8, 'sine', 0.008], [220.5, 'triangle', 0.004]].map(([f, ty, v]) => { const o = a.createOscillator(), og = a.createGain(); o.type = ty; o.frequency.value = f; og.gain.value = v; o.connect(og); og.connect(g); o.start(t); return o; }); this.humG = g; }
+else if (!on && this.humG) { this.humG.gain.cancelScheduledValues(t); this.humG.gain.setTargetAtTime(0, t, 0.05); this.humN.forEach((o) => { try { o.stop(t + 0.4); } catch (e) {} }); this.humG = null; this.humN = null; }
+}
 moveIris(to, dur) { this.iris = { p: this.iris.p, from: this.iris.p, to: to, t0: performance.now(), dur: dur }; }
 play(sound) {
 try { sessionStorage.setItem('vhIntroSeen', '1'); } catch (e) {}
-clearInterval(this.gateIv); this.stop(); this.sound = sound;
+clearInterval(this.gateIv); this.stop(); this.sound = sound; this.clipOn = false;
 if (this.reduced()) { this.setState({ phase: 'done' }); return; }
 const at = (t, fn) => this.timers.push(setTimeout(fn, t));
-this.iris.p = 1; this.moveIris(0, 260); this.sfxIris(false);
+// the shutter snaps shut and open again in about half a second, like a camera; the voice waits until the screen is open
+this.iris.p = 1; this.moveIris(0, 240); this.sfxShutter();
 if (this.state.phase !== 'gate') this.setState({ phase: 'closing' });
-at(280, () => { this.setState({ phase: 'hud', cur: -1 }); this.moveIris(1, 650); this.sfxIris(true); });
+at(300, () => { this.setState({ phase: 'hud', cur: -1 }); this.moveIris(1, 280); this.hum(true); this.sfxChatter(9, 0.15, 0.95); });
 this.zIn = 0; this.zOut = 0; this.backT = 0; this.backFrom = null;
-const clip = sound && this.playClip(at);
-if (!clip) at(330, () => { this.zIn = performance.now(); this.say('Vanner Hime.', 1.5, 1.15); });
-if (!clip) at(1000, () => { const u2 = this.say('Operation: Website.', 1.7, 1.15); if (u2) { let s0 = 0; u2.onstart = () => { s0 = performance.now(); }; u2.onend = () => { go(); if (s0) { const ms = (performance.now() - s0) / 'Operation: Website.'.length; if (ms > 15 && ms < 400) this.mpc = ms * 1.7 / 2.0; } }; } });
-at(900, () => this.sfxBoot());
-let went = false; const go = () => { if (went) return; went = true; this.ci = -1; this.readOut(); }; this.readGo = go; if (!clip) at(this.sound && window.speechSynthesis ? 7000 : 1700, go);
+const V0 = 850, clip = sound && this.playClip(at, V0);
+if (!clip) at(V0, () => { this.zIn = performance.now(); this.say('Vanner Hime.', 1.5, 1.15); });
+if (!clip) at(V0 + 670, () => { const u2 = this.say('Operation: Website.', 1.7, 1.15); if (u2) { let s0 = 0; u2.onstart = () => { s0 = performance.now(); }; u2.onend = () => { go(); if (s0) { const ms = (performance.now() - s0) / 'Operation: Website.'.length; if (ms > 15 && ms < 400) this.mpc = ms * 1.7 / 2.0; } }; } });
+let went = false; const go = () => { if (went) return; went = true; this.ci = -1; this.readOut(); }; this.readGo = go; if (!clip) at(this.sound && window.speechSynthesis ? 7500 : V0 + 1400, go);
 if (!this.raf) this.loop();
 }
 loop() {
@@ -3340,7 +3409,7 @@ const o = a.createOscillator(), g2 = a.createGain(); o.type = 'square'; o.freque
 }
 componentWillUnmount() { if (this.cardKeys) document.removeEventListener('keydown', this.cardKeys); if (this.frameMo) this.frameMo.disconnect(); if (this.frameRaf) cancelAnimationFrame(this.frameRaf); if (this.dripRaf) cancelAnimationFrame(this.dripRaf); if (this.logoRaf) cancelAnimationFrame(this.logoRaf); if (this.barfRaf) cancelAnimationFrame(this.barfRaf); clearTimeout(this.spewT); clearInterval(this.clearT); window.removeEventListener('keydown', this.onKey); clearInterval(this.onAirIv); window.removeEventListener('pointermove', this.onPull); document.documentElement.removeEventListener('pointerleave', this.onPullOut); window.removeEventListener('pointermove', this.onDizzy); window.removeEventListener('pointermove', this.onLook); if (this.curOff) this.curOff(); cancelAnimationFrame(this.flowRaf); window.removeEventListener('resize', this.onResize); clearInterval(this.gateIv); this.stop(); cancelAnimationFrame(this.raf); }
 reduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-stop() { this.timers.forEach(clearTimeout); this.timers = []; if (window.speechSynthesis) window.speechSynthesis.cancel(); if (this.voiceSrc) { try { this.voiceSrc.stop(); } catch (e) {} this.voiceSrc = null; } }
+stop() { this.timers.forEach(clearTimeout); this.timers = []; if (window.speechSynthesis) window.speechSynthesis.cancel(); if (this.voiceSrc) { try { this.voiceSrc.stop(); } catch (e) {} this.voiceSrc = null; } this.hush(); }
 loadOnAir() {
 // what's on the 24/7 channel right now: a still and the title, posted by Burrow Hub (Share what's on) to the now-playing branch
 const B = 'https://raw.githubusercontent.com/vanir-hiem/vanir-hiem.github.io/now-playing/';
@@ -3366,14 +3435,17 @@ Promise.all([fetch('media/intro-voice.mp3').then((r) => (r.ok ? r.arrayBuffer() 
 if (!raw || !m) return; const o = new O(1, 1, 44100); const ok = (b) => { if (b) { this.voiceBuf = b; this.voiceMarks = m; } }; const p = o.decodeAudioData(raw, ok, () => {}); if (p && p.then) p.then(ok, () => {});
 }).catch(() => {}); } catch (e) {}
 }
-playClip(at) {
-const a = this.audio(), b = this.voiceBuf, M = this.voiceMarks; if (!a || !b || !M) return false;
-at(330, () => {
-this.zIn = performance.now(); const s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(); this.voiceSrc = s;
-const t0 = performance.now() + ((a.outputLatency || 0) + (a.baseLatency || 0)) * 1000;
+playClip(at, V0) {
+const a = this.audio(), b = this.voiceBuf, M = this.voiceMarks, out = this.out(); if (!a || !b || !M || !out) return false;
+this.clipOn = true;
+at(V0, () => {
+this.zIn = performance.now(); const s = a.createBufferSource(), vg = a.createGain(), ta = 0.03; s.buffer = b; vg.gain.value = 0.9; s.connect(vg); vg.connect(out); s.start(a.currentTime + ta); this.voiceSrc = s;
+const t0 = performance.now() + (ta + (a.outputLatency || 0) + (a.baseLatency || 0)) * 1000;
 const at2 = (ms, fn) => this.timers.push(setTimeout(fn, Math.max(0, t0 + ms - performance.now())));
-this.ci = -1; this.W.forEach((w, k) => { const t = M['w' + k]; if (t != null) at2(t * 1000, () => { while (this.ci < k) this.advance(); }); });
-at2(M.end * 1000 + 150, () => { while (this.ci < this.W.length - 1) this.advance(); this.backT = performance.now(); at2(M.end * 1000 + 530, () => { this.moveIris(0, 380); this.sfxIris(false); }); at2(M.end * 1000 + 950, () => { this.setState({ phase: 'reveal' }); this.moveIris(1, 650); this.sfxIris(true); }); at2(M.end * 1000 + 1650, () => this.setState({ phase: 'done' })); });
+// the beeps are booked on the sound's own clock, so each one lands exactly on its word; the letters light when that moment is heard
+this.ci = -1; this.W.forEach((w, k) => { const t = M['w' + k]; if (t == null) return; this.sfxLetter(k, ta + t); if (k % 2) this.sfxChatter(2, ta + t + 0.17, 0.13); at2(t * 1000, () => { while (this.ci < k) this.advance(); }); });
+if (M.w0 > 0.45) this.sfxSweep(ta + M.w0 - 0.36, 0.32, 2400, 5800);
+at2(M.end * 1000 + 150, () => { while (this.ci < this.W.length - 1) this.advance(); this.outro((ms, fn) => at2(M.end * 1000 + 150 + ms, fn)); });
 });
 return true;
 }
@@ -3390,13 +3462,22 @@ return u;
 }
 advance() {
 if (this.ci >= this.W.length - 1) return;
-const i = ++this.ci; this.retT = performance.now(); this.setState({ cur: i }); this.sfxLetter(i);
+const i = ++this.ci; this.retT = performance.now(); this.setState({ cur: i }); if (!this.clipOn) this.sfxLetter(i, 0);
+}
+outro(at) {
+// the last beat: the picture settles while the last word ends, a rising scan, then the shutter snaps over the screen and opens on the page
+this.backT = performance.now();
+at(200, () => this.sfxSweep(0, 0.32, 2600, 6200));
+at(520, () => { this.sfxShutter(0.1); this.hum(false); });
+at(620, () => this.moveIris(0, 240));
+at(920, () => { this.setState({ phase: 'reveal' }); this.moveIris(1, 280); });
+at(1280, () => this.setState({ phase: 'done' }));
 }
 readOut() {
 const at = (t, fn) => this.timers.push(setTimeout(fn, t));
 let done = false, ticking = false;
-const finish = () => { if (done) return; done = true; this.backT = performance.now(); at(380, () => { this.moveIris(0, 380); this.sfxIris(false); }); at(800, () => { this.setState({ phase: 'reveal' }); this.moveIris(1, 650); this.sfxIris(true); }); at(1500, () => this.setState({ phase: 'done' })); };
-const tickAll = () => { if (ticking) return; ticking = true; for (let k = 0; k < this.W.length; k++) at(k * 330, () => this.advance()); at(this.W.length * 330 + 150, finish); };
+const finish = () => { if (done) return; done = true; this.outro(at); };
+const tickAll = () => { if (ticking) return; ticking = true; for (let k = 0; k < this.W.length; k++) at(k * 430, () => this.advance()); at(this.W.length * 430 + 150, finish); };
 if (!this.sound || !window.speechSynthesis) { tickAll(); return; }
 const words = this.W.map((w) => w[0] + w[1]), starts = []; let pos = 0;
 words.forEach((w) => { starts.push(pos); pos += w.length + 1; });
@@ -3411,26 +3492,83 @@ at(2500, () => { if (!started) { window.speechSynthesis.cancel(); tickAll(); } }
 at(15000, () => { if (!done) { while (this.ci < this.W.length - 1) this.advance(); finish(); } });
 }
 audio() { if (!this.sound) return null; if (!this.ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = new A(); } if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; }
-tone(f, at, dur, type, vol, f2) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0); const o = a.createOscillator(), g = a.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02); }
-whoosh(dur, up) { const a = this.audio(); if (!a) return; const t = a.currentTime, n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; const src = a.createBufferSource(); src.buffer = b; const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2; bp.frequency.setValueAtTime(up ? 300 : 2400, t); bp.frequency.exponentialRampToValueAtTime(up ? 2400 : 300, t + dur); const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); src.connect(bp); bp.connect(g); g.connect(a.destination); src.start(t); }
-sfxIris(open) { this.whoosh(open ? 0.6 : 0.3, open); if (!open) { this.tone(90, 0.26, 0.22, 'sine', 0.35, 45); this.tone(180, 0.26, 0.08, 'square', 0.05); } else { this.tone(60, 0, 0.2, 'sine', 0.2, 120); } }
-sfxBoot() { for (let i = 0; i < 14; i++) this.tone(400 + Math.random() * 1400, i * 0.045, 0.04, 'square', 0.03); }
-sfxLetter(i) { [880, 1320, 1760].forEach((f, k) => this.tone(f * (1 + i * 0.03), k * 0.045, 0.05, 'square', 0.045)); this.tone(1500, 0.22, 0.05, 'sine', 0.08); this.tone(1500, 0.3, 0.05, 'sine', 0.08); }
+out() {
+// one volume for the whole intro, with a soft limiter, so the voice and the effects sit together and nothing clips
+const a = this.audio(); if (!a) return null;
+if (!this.bus) { const g = a.createGain(); g.gain.value = 0.85; let end = a.destination; try { const c = a.createDynamicsCompressor(); c.threshold.value = -3; c.knee.value = 3; c.ratio.value = 12; c.attack.value = 0.003; c.release.value = 0.15; c.connect(a.destination); end = c; } catch (e) {} g.connect(end); this.bus = g; }
+return this.bus;
+}
+hush() {
+// skipping or starting over: everything that is still sounding fades in a blink
+const a = this.ac; if (!a) return;
+if (this.humN) { this.humN.forEach((o) => { try { o.stop(a.currentTime + 0.1); } catch (e) {} }); this.humN = null; this.humG = null; }
+if (this.bus) { try { this.bus.gain.cancelScheduledValues(a.currentTime); this.bus.gain.setTargetAtTime(0, a.currentTime, 0.015); } catch (e) {} this.bus = null; }
+}
+noise() { const a = this.ac; if (!this.nz || this.nz.sampleRate !== a.sampleRate) { const n = Math.floor(a.sampleRate * 1.2), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this.nz = b; } return this.nz; }
+tone(f, at, dur, type, vol, f2) { const a = this.audio(), out = this.out(); if (!a || !out) return; const t = a.currentTime + (at || 0); const o = a.createOscillator(), g = a.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.06, t + Math.min(0.01, dur * 0.3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02); }
+blip(f, at, dur, vol) {
+// one short, clean beep: the note with a little of its octave on top
+const a = this.audio(), out = this.out(); if (!a || !out) return; const t = a.currentTime + (at || 0), g = a.createGain(), o = a.createOscillator();
+if (!this.wave || this.waveOf !== a) { this.wave = a.createPeriodicWave(new Float32Array([0, 0, 0, 0]), new Float32Array([0, 1, 0.42, 0.1])); this.waveOf = a; }
+o.setPeriodicWave(this.wave); o.frequency.value = f;
+g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.setValueAtTime(vol, t + dur * 0.55); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02);
+}
+clack(at, v) {
+// metal meeting metal
+const a = this.audio(), out = this.out(); if (!a || !out) return; const t = a.currentTime + (at || 0);
+const s = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain(); s.buffer = this.noise(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.6;
+g.gain.setValueAtTime(0.4 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05); s.connect(bp); bp.connect(g); g.connect(out); s.start(t, Math.random() * 0.6, 0.07);
+this.tone(150, at, 0.12, 'sine', 0.24 * v, 58); this.tone(880, at, 0.035, 'square', 0.05 * v, 400);
+}
+sfxShutter(lead) {
+// the shutter closing and opening again: a motor whir with a ring of thin metal tones in it, a clack when the blades meet and a softer one when they park.
+// lead: how long the motor is heard before the blades start to move
+const a = this.audio(), out = this.out(); if (!a || !out) return; const L = lead || 0, t = a.currentTime + 0.005, D = 0.84 + L;
+const src = a.createBufferSource(), env = a.createGain(), flut = a.createGain(), lfo = a.createOscillator(), lg = a.createGain(); src.buffer = this.noise();
+env.gain.setValueAtTime(0.0001, t); env.gain.exponentialRampToValueAtTime(1, t + 0.03); env.gain.setValueAtTime(1, t + 0.54 + L); env.gain.linearRampToValueAtTime(0.0001, t + D);
+flut.gain.value = 0.5; lfo.type = 'triangle'; lfo.frequency.value = 43; lg.gain.value = 0.14; lfo.connect(lg); lg.connect(flut.gain); lfo.start(t); lfo.stop(t + D + 0.05);
+env.connect(flut); flut.connect(out);
+const band = (f, q, v) => { const b = a.createBiquadFilter(), g = a.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.value = v; src.connect(b); b.connect(g); g.connect(env); };
+band(1700, 0.7, 0.2); band(4400, 1, 0.16);
+[2130, 3940, 6480, 6950, 7430, 7890, 8260, 8840, 9530].forEach((f) => band(f * (0.985 + Math.random() * 0.03), 48, 1.5));
+src.start(t); src.stop(t + D + 0.05);
+this.clack(L + 0.25, 1); this.clack(L + 0.57, 0.4);
+}
+sfxLetter(i, at) { this.blip(1568, at, 0.062, 0.11); }
+sfxChatter(n, at, span) {
+// the computer thinking: a scatter of tiny high beeps
+const F = [1865, 2349, 2794, 3322, 3951, 4435, 4978, 5588, 6272]; let t = at || 0;
+for (let i = 0; i < n; i++) { this.tone(F[Math.floor(Math.random() * F.length)], t, 0.03 + Math.random() * 0.018, 'sine', 0.045); t += (span / n) * (0.45 + Math.random() * 1.1); }
+}
+sfxSweep(at, dur, f0, f1, vol) {
+// a rising scan: three thin lines sliding up together
+const a = this.audio(), out = this.out(); if (!a || !out) return; const t = a.currentTime + (at || 0);
+[1, 1.26, 1.5].forEach((m, k) => { const o = a.createOscillator(), g = a.createGain(), v = (vol || 0.03) / (1 + k * 0.7); o.type = 'sine'; o.frequency.setValueAtTime(f0 * m, t); o.frequency.exponentialRampToValueAtTime(f1 * m, t + dur);
+g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + dur * 0.4); g.gain.setValueAtTime(v, t + dur * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02); });
+}
+hum(on) {
+// a low machine hum under the screen, so the gaps between the words are never dead air
+const a = this.audio(), out = this.out(); if (!a || !out) return; const t = a.currentTime;
+if (on && !this.humG) { const g = a.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1, t + 0.3); g.connect(out);
+this.humN = [[55, 'sine', 0.012], [110, 'sine', 0.008], [110.8, 'sine', 0.008], [220.5, 'triangle', 0.004]].map(([f, ty, v]) => { const o = a.createOscillator(), og = a.createGain(); o.type = ty; o.frequency.value = f; og.gain.value = v; o.connect(og); og.connect(g); o.start(t); return o; }); this.humG = g; }
+else if (!on && this.humG) { this.humG.gain.cancelScheduledValues(t); this.humG.gain.setTargetAtTime(0, t, 0.05); this.humN.forEach((o) => { try { o.stop(t + 0.4); } catch (e) {} }); this.humG = null; this.humN = null; }
+}
 moveIris(to, dur) { this.iris = { p: this.iris.p, from: this.iris.p, to: to, t0: performance.now(), dur: dur }; }
 play(sound) {
 try { sessionStorage.setItem('vhIntroSeen', '1'); } catch (e) {}
-clearInterval(this.gateIv); this.stop(); this.sound = sound;
+clearInterval(this.gateIv); this.stop(); this.sound = sound; this.clipOn = false;
 if (this.reduced()) { this.setState({ phase: 'done' }); return; }
 const at = (t, fn) => this.timers.push(setTimeout(fn, t));
-this.iris.p = 1; this.moveIris(0, 260); this.sfxIris(false);
+// the shutter snaps shut and open again in about half a second, like a camera; the voice waits until the screen is open
+this.iris.p = 1; this.moveIris(0, 240); this.sfxShutter();
 if (this.state.phase !== 'gate') this.setState({ phase: 'closing' });
-at(280, () => { this.setState({ phase: 'hud', cur: -1 }); this.moveIris(1, 650); this.sfxIris(true); });
+at(300, () => { this.setState({ phase: 'hud', cur: -1 }); this.moveIris(1, 280); this.hum(true); this.sfxChatter(9, 0.15, 0.95); });
 this.zIn = 0; this.zOut = 0; this.backT = 0; this.backFrom = null;
-const clip = sound && this.playClip(at);
-if (!clip) at(330, () => { this.zIn = performance.now(); this.say('Vanner Hime.', 1.5, 1.15); });
-if (!clip) at(1000, () => { const u2 = this.say('Operation: Website.', 1.7, 1.15); if (u2) { let s0 = 0; u2.onstart = () => { s0 = performance.now(); }; u2.onend = () => { go(); if (s0) { const ms = (performance.now() - s0) / 'Operation: Website.'.length; if (ms > 15 && ms < 400) this.mpc = ms * 1.7 / 2.0; } }; } });
-at(900, () => this.sfxBoot());
-let went = false; const go = () => { if (went) return; went = true; this.ci = -1; this.readOut(); }; this.readGo = go; if (!clip) at(this.sound && window.speechSynthesis ? 7000 : 1700, go);
+const V0 = 850, clip = sound && this.playClip(at, V0);
+if (!clip) at(V0, () => { this.zIn = performance.now(); this.say('Vanner Hime.', 1.5, 1.15); });
+if (!clip) at(V0 + 670, () => { const u2 = this.say('Operation: Website.', 1.7, 1.15); if (u2) { let s0 = 0; u2.onstart = () => { s0 = performance.now(); }; u2.onend = () => { go(); if (s0) { const ms = (performance.now() - s0) / 'Operation: Website.'.length; if (ms > 15 && ms < 400) this.mpc = ms * 1.7 / 2.0; } }; } });
+let went = false; const go = () => { if (went) return; went = true; this.ci = -1; this.readOut(); }; this.readGo = go; if (!clip) at(this.sound && window.speechSynthesis ? 7500 : V0 + 1400, go);
 if (!this.raf) this.loop();
 }
 loop() {
