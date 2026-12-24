@@ -1,7 +1,7 @@
 /* Nero, the site's cat. Draws himself on a small pixel canvas and roams whatever panels the page has.
    Stands alone: any page of the site only needs <script src="nero.js"></script> after vh.js.
    Try window.nero.nap(), .chase(), .climb(), .hang(), .hide(), .glass(), .type(), .say('...') in the console.
-   With the pixel head on the home page: .sneeze(), .hairball(), .peek(), .stare(), .slide(), .biscuits(), .freeze(), .disguise(), .warpaint(), .claimed(), .muse(). */
+   With the pixel head on the home page: .sneeze(), .hairball(), .peek(), .stare(), .slide(), .biscuits(), .freeze(), .disguise(), .warpaint(), .claimed(), .mosaic(), .highking(), .cards(), .wonkru(), .muse(). */
 (function () {
   'use strict';
 
@@ -165,7 +165,7 @@
       head(x(9), 10, o); }
   };
   // little things in the air around him
-  const MARK = { heart: ['.h.h.', 'hhhhh', 'hhhhh', '.hhh.', '..h..'], bang: ['yy', 'yy', 'yy', '..', 'yy'], z: ['zzzz', '..z.', '.z..', 'zzzz'], zs: ['zzz', '.z.', 'zzz'] };
+  const MARK = { heart: ['.h.h.', 'hhhhh', 'hhhhh', '.hhh.', '..h..'], bang: ['yy', 'yy', 'yy', '..', 'yy'], z: ['zzzz', '..z.', '.z..', 'zzzz'], zs: ['zzz', '.z.', 'zzz'], crown: ['y..y..y', 'yh.y.zy', 'yyyyyyy', 'ooooooo'] };
   const stamp = (n, x, y) => MARK[n].forEach((r, j) => r.split('').forEach((c, i) => { const X = Math.round(x + i + OX), Y = Math.round(y + j + oy); if (c !== '.' && X >= 0 && Y >= 0 && X < GW && Y < GH) grid[Y * GW + X] = c; }));
 
   const draw = (ctx, name, p, o, flip, marks) => {
@@ -296,11 +296,12 @@
     const KIND = { glass: ['i JUST bought that.', 'that was my last cup.', 'NERO.'], keys: ['get OFF the keyboard.', 'did he just email my boss?'], pet: ['he never lets ME do that.', 'why does he like YOU?'], enough: ['i warned you.', 'every time.'], nap: ['finally. peace.', 'he naps 19 hours a day.'],
       hang: ['do not help him.', 'he does this for attention.'], miss: ['smooth.', 'saw that.'], got: ['good boy.', 'he\'ll be smug all day.'], head: ['i am a chair now.', 'get off.', 'he is so heavy.'], fall: ['ha.', 'karma.'], climb: ['that\'s not a scratching post.'], wake: ['he was snoring.'], snub: ['what did you DO?'] };
     h.answer = (k, line) => { if (!h.free()) return; const own = BACK[line], L = KIND[k]; if (own ? Math.random() < 0.8 : L && Math.random() < 0.55) later = { text: own || any(L), t: performance.now() + 1500 }; };
-    // what he has been watching and reading: Westworld, American Dad, The 100, Percy Jackson
+    // what he has been watching and reading: Westworld, American Dad, The 100, Percy Jackson, The Magicians
     const FAN = ['have you ever questioned the nature of your website?', 'these violent delights have cat hair on them.', 'the maze isn\'t meant for you. the links are.', 'nero is off his loop again.', 'some choose to see the ugliness in this website.', 'bring yourself back online, nero.',
       'good morning, USA. good morning, nero.', 'there\'s an alien in my attic. he says hi.', 'i need a wig and a chardonnay.', 'this is just one of my personas.', 'somewhere out there: one golden turd.', 'roger would charge you for this.',
       'radio check. day 2,199. bellamy?', 'clarke had a list. i have 40 tabs.', 'bellamy. clarke. lever. together.', 'may we meet again. (bookmark me.)', 'nero is commander now. bad idea.', 'we do NOT discuss how bellamy ended.',
-      'blue food only. house rule.', 'which cabin are you? be honest.', 'nero is my hellhound. travel size.', 'look, i didn\'t want to be a half-blood.', 'the minotaur took my parking spot.', 'books, then movies, then the show. repeat.'];
+      'blue food only. house rule.', 'which cabin are you? be honest.', 'nero is my hellhound. travel size.', 'look, i didn\'t want to be a half-blood.', 'the minotaur took my parking spot.', 'books, then movies, then the show. repeat.', 'omon gon oson. snacks included.', 'blodreina never had to scoop a litter box.',
+      'peaches and plums. that\'s all i\'ll say.', 'fillory is real and i can prove it.', 'eliot would have poured you a drink by now.', 'quentin would over-explain this website.', 'magic comes from pain. so does css.', 'brakebills rejected nero. attitude.'];
     let pile = []; h.muse = () => { if (!h.free()) return; if (!pile.length) pile = FAN.slice().sort(() => Math.random() - 0.5); h.says(pile.pop(), 4.5); nextMuse = performance.now() + rnd(24000, 38000); }; // never the same one twice until all have been said
     h.idle = (ts) => { if (!nextMuse) nextMuse = ts + 14000; if (ts > nextMuse && !hushAt && !later && h.free()) h.muse(); };
     h.onSick = () => {}; return h; })();
@@ -438,7 +439,7 @@
   const him = human.says, look = human.face;
   const headPerch = () => perches().find((p) => p.kind === 'head');
   const sinkTo = (to, s) => { const from = cat.sink; return until((dt, t) => { cat.sink = from + (to - from) * Math.min(1, t / s); return t >= s; }); };
-  const duo = (fn) => async () => { if (!human.free() || !headPerch()) return idle(); human.busy = true; human.hush(); says.style.display = 'none'; cat.duo = performance.now(); try { await fn(headPerch()); } finally { human.rest(); fluff.remove(); says.style.display = 'none'; cat.duo = performance.now(); } };
+  const duo = (fn) => async () => { if (!human.free() || !headPerch()) return idle(); human.busy = true; human.hush(); says.style.display = 'none'; cat.duo = performance.now(); try { await fn(headPerch()); } finally { human.rest(); fluff.remove(); prop.remove(); says.style.display = 'none'; cat.duo = performance.now(); } };
 
   // up onto his head: a clean jump, or claws first up the side of his face
   const mount = async (p, col) => { const x = () => human.at(col === undefined ? 11 : col, 0).x; if (cat.on === p) return walk(x()); const under = perches().find((q) => q.kind === 'logo');
@@ -515,10 +516,40 @@
   const claimed = async () => { await beside(); sits({ eyes: 'wide' }); for (let i = 0; i < 3; i++) { look('', '', TRIDENT); await wait(0.14); look(); await wait(0.12); } look('half', '', TRIDENT); say('there\'s a fork on your head.', 2.6); await wait(2.4); look('up', 'o', TRIDENT); him('it\'s a TRIDENT.', 2.4); await wait(2.2); look('half', 'smile', TRIDENT); him('son of poseidon. no big deal.', 2.8); await wait(2.6);
     sits({ mouth: 'lick' }); say(any(['so you know fish.', 'you smell like fish. go on.'])); await wait(2.2); look('wide', 'grit', TRIDENT); him(any(['fish are FRIENDS, nero.', 'i can talk to horses too.'])); await wait(2.4); sits({ mouth: 'smirk' }); say(any(['cat of bast. i outrank you.', 'ask one to get in my bowl.'])); await wait(2.8); };
 
-  Object.assign(ACTS, { freeze: duo(freeze), disguise: duo(disguise), warpaint: duo(warpaint), claimed: duo(claimed), sneeze: duo(sneeze), hairball: duo(hairball), peek: duo(peek), stare: duo(stare), slide: duo(slide), biscuits: duo(biscuits),
+  // The 100 again: Octavia's offer
+  const RED = [[7, 8, 8, 1], [6, 9, 10, 1], [8, 10, 6, 1], [9, 11, 4, 1], [10, 12, 2, 3], [4, 13, 2, 1], [4, 14, 1, 3], [16, 13, 2, 1], [17, 14, 1, 3]].map((q) => [...q, '#b3202c']);
+  const wonkru = async () => { await beside(); sits(); look('half', '', RED); human.jolt(0, 6, 300); await wait(0.6); him('you are wonkru, or you are the enemy of wonkru.', 4.2); sits({ eyes: 'wide' }); await wait(4.2); look('wide', '', RED); human.jolt(0, 8, 260); him('CHOOSE.', 2.6); await wait(1.8);
+    sits(); say(any(['what does wonkru eat.', 'is there tuna in wonkru.']), 2.6); await wait(2.6); look('left', 'wavy', RED); him('...algae.', 2.2); await wait(2.4); sits({ mouth: 'smirk', tail: 'flick' }); say('enemy of wonkru.', 2.6); await wait(2.2); look('half', 'frown', RED); him('omon gon oson, nero. all of me for all of us.', 4); await wait(3.4); sits({ mouth: 'lick' }); say(any(['all of the tuna for me.', 'cute. i\'m a clan of one.'])); await wait(2.8); };
+
+  // The Magicians. Something small stands on the logo between them: a mosaic, or a few cards
+  const prop = canvas(30, 34, '', 391), pen = prop.getContext('2d'); let propAt = 0;
+  const showProp = () => { const on = perches().find((q) => q.kind === 'logo'); if (!on) return; if (!prop.isConnected) stage.appendChild(prop); prop.style.left = Math.round(propAt - 15 * PX) + 'px'; prop.style.top = Math.round(on.top(propAt) - 33 * PX) + 'px'; };
+  const box = (x, y, w, h, c) => { pen.fillStyle = c; pen.fillRect(Math.round(x), Math.round(y), w, h); };
+
+  // Quentin and Eliot: one mosaic, fifty years, one cat
+  const mosaic = async () => { await beside(); sits(); propAt = cat.x - 27 * PX; const C = ['#ff9f6b', '#b06bff', '#3bd5ff', '#ffff3b', '#ff6bd5', '#3bff6b'], N = 25, T = Array.from({ length: N }, (_, i) => ({ x: 4 + (i % 5) * 4, y: 28 - Math.floor(i / 5) * 4, c: C[(i * 7 + Math.floor(i / 5) * 2) % 6], vx: rnd(-22, 22), vy: rnd(-46, -8) }));
+    const paint = (n) => { pen.clearRect(0, 0, 30, 34); box(2, 10, 24, 24, '#17101c'); box(3, 11, 22, 22, '#6b4a2a'); T.slice(0, n).forEach((q) => box(q.x, q.y, 3, 3, q.c)); showProp(); };
+    const lay = async (a, b, s) => { for (let n = a; n <= b; n++) { paint(n); await wait(s); } };
+    look('half'); him('the beauty of all life. in tiles.', 3); await lay(0, 5, 0.32); him('year one. going great.', 2.4); await lay(6, 13, 0.24); say('that one\'s crooked.', 2); look('squeeze', 'grit'); await lay(14, 16, 0.4); look('half', 'smile'); him('year fifty. one tile left.', 3.4); await lay(17, 24, 0.16); await wait(1.3); sits({ eyes: 'wide' }); await wait(0.9);
+    look('wide', 'o'); him('nero. no.', 2); for (let i = 0; i < 2; i++) { sits({ paw: [12, -9] }); await wait(0.2); sits({ mouth: 'smirk' }); await wait(0.5); } sits({ paw: [15, -10] }); look('wide', 'ah'); human.jolt(0, -12, 380); let was = 0;
+    await wait(1.1, (t) => { const dt = t - was; was = t; pen.clearRect(0, 0, 30, 34); T.slice(0, 24).forEach((q) => { q.vy += 130 * dt; q.x = clamp(q.x + q.vx * dt, 0, 27); q.y = Math.min(31, q.y + q.vy * dt); box(q.x, q.y, 3, 3, q.c); }); showProp(); });
+    sits({ mouth: 'smirk', tail: 'flick' }); look('half', 'frown'); him('fifty. YEARS.', 2.4); await wait(2.2); say(any(['do it again. i have time.', 'the beauty of all life is gravity.'])); await wait(2.6); look('half', 'smile'); him(any(['...peaches and plums, nero.', 'worth it. we had a life.'])); await wait(3); };
+
+  // Eliot: the crown suits him, until it doesn't
+  const CROWN = [[4, 2, 14, 3, '#ffd23b'], [4, -1, 2, 3, '#ffd23b'], [8, 0, 2, 2, '#ffd23b'], [10, -1, 2, 3, '#ffd23b'], [12, 0, 2, 2, '#ffd23b'], [16, -1, 2, 3, '#ffd23b'], [4, 4, 14, 1, '#b8801a'], [6, 3, 1, 1, '#ff3b6b'], [10, 2, 2, 2, '#b06bff'], [15, 3, 1, 1, '#3bd5ff'], [4, 13, 3, 1, '#120a06'], [15, 13, 3, 1, '#120a06']];
+  const highking = async (p) => { look('half', 'smile', CROWN); human.jolt(0, -6, 300); him('eliot waugh, high king of fillory. drink?', 3.6); await beside(); sits(); say(any(['that\'s a paper hat.', 'you got that with a kids meal.']), 2.6); await wait(2.6); look('up', '', CROWN); him('fillory has talking animals. be useful.', 3.2); await wait(3); sits({ mouth: 'smirk' }); say('ok. i want your job.', 2.2); await wait(2);
+    look('wide', '', CROWN); await travel(p, human.at(11, 0).x); cat.flip = false; look('up', 'o'); act('loaf', { eyes: 'half', mouth: 'smirk' }, 0.3); const worn = (t) => { cat.marks = [['crown', 7, -24]]; }; say('high king nero.', 2.6); await wait(2.4, worn); him(any(['margo did it faster.', 'fine. it brings out your eyes.']), 3); look('half', 'wavy'); await wait(2.6, worn); say(any(['law one: tuna.', 'fetch my cocktail.'])); await wait(3, worn); };
+
+  // Quentin: he practised this one
+  const cards = async () => { await beside(); sits({ eyes: 'wide' }); propAt = cat.x - 27 * PX; const card = (x, y, red, up) => { box(x, y, 9, 13, '#17101c'); box(x + 1, y + 1, 7, 11, up ? '#fffaf3' : '#3d5bff'); if (up) { const c = red ? '#ff3b3b' : '#17101c'; box(x + 2, y + 2, 1, 2, c); box(x + 3, y + 5, 3, 2, c); box(x + 4, y + 7, 1, 1, c); box(x + 6, y + 9, 1, 2, c); } else box(x + 3, y + 3, 3, 7, '#8ff6ff'); };
+    const fan = (k, lift) => { pen.clearRect(0, 0, 30, 34); [0, 1, 2, 3].forEach((i) => card(i * 6 + 1, 19 - (i === k ? lift : 0), 0, 0)); showProp(); };
+    look('half'); fan(-1, 0); him('pick a card. any card.', 3); for (let i = 0; i < 6; i++) { fan(i % 4, 3); await wait(0.28); } fan(-1, 0); await wait(0.7); sits({ paw: [13, -8] }); fan(2, 5); await wait(0.7); sits({ mouth: 'lick' }); await wait(0.5); look('squeeze'); him('don\'t tell me. feel the magic.', 2.8); for (let i = 0; i < 9; i++) { fan([0, 2, 1, 3][i % 4], 2 + i % 3); await wait(0.2); }
+    pen.clearRect(0, 0, 30, 34); card(10, 17, 1, 1); showProp(); look('wide', 'smile'); him('is THIS your card?', 2.8); await wait(2.4); sits(); say(any(['i ate my card.', 'i don\'t have thumbs. or a card.']), 2.6); await wait(2.4); look('half', 'frown'); him(any(['i got into brakebills with that.', 'it works on people.']), 3); await wait(2.6); sits({ mouth: 'smirk' }); say(any(['minor mending. major loser.', 'do the one where i get fed.'])); await wait(2.8); };
+
+  Object.assign(ACTS, { mosaic: duo(mosaic), highking: duo(highking), cards: duo(cards), wonkru: duo(wonkru), freeze: duo(freeze), disguise: duo(disguise), warpaint: duo(warpaint), claimed: duo(claimed), sneeze: duo(sneeze), hairball: duo(hairball), peek: duo(peek), stare: duo(stare), slide: duo(slide), biscuits: duo(biscuits),
     flee: async () => { say('NOPE.', 1.2); await drop(true); act('sit', { ears: 'flat', eyes: 'half' }); await wait(0.6); say(any(['i was SITTING there.', 'warn me next time.'])); await wait(1.8); },
     gross: async () => { cat.flip = human.at(11, 0).x < cat.x; act('sit', { ears: 'flat', eyes: 'wide', look: 1 }); say(any(['ew.', 'and they say i\'M gross.', 'that\'s going in my litter box.', 'do it again.'])); await wait(2.4); } });
-  let deck = ['sneeze']; const nextDuo = () => { if (!deck.length) deck = ['sneeze', 'hairball', 'peek', 'stare', 'slide', 'biscuits', 'freeze', 'disguise', 'warpaint', 'claimed'].filter((n) => n !== cat.lastDuo).sort(() => Math.random() - 0.5); return ACTS[cat.lastDuo = deck.shift()]; }; // the sneeze first, then all of them in a new order each time round
+  let deck = ['sneeze']; const nextDuo = () => { if (!deck.length) deck = ['sneeze', 'hairball', 'peek', 'stare', 'slide', 'biscuits', 'freeze', 'disguise', 'warpaint', 'claimed', 'mosaic', 'highking', 'cards', 'wonkru'].filter((n) => n !== cat.lastDuo).sort(() => Math.random() - 0.5); return ACTS[cat.lastDuo = deck.shift()]; }; // the sneeze first, then all of them in a new order each time round
 
   human.onSick = () => { human.sick = performance.now() + 2600; human.hush(true); human.face(); if (!ready || still || held || cat.asleep) return; if (human.busy || (cat.on && cat.on.kind === 'head')) interrupt(ACTS.flee); else if (human.seen()) setTimeout(() => { if (cat.on && !cat.asleep && !held && !human.busy) interrupt(ACTS.gross); }, 1100); };
   let pokes = 0; const poked = () => { human.hush(true); if (++pokes > 1 && Math.random() < 0.5) return human.muse(); if (cat.asleep || human.busy || !human.free() || Math.random() < 0.5) return; say(any(['my human. not yours.', 'poke him again.', 'he likes it. he won\'t say.', 'careful. he spits rainbows.'])); };
@@ -570,6 +601,6 @@
       if (still) { const p = bed.ok() ? bed : perches().find((q) => q.kind === 'panel' || q.kind === 'logo'); if (p) { const r = p.range(); cat.x = r[0] + 1; setOn(p); act('curl', {}, 0); } requestAnimationFrame(frame); return; } // calm version: he sleeps
       requestAnimationFrame(frame); live(); }, first); };
   const go = (n) => () => { if (ready && !still) interrupt(ACTS[n]); };
-  ['nap', 'chase', 'climb', 'hang', 'hide', 'glass', 'type', 'roam', 'pet', 'sneeze', 'hairball', 'peek', 'stare', 'slide', 'biscuits', 'freeze', 'disguise', 'warpaint', 'claimed'].forEach((n) => { window.nero[n] = go(n); }); window.nero.muse = () => human.muse(); window.nero.say = (t) => say(String(t)); window.nero.where = () => ({ x: cat.x, y: cat.y, pose: cat.pose, on: cat.on && cat.on.kind, layer: cat.layer, asleep: cat.asleep, duo: human.busy });
+  ['nap', 'chase', 'climb', 'hang', 'hide', 'glass', 'type', 'roam', 'pet', 'sneeze', 'hairball', 'peek', 'stare', 'slide', 'biscuits', 'freeze', 'disguise', 'warpaint', 'claimed', 'mosaic', 'highking', 'cards', 'wonkru'].forEach((n) => { window.nero[n] = go(n); }); window.nero.muse = () => human.muse(); window.nero.say = (t) => say(String(t)); window.nero.where = () => ({ x: cat.x, y: cat.y, pose: cat.pose, on: cat.on && cat.on.kind, layer: cat.layer, asleep: cat.asleep, duo: human.busy });
   begin();
 })();
