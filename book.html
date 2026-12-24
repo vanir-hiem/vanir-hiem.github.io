@@ -78,7 +78,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 .bk-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .bk-end{display:flex;flex-direction:column;align-items:center;gap:18px}.bk-send{border:0;padding:0;background:none;cursor:pointer}.bk-send .vh-bookin b{font-size:54px}.bk-send .vh-bookin{padding:12px 40px 14px}.bk-send[disabled]{opacity:.55;cursor:default}
 #bk-status{margin:0;font-size:27px;line-height:1.1;color:#ffff3b;text-align:center}#bk-status a{color:#00ffff}
-.bk-note{margin:0;text-align:center;font-size:25px;line-height:1.1}
+.bk-note{margin:0;text-align:center;font-size:25px;line-height:1.1}.bk-pay{font-weight:400;color:#ffff3b}
 .bk-link{background:none;border:0;padding:4px 0;cursor:pointer;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:32px;color:#00ffff;text-shadow:0 0 8px currentColor}.bk-link:hover{text-decoration:underline}.bk-link:focus-visible{outline:3px dashed #fff;outline-offset:6px}
 #bk-done{outline:none;text-align:center;padding:60px 40px;font-size:32px;line-height:1.15}#bk-done[hidden]{display:none}
 #bk-done h2{margin:0;font-family:'Pixelify Sans',monospace;font-size:58px;line-height:1;color:#3bff6b;text-shadow:0 0 10px #3bff6b}
@@ -108,6 +108,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </div>
 <div class="bk-b bk-f" data-f="details" style="border: 6px solid #b06bff; background: #000; --c: #b06bff"><label for="bk-details">tell me about it</label><textarea id="bk-details" name="details" rows="5" maxlength="4000" aria-describedby="bk-details-e"></textarea><p class="bk-err" id="bk-details-e" hidden></p></div>
 <div class="bk-trap" aria-hidden="true"><label>leave this empty <input type="checkbox" name="botcheck" tabindex="-1"></label></div>
+<p class="bk-note bk-out"><b class="bk-pay">Nothing to pay now.</b> I'll reply with a price and a payment link before I start.<br>Full refund if you cancel before I start. Once I've started, I refund the part I haven't done.</p>
 <div class="bk-end"><button type="submit" class="vh-bookb bk-send"><span class="vh-bookin"><b>SEND IT &gt;&gt;</b></span></button><p id="bk-status" class="bk-chip" role="status"></p></div>
 <p class="bk-note bk-out">Your answers are emailed to me through Web3Forms. I only use them to reply to you.</p>
 </form>
@@ -177,7 +178,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 .bk-trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .bk-end{display:flex;flex-direction:column;align-items:center;gap:18px}.bk-send{border:0;padding:0;background:none;cursor:pointer}.bk-send .vh-bookin b{font-size:54px}.bk-send .vh-bookin{padding:12px 40px 14px}.bk-send[disabled]{opacity:.55;cursor:default}
 #bk-status{margin:0;font-size:27px;line-height:1.1;color:#ffff3b;text-align:center}#bk-status a{color:#00ffff}
-.bk-note{margin:0;text-align:center;font-size:25px;line-height:1.1}
+.bk-note{margin:0;text-align:center;font-size:25px;line-height:1.1}.bk-pay{font-weight:400;color:#ffff3b}
 .bk-link{background:none;border:0;padding:4px 0;cursor:pointer;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:32px;color:#00ffff;text-shadow:0 0 8px currentColor}.bk-link:hover{text-decoration:underline}.bk-link:focus-visible{outline:3px dashed #fff;outline-offset:6px}
 #bk-done{outline:none;text-align:center;padding:60px 40px;font-size:32px;line-height:1.15}#bk-done[hidden]{display:none}
 #bk-done h2{margin:0;font-family:'Pixelify Sans',monospace;font-size:58px;line-height:1;color:#3bff6b;text-shadow:0 0 10px #3bff6b}
@@ -207,6 +208,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </div>
 <div class="bk-b bk-f" data-f="details" style="border: 6px solid #b06bff; background: #000; --c: #b06bff"><label for="bk-details">tell me about it</label><textarea id="bk-details" name="details" rows="5" maxlength="4000" aria-describedby="bk-details-e"></textarea><p class="bk-err" id="bk-details-e" hidden></p></div>
 <div class="bk-trap" aria-hidden="true"><label>leave this empty <input type="checkbox" name="botcheck" tabindex="-1"></label></div>
+<p class="bk-note bk-out"><b class="bk-pay">Nothing to pay now.</b> I'll reply with a price and a payment link before I start.<br>Full refund if you cancel before I start. Once I've started, I refund the part I haven't done.</p>
 <div class="bk-end"><button type="submit" class="vh-bookb bk-send"><span class="vh-bookin"><b>SEND IT &gt;&gt;</b></span></button><p id="bk-status" class="bk-chip" role="status"></p></div>
 <p class="bk-note bk-out">Your answers are emailed to me through Web3Forms. I only use them to reply to you.</p>
 </form>
