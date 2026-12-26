@@ -173,9 +173,30 @@
 
   /* ---- a record: the cover art, edge to edge on vinyl. The song moves the bubble it lies on: press() turns the song's eight bands of sound
      (measured beforehand by album.py, so it needs no access to the audio) into window.vhSound, and the page's own rainbow draws from that ---- */
-  const S = window.vhSound = { live: false, bass: 0, high: 0, level: 0, side: new Float32Array(33), x: .5, y: .5, r: 100 };
-  const feel = (v) => { S.bass = (v[0] + v[1]) / 2; S.high = (v[5] + v[6] + v[7]) / 3; S.level = v.reduce((t, q) => t + q, 0) / 8; S.live = S.level > .015;
-    for (let i = 0; i < 33; i++) { const m = i / 32 * 7, lo = Math.min(6, m | 0); S.side[i] = v[lo] + (v[lo + 1] - v[lo]) * (m - lo); } }; // low notes below the record, high ones above it
+  const S = window.vhSound = { live: false, bass: 0, high: 0, level: 0, spin: 0, side: new Float32Array(33), hit: new Float32Array(8), base: new Float32Array(8), push: 300, speed: 42, x: .5, y: .5, r: 100 };
+  const feel = (v, dt) => { v.forEach((q, i) => { S.base[i] += (q - S.base[i]) * (1 - Math.exp(-dt * 5)); S.hit[i] = q * .3 + Math.max(0, q - S.base[i]) * 1.9; }); const p = S.hit; S.kick = (p[0] + p[1] + p[2] * .5) / 2.5; S.snap = (p[5] + p[6] + p[7]) / 3; S.bass = (v[0] + v[1]) / 2; S.high = (v[5] + v[6] + v[7]) / 3; S.level = v.reduce((t, q) => t + q, 0) / 8; S.live = S.level > .015;
+    for (let i = 0; i < 33; i++) { const m = i / 32 * 7, lo = Math.min(6, m | 0); S.side[i] = p[lo] + (p[lo + 1] - p[lo]) * (m - lo); } }; // low notes push below the record, high ones above it
+  // The rainbow as a shallow liquid. The rim of the record is a pump: it shoves the liquid out and draws it back with the song, and its turning
+  // drags the liquid round. h is the height of the liquid, u and v its speed (between cells), dx and dy how far each bit of colour was carried.
+  // Waves travel, bounce off the bubble's edge and die down; the colours then drift home. The page paints its usual pattern, only carried along
+  let F = null, slow = 0;
+  S.flow = (w, H, dt) => {
+    const n = w * H; if (!F || F.w !== w || F.H !== H) F = { w, H, h: new Float32Array(n), u: new Float32Array(n), v: new Float32Array(n), dx: new Float32Array(n), dy: new Float32Array(n), ax: new Float32Array(n), ay: new Float32Array(n), rim: null, key: '' };
+    const { h, u, v, dx, dy, ax, ay } = F, cx = S.x * w, cy = S.y * H, R = S.r / 10, key = [cx | 0, cy | 0, R | 0].join();
+    if (F.key !== key) { F.key = key; F.rim = []; for (let y = 1; y < H - 1; y++) for (let x = 1; x < w - 1; x++) { const X = x + .5 - cx, Y = y + .5 - cy, r = Math.hypot(X, Y); if (r > R - 2.5 && r < R + 1.5) F.rim.push([y * w + x, Math.round(Math.acos(clamp(Y / r, -1, 1)) / Math.PI * 32), Math.atan2(Y, X), X / r, Y / r]); } }
+    // steps longer than .4 of a cell blow up when frames are slow
+    slow += (S.kick - slow) * (1 - Math.exp(-dt * 2)); const C = S.speed, N = Math.max(1, Math.ceil(dt * C / .4)), q = dt / N, keep = Math.exp(-q * 1.1), calmDown = Math.exp(-q * 1.1), t = performance.now() / 1000;
+    for (let s = 0; s < N; s++) {
+      for (const [k, side, ang, nx, ny] of F.rim) { const out = S.push * Math.min(1, R / 20) * (S.kick * .8 + S.side[side] * .6 - slow * .7 + S.snap * .6 * Math.sin(ang * 9 + t * 7)), round = S.spin * 5; u[k] = nx * out - ny * round; v[k] = ny * out + nx * round; }
+      for (let y = 0; y < H; y++) for (let x = 0, k = y * w; x < w; x++, k++) { u[k] = x < w - 1 ? (u[k] - C * q * (h[k + 1] - h[k])) * keep : 0; v[k] = y < H - 1 ? (v[k] - C * q * (h[k + w] - h[k])) * keep : 0; }
+      for (let y = 0; y < H; y++) for (let x = 0, k = y * w; x < w; x++, k++) h[k] = (h[k] - C * q * (u[k] - (x ? u[k - 1] : 0) + v[k] - (y ? v[k - w] : 0))) * calmDown; }
+    const home = Math.exp(-dt * 2.6); let most = 0; // carry the colours along
+    for (let y = 0; y < H; y++) for (let x = 0, k = y * w; x < w; x++, k++) { const U = (u[k] + (x ? u[k - 1] : 0)) / 2 * dt, V = (v[k] + (y ? v[k - w] : 0)) / 2 * dt, X = clamp(x - U, 0, w - 1.001), Y = clamp(y - V, 0, H - 1.001), i = X | 0, j = Y | 0, a = X - i, b = Y - j, p = j * w + i, r = i < w - 1 ? 1 : 0, d = j < H - 1 ? w : 0;
+      ax[k] = ((dx[p] * (1 - a) + dx[p + r] * a) * (1 - b) + (dx[p + d] * (1 - a) + dx[p + d + r] * a) * b - U) * home; ay[k] = ((dy[p] * (1 - a) + dy[p + r] * a) * (1 - b) + (dy[p + d] * (1 - a) + dy[p + d + r] * a) * b - V) * home; most = Math.max(most, Math.abs(ax[k]), Math.abs(ay[k])); }
+    F.dx = ax; F.dy = ay; F.ax = dx; F.ay = dy; S.moving = S.live || most > .12; if (!S.moving || !(most < 60)) F = null; return F;
+  };
+  S.edge = (x, y) => F ? clamp(F.h[clamp(y * F.H | 0, 0, F.H - 1) * F.w + clamp(x * F.w | 0, 0, F.w - 1)] * BULGE, -.8, 1.2) : 0; // how hard the liquid leans on the bubble's edge there
+  const BULGE = .008;
   function press(host, src) {
     const c = make('canvas'), x = c.getContext('2d'), disc = make('canvas'), shine = make('canvas'), art = new Image(), v = new Float32Array(8), TAU = Math.PI * 2;
     let D = 0, turn = 0, speed = 0, last = 0, seen = 0; host.append(c); art.onload = () => { D = 0; }; art.src = src;
@@ -187,12 +208,12 @@
       const w = Math.round(host.offsetWidth * Math.min(2, devicePixelRatio || 1)); if (!w) return; if (w !== D) { D = w; cut(); }
       const t = performance.now(), dt = Math.min(.1, (t - last) / 1000); last = t; const f = time * 16, n = f | 0;
       for (let i = 0; i < 8; i++) { const b = on && bars[i], p = b ? (parseInt(b[n], 36) || 0) / 35 : 0, q = b ? (parseInt(b[n + 1], 36) || 0) / 35 : 0, to = p + (q - p) * (f - n); v[i] += (to - v[i]) * (1 - Math.exp(-dt * (to > v[i] ? 30 : 8))); }
-      feel(v); const flow = document.querySelector('#apps .vh-flow'); if (flow && t - seen > 150) { seen = t; const a = flow.getBoundingClientRect(), b = host.getBoundingClientRect(); S.x = (b.left + b.width / 2 - a.left) / a.width; S.y = (b.top + b.height / 2 - a.top) / a.height; S.r = host.offsetWidth / 2; }
-      speed += ((on ? 1.7 : calm ? 0 : .22) - speed) * (1 - Math.exp(-dt * 3)); turn = (turn + speed * dt) % TAU; // up to speed, and slowly to a stop, like the real thing
+      feel(v, dt); const flow = document.querySelector('#apps .vh-flow'); if (flow && t - seen > 150) { seen = t; const a = flow.getBoundingClientRect(), b = host.getBoundingClientRect(); S.x = (b.left + b.width / 2 - a.left) / a.width; S.y = (b.top + b.height / 2 - a.top) / a.height; S.r = host.offsetWidth / 2; }
+      speed += ((on ? 1.7 : calm ? 0 : .22) - speed) * (1 - Math.exp(-dt * 3)); turn = (turn + speed * dt) % TAU; S.spin = on ? speed : 0; // up to speed, and slowly to a stop, like the real thing
       const M = c.width / 2, R = D / 2 * (1 + S.bass * .04); x.clearRect(0, 0, c.width, c.width); x.save(); x.translate(M, M); x.rotate(turn); x.drawImage(disc, -R, -R, R * 2, R * 2); x.restore();
       x.globalAlpha = .32 + S.high * .5; x.drawImage(shine, M - R, M - R, R * 2, R * 2); x.globalAlpha = 1; const h = R * (on ? .035 : .16); x.fillStyle = '#000'; x.beginPath(); x.arc(M, M, h, 0, TAU); x.fill(); if (!on) { const u = R * .075; x.fillStyle = '#fff'; x.beginPath(); x.moveTo(M - u * .7, M - u); x.lineTo(M + u * 1.1, M); x.lineTo(M - u * .7, M + u); x.fill(); }
     };
-    return { frame, end() { const out = () => { if (window.vhSound !== S || now && now.vinyl) return; v.forEach((q, i) => { v[i] = q * .88; }); feel(v); if (S.live) requestAnimationFrame(out); }; requestAnimationFrame(out); } }; // the bubble calms down after the album is closed
+    return { frame, end() { const out = () => { if (window.vhSound !== S || now && now.vinyl) return; v.forEach((q, i) => { v[i] = q * .88; }); S.spin = 0; feel(v, .016); if (S.live) requestAnimationFrame(out); }; requestAnimationFrame(out); } }; // the bubble calms down after the album is closed
   }
 
   /* ---- an EP: the record, and its songs beside it ---- */
