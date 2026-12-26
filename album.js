@@ -58,12 +58,12 @@
 .vp-words a{display:flex;align-items:center;min-height:44px;font:700 21px/1.1 var(--pix);color:var(--k);text-decoration:none;text-shadow:0 0 8px var(--k)}.vp-words a:hover{color:#fff}
 .vp-words a.get{margin:12px 0 4px;padding:8px 16px;background:var(--k);color:#000;text-shadow:none}.vp-words a.get:hover{background:#fff}
 .vp-ep{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:46px;align-items:center;padding:26px 16px 10px}
-.vp-ep{gap:84px;padding:44px 30px 34px 52px}.vp-cover{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}.vp-cover canvas{position:absolute;left:-16%;top:-16%;width:132%;height:132%;pointer-events:none}.vp-cover:focus-visible{outline:4px dashed #fff;outline-offset:12px}
+.vp-ep{gap:76px;padding:40px 30px 40px 46px}.vp-cover{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}.vp-cover canvas{position:absolute;left:-4%;top:-4%;width:108%;height:108%;pointer-events:none}.vp-cover:focus-visible{outline:4px dashed #fff;outline-offset:12px}
 .vp-by{color:var(--k)}
 .vp-song{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 10px;align-items:center;margin-top:16px}.vp-song .vp-ctl{width:52px;height:60px;color:var(--k);grid-row:1/3}.vp-song div{display:flex;justify-content:space-between;gap:12px}.vp-song div span:last-child{color:#bbb}.vp-song canvas{width:100%;height:40px;cursor:pointer;touch-action:none}
 @media (max-width:700px){
 .vp-print{box-shadow:0 0 0 6px #fff,0 0 0 9px #000,5px 7px 0 9px rgba(0,0,0,.6)}.vp-screen{box-shadow:0 0 0 6px #000,0 0 0 9px var(--k),0 0 0 12px #000}.vp-sticker{box-shadow:0 0 0 4px #000,0 0 0 7px var(--k),0 0 0 10px #000}
-.vp-one.with{grid-template-columns:minmax(0,1fr)}.vp-one.with .vp-river{grid-row:2}.vp-room{margin:12px 0 18px}.vp-ep{grid-template-columns:minmax(0,1fr);gap:52px;padding:44px 4px 8px}.vp-cover{width:74%;margin:auto}
+.vp-one.with{grid-template-columns:minmax(0,1fr)}.vp-one.with .vp-river{grid-row:2}.vp-room{margin:12px 0 18px}.vp-ep{grid-template-columns:minmax(0,1fr);gap:50px;padding:38px 4px 8px}.vp-cover{width:78%;margin:auto}
 .vp-words{padding:24px 22px;font-size:21px}.vp-river{height:96px;margin:4px -14px 0;padding:0 calc(50% - 30px);gap:12px}.vp-river button{height:54px}
 .vp-bar{max-width:calc(100% - 104px);padding:2px 10px;font-size:20px;text-align:center}.vp-bar b{display:none}.vp-bar .c{flex-basis:100%;line-height:1.05}.vp-go{width:48px;height:60px;top:auto;bottom:-84px;margin:0;z-index:7}.vp-go svg{width:24px;height:36px}.vp .vp-name.vh-dlgf{padding:18px 22px!important}.vp .vp-words.vh-dlgf{padding:34px 28px 36px!important}}
 @media (prefers-reduced-motion:reduce){.vp,.vp-tile,.vp-bob{animation:none;transition:none}}`;
@@ -171,52 +171,42 @@
   function icons() { const v = now && now.v; if (!v || !parts || !parts.play) return; parts.play.innerHTML = v.paused ? PLAY : PAUSE; parts.play.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); if (parts.sound) { parts.sound.innerHTML = v.muted ? MUTE : LOUD; parts.sound.setAttribute('aria-label', v.muted ? 'Turn the sound on' : 'Turn the sound off'); } }
   const swipe = (el) => { let x = null, y; el.addEventListener('touchstart', (e) => { x = e.target.closest('.vp-film') ? null : e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true }); el.addEventListener('touchend', (e) => { if (x == null || album.items.length < 2) return; const t = e.changedTouches[0], d = t.clientX - x; if (Math.abs(d) > 45 && Math.abs(d) > Math.abs(t.clientY - y) * 1.4) step(d < 0 ? 1 : -1); x = null; }); };
 
-  /* ---- a record: the cover art pressed on vinyl. Its grooves, the lights around it and its size follow the song's eight bands of sound
-     (measured beforehand by album.py, so it needs no access to the audio), and the needle shows how far along the song is ---- */
-  function press(host, src, colour) {
-    const c = make('canvas'), x = c.getContext('2d'), disc = make('canvas'), shine = make('canvas'), art = new Image(), v = new Float32Array(8), TAU = Math.PI * 2, RINGS = [[.93, 0, 26], [.875, 1, 34], [.7, 2, 22], [.56, 4, 28], [.42, 5, 18], [.3, 7, 14]];
-    let D = 0, turn = 0, speed = 0, last = 0, arm = 1.14; host.append(c); art.onload = () => { D = 0; }; art.src = src;
-    const ring = (g, w, col, X, Y, r) => { g.beginPath(); g.arc(X, Y, r, 0, TAU); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
+  /* ---- a record: the cover art, edge to edge on vinyl. The song moves the bubble it lies on: press() turns the song's eight bands of sound
+     (measured beforehand by album.py, so it needs no access to the audio) into window.vhSound, and the page's own rainbow draws from that ---- */
+  const S = window.vhSound = { live: false, bass: 0, high: 0, level: 0, side: new Float32Array(33), x: .5, y: .5, r: 100 };
+  const feel = (v) => { S.bass = (v[0] + v[1]) / 2; S.high = (v[5] + v[6] + v[7]) / 3; S.level = v.reduce((t, q) => t + q, 0) / 8; S.live = S.level > .015;
+    for (let i = 0; i < 33; i++) { const m = i / 32 * 7, lo = Math.min(6, m | 0); S.side[i] = v[lo] + (v[lo + 1] - v[lo]) * (m - lo); } }; // low notes below the record, high ones above it
+  function press(host, src) {
+    const c = make('canvas'), x = c.getContext('2d'), disc = make('canvas'), shine = make('canvas'), art = new Image(), v = new Float32Array(8), TAU = Math.PI * 2;
+    let D = 0, turn = 0, speed = 0, last = 0, seen = 0; host.append(c); art.onload = () => { D = 0; }; art.src = src;
     const cut = () => { // the parts that never change, drawn once for this size
-      c.width = c.height = Math.round(D * 1.32); disc.width = disc.height = shine.width = shine.height = D; const R = D / 2, g = disc.getContext('2d'), s = shine.getContext('2d');
-      g.fillStyle = '#0b0b0b'; g.beginPath(); g.arc(R, R, R - 1, 0, TAU); g.fill();
-      if (art.naturalWidth) { g.save(); g.beginPath(); g.arc(R, R, R * .83, 0, TAU); g.clip(); g.drawImage(art, R * .17, R * .17, R * 1.66, R * 1.66); g.restore(); }
-      for (let r = R * .2; r < R * .985; r += D / 130) ring(g, D / 420, r > R * .83 ? 'rgba(255,255,255,.17)' : 'rgba(0,0,0,.2)', R, R, r);
-      ring(g, D / 90, colour, R, R, R * .83); ring(g, D / 70, '#000', R, R, R - D / 140);
-      const k = s.createConicGradient(-.95, R, R); [0, .5].forEach((o) => { k.addColorStop(o, 'rgba(255,255,255,0)'); k.addColorStop(o + .07, 'rgba(255,255,255,.5)'); k.addColorStop(o + .14, 'rgba(255,255,255,0)'); }); k.addColorStop(1, 'rgba(255,255,255,0)'); s.fillStyle = k; s.beginPath(); s.arc(R, R, R - 1, 0, TAU); s.fill(); };
-    return (on, bars, time, far) => {
+      c.width = c.height = Math.round(D * 1.08); disc.width = disc.height = shine.width = shine.height = D; const R = D / 2, g = disc.getContext('2d'), s = shine.getContext('2d'); g.fillStyle = '#0b0b0b'; g.beginPath(); g.arc(R, R, R - 1, 0, TAU); g.fill(); g.clip();
+      if (art.naturalWidth) g.drawImage(art, 0, 0, D, D); for (let r = R * .13; r < R * .97; r += D / 110) { g.beginPath(); g.arc(R, R, r, 0, TAU); g.lineWidth = D / 460; g.strokeStyle = 'rgba(0,0,0,.2)'; g.stroke(); } g.beginPath(); g.arc(R, R, R - D / 160, 0, TAU); g.lineWidth = D / 80; g.strokeStyle = '#000'; g.stroke();
+      const k = s.createConicGradient(-1.1, R, R); [0, .5].forEach((o) => { [[0, '255,60,120,0'], [.03, '255,60,120,.5'], [.06, '255,220,60,.6'], [.085, '255,255,255,.8'], [.11, '60,255,200,.6'], [.14, '110,90,255,.5'], [.18, '110,90,255,0']].forEach(([q, w]) => k.addColorStop(o + q, `rgba(${w})`)); }); k.addColorStop(1, 'rgba(255,60,120,0)'); s.fillStyle = k; s.beginPath(); s.arc(R, R, R - D / 80, 0, TAU); s.fill(); };
+    const frame = (on, bars, time) => {
       const w = Math.round(host.offsetWidth * Math.min(2, devicePixelRatio || 1)); if (!w) return; if (w !== D) { D = w; cut(); }
       const t = performance.now(), dt = Math.min(.1, (t - last) / 1000); last = t; const f = time * 16, n = f | 0;
-      for (let i = 0; i < 8; i++) { const b = on && bars[i], p = b ? (parseInt(b[n], 36) || 0) / 35 : 0, q = b ? (parseInt(b[n + 1], 36) || 0) / 35 : 0, to = p + (q - p) * (f - n); v[i] += (to - v[i]) * (1 - Math.exp(-dt * (to > v[i] ? 30 : 9))); }
+      for (let i = 0; i < 8; i++) { const b = on && bars[i], p = b ? (parseInt(b[n], 36) || 0) / 35 : 0, q = b ? (parseInt(b[n + 1], 36) || 0) / 35 : 0, to = p + (q - p) * (f - n); v[i] += (to - v[i]) * (1 - Math.exp(-dt * (to > v[i] ? 30 : 8))); }
+      feel(v); const flow = document.querySelector('#apps .vh-flow'); if (flow && t - seen > 150) { seen = t; const a = flow.getBoundingClientRect(), b = host.getBoundingClientRect(); S.x = (b.left + b.width / 2 - a.left) / a.width; S.y = (b.top + b.height / 2 - a.top) / a.height; S.r = host.offsetWidth / 2; }
       speed += ((on ? 1.7 : calm ? 0 : .22) - speed) * (1 - Math.exp(-dt * 3)); turn = (turn + speed * dt) % TAU; // up to speed, and slowly to a stop, like the real thing
-      const M = c.width / 2, bass = (v[0] + v[1]) / 2, R = D / 2 * (1 + bass * .035); x.clearRect(0, 0, c.width, c.width);
-      // the lights around it: low notes at the bottom, high ones at the top, the same on both sides
-      const N = 72, unit = D / 78; for (let i = 0; i < N; i++) { const a = TAU * (i + .5) / N + Math.PI / 2, m = Math.min(i + .5, N - i - .5) / (N / 2) * 7, lo = m | 0, val = v[lo] + (v[Math.min(7, lo + 1)] - v[lo]) * (m - lo), blocks = 1 + Math.round(val * 6), C = Math.cos(a), S = Math.sin(a);
-        x.lineWidth = unit * 2.7; x.strokeStyle = '#000'; x.beginPath(); x.moveTo(M + C * R, M + S * R); x.lineTo(M + C * (R + unit * (1.4 + blocks * 1.55)), M + S * (R + unit * (1.4 + blocks * 1.55))); x.stroke();
-        for (let j = 0; j < blocks; j++) { const q = R + unit * (1.2 + j * 1.55); x.lineWidth = unit * 1.7; x.strokeStyle = j > 3 ? '#fff' : colour; x.beginPath(); x.moveTo(M + C * q, M + S * q); x.lineTo(M + C * (q + unit), M + S * (q + unit)); x.stroke(); } }
-      x.save(); x.translate(M, M); x.rotate(turn); x.drawImage(disc, -R, -R, R * 2, R * 2);
-      RINGS.forEach(([r, b, waves]) => { const e = v[b]; if (e < .03) return; x.beginPath(); for (let i = 0; i <= 240; i++) { const a = TAU * i / 240, q = R * (r + e * .032 * Math.sin(a * waves) * (.55 + .45 * Math.sin(a * 3 + b + turn * 2))); x.lineTo(Math.cos(a) * q, Math.sin(a) * q); } x.closePath(); x.globalAlpha = .25 + e * .75; x.lineWidth = D / 130; x.strokeStyle = r > .8 ? colour : '#fff'; x.stroke(); }); x.globalAlpha = 1; x.restore();
-      x.globalAlpha = .45 + (v[6] + v[7]) * .27; x.drawImage(shine, M - R, M - R, R * 2, R * 2); x.globalAlpha = 1;
-      x.fillStyle = '#000'; x.beginPath(); x.arc(M, M, R * .15, 0, TAU); x.fill(); ring(x, D / 90, colour, M, M, R * .15); x.fillStyle = '#fff'; x.beginPath(); if (on) x.arc(M, M, R * .03, 0, TAU); else { const u = R * .07; x.moveTo(M - u * .7, M - u); x.lineTo(M + u * 1.1, M); x.lineTo(M - u * .7, M + u); } x.fill();
-      // the needle: off the record at rest, moving in as the song goes
-      arm += ((on || far ? .9 - far * .6 : 1.14) - arm) * (1 - Math.exp(-dt * 5)); const H = D / 2, px = 1.0 * H, py = -.98 * H, d = Math.hypot(px, py), L = 1.2 * H, g = arm * H, al = (d * d + g * g - L * L) / (2 * d), h = Math.sqrt(Math.max(0, g * g - al * al)), ux = px / d, uy = py / d, tx = M + ux * al - uy * h, ty = M + uy * al + ux * h, PX = M + px, PY = M + py;
-      const an = Math.atan2(ty - PY, tx - PX), line = (wd, col, k0) => { x.lineWidth = wd; x.strokeStyle = col; x.beginPath(); x.moveTo(PX + Math.cos(an) * L * k0, PY + Math.sin(an) * L * k0); x.lineTo(tx, ty); x.stroke(); };
-      line(D / 34, '#000', 0); line(D / 68, '#fff', 0); line(D / 14, '#000', .86); line(D / 22, colour, .88); [[.075, '#000'], [.055, '#fff'], [.028, colour]].forEach(([q, col]) => { x.fillStyle = col; x.beginPath(); x.arc(PX, PY, D * q, 0, TAU); x.fill(); });
+      const M = c.width / 2, R = D / 2 * (1 + S.bass * .04); x.clearRect(0, 0, c.width, c.width); x.save(); x.translate(M, M); x.rotate(turn); x.drawImage(disc, -R, -R, R * 2, R * 2); x.restore();
+      x.globalAlpha = .32 + S.high * .5; x.drawImage(shine, M - R, M - R, R * 2, R * 2); x.globalAlpha = 1; const h = R * (on ? .035 : .16); x.fillStyle = '#000'; x.beginPath(); x.arc(M, M, h, 0, TAU); x.fill(); if (!on) { const u = R * .075; x.fillStyle = '#fff'; x.beginPath(); x.moveTo(M - u * .7, M - u); x.lineTo(M + u * 1.1, M); x.lineTo(M - u * .7, M + u); x.fill(); }
     };
+    return { frame, end() { const out = () => { if (window.vhSound !== S || now && now.vinyl) return; v.forEach((q, i) => { v[i] = q * .88; }); feel(v); if (S.live) requestAnimationFrame(out); }; requestAnimationFrame(out); } }; // the bubble calms down after the album is closed
   }
 
   /* ---- an EP: the record, and its songs beside it ---- */
   function record() {
-    box.textContent = ''; box.style.height = ''; stones = []; tiles = []; const a = album.a, wrap = make('div', 'vp-ep'), cover = make('button', 'vp-cover vp-art', { type: 'button' }), side = make('div'), deck = make('div', 'vh-detail vp-words'), au = new Audio(); au.preload = 'none'; side.style.position = 'relative'; cover.dataset.nopull = cover.dataset.round = ''; const vinyl = press(cover, album.items[0].src, a.color); side.append(deck); wrap.append(cover, side); box.append(wrap);
+    box.textContent = ''; box.style.height = ''; stones = []; tiles = []; const a = album.a, wrap = make('div', 'vp-ep'), cover = make('button', 'vp-cover vp-art', { type: 'button' }), side = make('div'), deck = make('div', 'vh-detail vp-words'), au = new Audio(); au.preload = 'none'; side.style.position = 'relative'; cover.dataset.nopull = cover.dataset.round = ''; const vinyl = press(cover, album.items[0].src); side.append(deck); wrap.append(cover, side); box.append(wrap);
     deck.append(make('h3', '', { textContent: a.name }), make('p', 'vp-by', { textContent: 'Artist: ' + a.artist })); let cur = -1;
     const songs = a.tracks.map((t, i) => { const d = DATA[t.src] || { len: 1, wave: [], bars: [] }, row = make('div', 'vp-song'), b = make('button', 'vp-ctl', { type: 'button', innerHTML: PLAY }), h = make('div'), w = make('canvas', '', { width: 288, height: 22 }); b.dataset.nopull = ''; b.setAttribute('aria-label', 'Play ' + t.t); h.append(make('span', '', { textContent: t.t }), make('span', '', { textContent: t.len })); row.append(b, h, w); deck.append(row);
       const start = (k) => { if (cur !== i) { cur = i; au.src = t.src; } if (k != null) { const set = () => { au.currentTime = k * au.duration; }; au.readyState ? set() : au.addEventListener('loadedmetadata', set, { once: true }); } au.play().catch(() => {}); };
       b.addEventListener('click', () => cur === i && !au.paused ? au.pause() : start()); w.addEventListener('pointerdown', (e) => { const r = w.getBoundingClientRect(); start(clamp((e.clientX - r.left) / r.width, 0, .99)); }); return { b, h, w, d, t, start }; });
     deck.append(make('p', '', { textContent: a.lede })); au.addEventListener('ended', () => { if (songs[cur + 1]) songs[cur + 1].start(0); });
-    now = { toggle: () => cur < 0 ? songs[0].start() : au.paused ? au.play() : au.pause(), end() { au.pause(); au.removeAttribute('src'); }, draw() {
+    now = { vinyl, toggle: () => cur < 0 ? songs[0].start() : au.paused ? au.play() : au.pause(), end() { au.pause(); au.removeAttribute('src'); vinyl.end(); }, draw() {
       songs.forEach(({ b, h, w, d, t }, i) => { const on = cur === i, going = on && !au.paused, k = on && au.duration ? au.currentTime / au.duration : 0, x = w.getContext('2d'); if (b.dataset.on !== String(going)) { b.dataset.on = going; b.innerHTML = going ? PAUSE : PLAY; b.setAttribute('aria-label', (going ? 'Pause ' : 'Play ') + t.t); } h.lastChild.textContent = on ? time(au.currentTime) + ' / ' + t.len : t.len;
         x.clearRect(0, 0, 288, 22); d.wave.forEach((p, j) => { const n = Math.max(1, Math.round(p * 10)) * 2; x.fillStyle = j / d.wave.length < k ? a.color : '#777'; x.fillRect(j * 4, 11 - n / 2, 3, n); }); });
-      const on = cur >= 0 && !au.paused, say = (on ? 'Pause ' : 'Play ') + a.name; if (cover.getAttribute('aria-label') !== say) cover.setAttribute('aria-label', say); vinyl(on, cur < 0 ? [] : songs[cur].d.bars, au.currentTime, cur < 0 || !au.duration ? 0 : au.currentTime / au.duration); } };
+      const on = cur >= 0 && !au.paused, say = (on ? 'Pause ' : 'Play ') + a.name; if (cover.getAttribute('aria-label') !== say) cover.setAttribute('aria-label', say); vinyl.frame(on, cur < 0 ? [] : songs[cur].d.bars, au.currentTime); } };
     cover.addEventListener('click', now.toggle);
   }
 
