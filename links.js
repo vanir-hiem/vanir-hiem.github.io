@@ -21,7 +21,7 @@
     const route = () => { const to = safe(); name(to); show(to); };
     window.addEventListener('popstate', route);
     return {
-      now: safe,
+      now: safe, address,
       follow: (f) => { show = f; name(safe()); },
       go: (view, open) => {
         const at = safe(), from = address(at.view, at.open), to = address(view, open); if (to === from) return;

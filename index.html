@@ -213,68 +213,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 1100px; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 16px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
-</div>
-<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 40px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 20px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 26px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -296,68 +235,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 1100px; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 16px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
-</div>
-<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 40px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 20px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 26px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -377,68 +255,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 1100px; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 16px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
-</div>
-<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 40px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 20px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 26px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -458,68 +275,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 1100px; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 16px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
-</div>
-<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 40px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 20px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 26px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -555,68 +311,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 1100px; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 16px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
-</div>
-<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 40px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 20px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 26px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -650,68 +345,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 1100px; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 16px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
-</div>
-<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 40px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 20px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 26px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -736,68 +370,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 1100px; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 16px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
-</div>
-<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 40px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 20px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 26px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -816,68 +389,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 1100px; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 16px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
-</div>
-<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 40px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 20px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 26px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -896,68 +408,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 1100px; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 16px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
-</div>
-<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 40px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 20px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 26px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -979,68 +430,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 1100px; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 26px 30px 30px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 54px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 16px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 52px">X</button>
-</div>
-<div style="display: grid; grid-template-columns: 560px 1fr; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 34px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 40px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 20px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 23px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 21px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 20px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 26px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -1271,68 +661,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 100%; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 13px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 30px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 17px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 24px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -1354,68 +683,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 100%; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 13px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 30px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 17px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 24px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -1435,68 +703,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 100%; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 13px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 30px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 17px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 24px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -1516,68 +723,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 100%; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 13px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 30px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 17px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 24px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -1613,68 +759,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 100%; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 13px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 30px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 17px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 24px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -1708,68 +793,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 100%; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 13px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 30px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 17px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 24px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -1794,68 +818,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 100%; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 13px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 30px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 17px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 24px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -1874,68 +837,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 100%; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 13px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 30px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 17px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 24px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -1954,68 +856,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 100%; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 13px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 30px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 17px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 24px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -2037,68 +878,7 @@ a{color:#00ffff}a:hover{color:#ff00ff}
 </sc-if>
 <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ false }}">
 <div class="vh-dhost" style="position: relative; padding: 4px 0 10px">
-<div class="vh-detail" role="region" aria-labelledby="vh-dlg-t" style="position: relative; width: 100%; max-width: 100%; box-sizing: border-box; background: #000; border: 0; padding: 16px 14px 24px; font-family: VT323, monospace; color: #dddddd; text-align: left">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
-<h3 id="vh-dlg-t" class="vh-glow" style="margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 32px; line-height: 1; color: {{dlg.color}}">{{dlg.name}}</h3>
-<span class="vh-ver" style="font-family: Silkscreen, monospace; font-size: 13px; color: #3bff6b">{{dlg.ver}}</span>
-<button type="button" ref="{{setCloseBtn}}" aria-label="Close" onClick="{{dlg.close}}" class="vh-x" style="color: {{dlg.color}}; font-size: 40px">X</button>
-</div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<sc-if value="{{dlg.slide}}" hint-placeholder-val="{{ true }}">
-<div class="vh-media" onClick="{{dlg.zoomIn}}" title="tap to enlarge" style="position: relative; cursor: zoom-in; background: #0a0a12; border: 3px solid {{dlg.color}}; aspect-ratio: {{dlg.ratio}}; display: flex; align-items: center; justify-content: center; overflow: hidden">
-<sc-if value="{{dlg.hasImg}}" hint-placeholder-val="{{ true }}">
-<img src="{{dlg.img}}" alt="{{dlg.cap}}" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block">
-</sc-if>
-<sc-if value="{{dlg.hasVid}}" hint-placeholder-val="{{ false }}">
-<video src="{{dlg.img}}" poster="{{dlg.poster}}" autoplay muted loop playsinline aria-label="{{dlg.cap}}" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>
-</sc-if>
-<sc-if value="{{dlg.noImg}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; padding: 20px; text-align: center; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 24px; color: {{dlg.color}}">pictures coming soon<span class="vh-blink">_</span></p>
-</sc-if>
-<sc-if value="{{dlg.many}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Previous picture" onClick="{{dlg.prev}}" class="vh-garr" style="position: absolute; left: 6px; top: 50%; color: {{dlg.color}}">&lt;</button>
-<button type="button" aria-label="Next picture" onClick="{{dlg.next}}" class="vh-garr" style="position: absolute; right: 6px; top: 50%; color: {{dlg.color}}">&gt;</button>
-</sc-if>
-</div>
-</sc-if>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<sc-for list="{{dlg.thumbs}}" as="t" hint-placeholder-count="2">
-<div style="width: {{t.w}}; display: flex; flex-direction: column; gap: 4px"><button type="button" class="vh-thumb" aria-label="{{t.label}}" onClick="{{t.go}}" style="position: relative; padding: 0; width: 100%; height: {{t.h}}; aspect-ratio: 16 / 9; background: #0a0a12 url({{t.src}}) center / cover no-repeat; border: 3px solid {{t.border}}; cursor: pointer; opacity: {{t.op}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: \'Pixelify Sans\', monospace; font-size: 30px; line-height: 1; color: {{dlg.color}}; text-shadow: 0 0 6px {{dlg.color}}, 0 0 14px {{dlg.color}}, 0 0 2px #000">{{t.play}}</span></button><p style="margin: 0; font-size: 17px; line-height: 1.05; color: #ffffff">{{t.cap}}</p></div>
-</sc-for>
-</div>
-<div style="margin-top: 6px; padding-top: 4px; display: flex; flex-direction: column; align-items: stretch; gap: 10px">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start">
-<sc-for list="{{dlg.dls}}" as="d" hint-placeholder-count="1">
-<a href="{{d.href}}" class="vh-dlt" style="color: {{dlg.color}}">{{d.label}}</a>
-</sc-for>
-</div>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<sc-if value="{{dlg.isEp}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-size: 26px; line-height: 1.05; color: {{dlg.color}}">Artist: {{dlg.artist}}</p>
-<ol class="vh-tracks" aria-label="Songs">
-<sc-for list="{{dlg.tracks}}" as="s" hint-placeholder-count="2">
-<li class="vh-track" data-src="{{s.src}}" data-title="{{s.t}}"><button type="button" class="vh-play" data-nopull aria-label="Play {{s.t}}"><i aria-hidden="true"></i></button><div><p class="vh-tname">{{s.t}}</p><div class="vh-trow"><input type="range" class="vh-seek" min="0" max="1000" step="1" value="0" aria-label="Position in {{s.t}}"><span class="vh-time">{{s.len}}</span></div></div></li>
-</sc-for>
-</ol>
-</sc-if>
-<p style="margin: 0; font-size: 21px; line-height: 1.05; color: #ffffff">{{dlg.lede}}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{dlg.feats}}" as="f" hint-placeholder-count="6">
-<li style="font-size: 19px; line-height: 1.05; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: {{dlg.color}}">&gt;</span>{{f.t}}</li>
-</sc-for>
-</ul>
-<sc-if value="{{dlg.showNeeds}}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 18px; color: #aaaaaa">{{dlg.needsLabel}}: {{dlg.needs}}</p>
-</sc-if>
-<sc-if value="{{dlg.repo}}" hint-placeholder-val="{{ true }}">
-<a href="{{dlg.repo}}" target="_blank" rel="noopener" class="vh-dlt vh-more" style="color: {{dlg.color}}; font-size: 24px">read more on GitHub &gt;&gt;</a>
-</sc-if>
-</div>
-</div>
-</div>
+<div class="vh-album"></div>
 </div>
 </sc-if>
 </sc-if>
@@ -2161,18 +941,18 @@ this.setFlow = (el) => { this.flowEl = el; };
 }
 startFlow() {
 const pal = []; for (let i = 0; i < 14; i++) { const h = i / 14 * 360, s = 1, l = 0.36; const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); pal.push([f(0) * 255 | 0, f(8) * 255 | 0, f(4) * 255 | 0]); }
-const still = this.reduced(); let last = 0;
-const draw = (now) => {
-const c = this.flowEl; if (c && (now - last > 70 || still)) { last = now;
+const still = this.reduced(); let last = 0, T = 0, was = true;
+const draw = (now) => { this.flowRaf = requestAnimationFrame(draw);
+const c = this.flowEl, S = window.vhSound, loud = !!(S && (S.live || S.moving));
+if (c && now - last > (loud ? 30 : 70) && (!still || loud || was || c.width !== Math.max(8, Math.ceil(c.clientWidth / 10)))) { const dt = Math.min(0.1, (now - last) / 1000); last = now; was = loud; if (!still) T += dt;
 const w = Math.max(8, Math.ceil(c.clientWidth / 10)), h = Math.max(8, Math.ceil(c.clientHeight / 10));
 if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-const g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data, t = still ? 0 : now / 1000;
-for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+const g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data, t = T, F = loud ? S.flow(w, h, dt) : null;
+for (let y0 = 0; y0 < h; y0++) for (let x0 = 0; x0 < w; x0++) { const o = (y0 * w + x0) * 4, k = o / 4, x = F ? x0 + F.dx[k] : x0, y = F ? y0 + F.dy[k] : y0, m = F ? 1 + Math.max(-0.3, Math.min(0.38, F.h[k] * 0.007)) : 1;
 const v = Math.sin(x * 0.11 + t * 1.1) + Math.sin(y * 0.17 - t * 1.4) + Math.sin((x + y) * 0.07 + t * 0.8) + Math.sin(Math.hypot(x - w / 2, y - h / 2) * 0.12 - t * 1.6);
-const q = ((Math.floor((v + 4) * 2.2 + t * 2 + x * 0.04) % 14) + 14) % 14, p = pal[q], o = (y * w + x) * 4;
-d[o] = p[0]; d[o + 1] = p[1]; d[o + 2] = p[2]; d[o + 3] = 255; }
+const q = ((Math.floor((v + 4) * 2.2 + t * 2 + x * 0.04) % 14) + 14) % 14, p = pal[q];
+d[o] = p[0] * m; d[o + 1] = p[1] * m; d[o + 2] = p[2] * m; d[o + 3] = 255; }
 g.putImageData(img, 0, 0); }
-if (!still) this.flowRaf = requestAnimationFrame(draw);
 };
 this.flowRaf = requestAnimationFrame(draw);
 }
@@ -2297,7 +1077,7 @@ let x, y, nx, ny;
 if (g.arc) { const t = g.a0 + (g.rad ? d / g.rad : 0); nx = Math.cos(t); ny = Math.sin(t); x = g.cx + g.rad * nx; y = g.cy + g.rad * ny; }
 else { const f = g.len ? d / g.len : 0; x = g.ax + (g.bx - g.ax) * f; y = g.ay + (g.by - g.ay) * f; nx = (g.by - g.ay) / (g.len || 1); ny = -(g.bx - g.ax) / (g.len || 1); }
 let v = 0; waves.forEach((q) => { v += q.a * Math.sin(q.k * 2 * Math.PI * i / n + q.p + q.s * time * q.k); });
-v = soft(2.2 * v / amp) / soft(2.2); let f = 0; fine.forEach((q) => { f += q.a * Math.sin(q.k * 2 * Math.PI * i / n + q.p + q.s * time * q.k); }); v = v * (1 - mix) + mix * f / famp;
+v = soft(2.2 * v / amp) / soft(2.2); let f = 0; fine.forEach((q) => { f += q.a * Math.sin(q.k * 2 * Math.PI * i / n + q.p + q.s * time * q.k); }); v = v * (1 - mix) + mix * f / famp; if (kind === 'box' && window.vhSound && vhSound.moving) v = Math.max(-1, Math.min(1, v + vhSound.edge(x / w, y / h)));
 poly.push([x + nx * v * I, y + ny * v * I]);
 }
 if (!P) return poly;
@@ -2370,7 +1150,8 @@ for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.t -= dt; if (p
 };
 this.dripRaf = requestAnimationFrame(tick); };
 const live = new Set();
-if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90 && !(this.state && this.state.phase && this.state.phase !== 'done')) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
+{ const calm = this.reduced(); let last = 0, lastBox = 0; const tick = (ts) => { const S = window.vhSound, box = document.getElementById('apps'); if (S && S.moving && box && ts - lastBox > 50) { lastBox = ts; const st = seen.get(box); if (st) { if (!calm) st.t = ts / 1000; draw(box, true); } }
+if (!calm && ts - last > 90 && !(this.state && this.state.phase && this.state.phase !== 'done')) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
 const ro = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => draw(e.target))) : null;
 const scan = () => {
 document.querySelectorAll('#apps a[aria-label] .vh-btn').forEach((b) => { if (b.classList.contains('vh-plain')) return; b.style.color = getComputedStyle(b).backgroundColor; b.classList.add('vh-plain'); });
@@ -2910,8 +1691,8 @@ return { on: true, src: m[0], poster: m[2] || '', img: !vid, vid, many: a.media.
 startClear() {
 const ov = [...document.querySelectorAll('div[aria-hidden="true"]')].find((d) => d.style.zIndex === '400' && /3px 3px/.test(d.style.backgroundSize)); if (!ov) return;
 let last = '';
-const run = () => { const ms = [...document.querySelectorAll('#apps .vh-media, #apps .vh-thumb')].filter((m) => m.offsetWidth); let p = '';
-if (ms.length) { const o = ov.getBoundingClientRect(), W = Math.round(o.width), H = Math.round(o.height); p = 'M0 0H' + W + 'V' + H + 'H0Z'; ms.forEach((m) => { const r = m.getBoundingClientRect(), x = Math.round(r.left - o.left), y = Math.round(r.top - o.top), w = Math.round(r.width), h = Math.round(r.height); p += 'M' + x + ' ' + y + 'V' + (y + h) + 'H' + (x + w) + 'V' + y + 'Z'; }); }
+const run = () => { const ms = [...document.querySelectorAll('#apps .vh-media, #apps .vh-thumb, #apps .vp-art')].filter((m) => m.offsetWidth); let p = '';
+if (ms.length) { const o = ov.getBoundingClientRect(), W = Math.round(o.width), H = Math.round(o.height); p = 'M0 0H' + W + 'V' + H + 'H0Z'; ms.forEach((m) => { const r = m.getBoundingClientRect(), x = Math.round(r.left - o.left), y = Math.round(r.top - o.top), w = Math.round(r.width), h = Math.round(r.height); p += m.dataset.round != null ? 'M' + x + ' ' + (y + h / 2) + 'a' + w / 2 + ' ' + h / 2 + ' 0 1 0 ' + w + ' 0a' + w / 2 + ' ' + h / 2 + ' 0 1 0 ' + -w + ' 0Z' : 'M' + x + ' ' + y + 'V' + (y + h) + 'H' + (x + w) + 'V' + y + 'Z'; }); }
 if (p !== last) { last = p; ov.style.clipPath = p ? "path(evenodd, '" + p + "')" : ''; } };
 this.clearT = setInterval(run, 120); run(); }
 renderVals() {
@@ -3019,18 +1800,18 @@ this.setFlow = (el) => { this.flowEl = el; };
 }
 startFlow() {
 const pal = []; for (let i = 0; i < 14; i++) { const h = i / 14 * 360, s = 1, l = 0.36; const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); pal.push([f(0) * 255 | 0, f(8) * 255 | 0, f(4) * 255 | 0]); }
-const still = this.reduced(); let last = 0;
-const draw = (now) => {
-const c = this.flowEl; if (c && (now - last > 70 || still)) { last = now;
+const still = this.reduced(); let last = 0, T = 0, was = true;
+const draw = (now) => { this.flowRaf = requestAnimationFrame(draw);
+const c = this.flowEl, S = window.vhSound, loud = !!(S && (S.live || S.moving));
+if (c && now - last > (loud ? 30 : 70) && (!still || loud || was || c.width !== Math.max(8, Math.ceil(c.clientWidth / 10)))) { const dt = Math.min(0.1, (now - last) / 1000); last = now; was = loud; if (!still) T += dt;
 const w = Math.max(8, Math.ceil(c.clientWidth / 10)), h = Math.max(8, Math.ceil(c.clientHeight / 10));
 if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-const g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data, t = still ? 0 : now / 1000;
-for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+const g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data, t = T, F = loud ? S.flow(w, h, dt) : null;
+for (let y0 = 0; y0 < h; y0++) for (let x0 = 0; x0 < w; x0++) { const o = (y0 * w + x0) * 4, k = o / 4, x = F ? x0 + F.dx[k] : x0, y = F ? y0 + F.dy[k] : y0, m = F ? 1 + Math.max(-0.3, Math.min(0.38, F.h[k] * 0.007)) : 1;
 const v = Math.sin(x * 0.11 + t * 1.1) + Math.sin(y * 0.17 - t * 1.4) + Math.sin((x + y) * 0.07 + t * 0.8) + Math.sin(Math.hypot(x - w / 2, y - h / 2) * 0.12 - t * 1.6);
-const q = ((Math.floor((v + 4) * 2.2 + t * 2 + x * 0.04) % 14) + 14) % 14, p = pal[q], o = (y * w + x) * 4;
-d[o] = p[0]; d[o + 1] = p[1]; d[o + 2] = p[2]; d[o + 3] = 255; }
+const q = ((Math.floor((v + 4) * 2.2 + t * 2 + x * 0.04) % 14) + 14) % 14, p = pal[q];
+d[o] = p[0] * m; d[o + 1] = p[1] * m; d[o + 2] = p[2] * m; d[o + 3] = 255; }
 g.putImageData(img, 0, 0); }
-if (!still) this.flowRaf = requestAnimationFrame(draw);
 };
 this.flowRaf = requestAnimationFrame(draw);
 }
@@ -3155,7 +1936,7 @@ let x, y, nx, ny;
 if (g.arc) { const t = g.a0 + (g.rad ? d / g.rad : 0); nx = Math.cos(t); ny = Math.sin(t); x = g.cx + g.rad * nx; y = g.cy + g.rad * ny; }
 else { const f = g.len ? d / g.len : 0; x = g.ax + (g.bx - g.ax) * f; y = g.ay + (g.by - g.ay) * f; nx = (g.by - g.ay) / (g.len || 1); ny = -(g.bx - g.ax) / (g.len || 1); }
 let v = 0; waves.forEach((q) => { v += q.a * Math.sin(q.k * 2 * Math.PI * i / n + q.p + q.s * time * q.k); });
-v = soft(2.2 * v / amp) / soft(2.2); let f = 0; fine.forEach((q) => { f += q.a * Math.sin(q.k * 2 * Math.PI * i / n + q.p + q.s * time * q.k); }); v = v * (1 - mix) + mix * f / famp;
+v = soft(2.2 * v / amp) / soft(2.2); let f = 0; fine.forEach((q) => { f += q.a * Math.sin(q.k * 2 * Math.PI * i / n + q.p + q.s * time * q.k); }); v = v * (1 - mix) + mix * f / famp; if (kind === 'box' && window.vhSound && vhSound.moving) v = Math.max(-1, Math.min(1, v + vhSound.edge(x / w, y / h)));
 poly.push([x + nx * v * I, y + ny * v * I]);
 }
 if (!P) return poly;
@@ -3228,7 +2009,8 @@ for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.t -= dt; if (p
 };
 this.dripRaf = requestAnimationFrame(tick); };
 const live = new Set();
-if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { let last = 0; const tick = (ts) => { if (ts - last > 90 && !(this.state && this.state.phase && this.state.phase !== 'done')) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
+{ const calm = this.reduced(); let last = 0, lastBox = 0; const tick = (ts) => { const S = window.vhSound, box = document.getElementById('apps'); if (S && S.moving && box && ts - lastBox > 50) { lastBox = ts; const st = seen.get(box); if (st) { if (!calm) st.t = ts / 1000; draw(box, true); } }
+if (!calm && ts - last > 90 && !(this.state && this.state.phase && this.state.phase !== 'done')) { last = ts; live.forEach((el) => { if (!el.isConnected) { live.delete(el); return; } const st = seen.get(el); if (st) { st.t = ts / 1000; draw(el, true); } }); } this.frameRaf = requestAnimationFrame(tick); }; this.frameRaf = requestAnimationFrame(tick); }
 const ro = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => draw(e.target))) : null;
 const scan = () => {
 document.querySelectorAll('#apps a[aria-label] .vh-btn').forEach((b) => { if (b.classList.contains('vh-plain')) return; b.style.color = getComputedStyle(b).backgroundColor; b.classList.add('vh-plain'); });
@@ -3768,8 +2550,8 @@ return { on: true, src: m[0], poster: m[2] || '', img: !vid, vid, many: a.media.
 startClear() {
 const ov = [...document.querySelectorAll('div[aria-hidden="true"]')].find((d) => d.style.zIndex === '400' && /3px 3px/.test(d.style.backgroundSize)); if (!ov) return;
 let last = '';
-const run = () => { const ms = [...document.querySelectorAll('#apps .vh-media, #apps .vh-thumb')].filter((m) => m.offsetWidth); let p = '';
-if (ms.length) { const o = ov.getBoundingClientRect(), W = Math.round(o.width), H = Math.round(o.height); p = 'M0 0H' + W + 'V' + H + 'H0Z'; ms.forEach((m) => { const r = m.getBoundingClientRect(), x = Math.round(r.left - o.left), y = Math.round(r.top - o.top), w = Math.round(r.width), h = Math.round(r.height); p += 'M' + x + ' ' + y + 'V' + (y + h) + 'H' + (x + w) + 'V' + y + 'Z'; }); }
+const run = () => { const ms = [...document.querySelectorAll('#apps .vh-media, #apps .vh-thumb, #apps .vp-art')].filter((m) => m.offsetWidth); let p = '';
+if (ms.length) { const o = ov.getBoundingClientRect(), W = Math.round(o.width), H = Math.round(o.height); p = 'M0 0H' + W + 'V' + H + 'H0Z'; ms.forEach((m) => { const r = m.getBoundingClientRect(), x = Math.round(r.left - o.left), y = Math.round(r.top - o.top), w = Math.round(r.width), h = Math.round(r.height); p += m.dataset.round != null ? 'M' + x + ' ' + (y + h / 2) + 'a' + w / 2 + ' ' + h / 2 + ' 0 1 0 ' + w + ' 0a' + w / 2 + ' ' + h / 2 + ' 0 1 0 ' + -w + ' 0Z' : 'M' + x + ' ' + y + 'V' + (y + h) + 'H' + (x + w) + 'V' + y + 'Z'; }); }
 if (p !== last) { last = p; ov.style.clipPath = p ? "path(evenodd, '" + p + "')" : ''; } };
 this.clearT = setInterval(run, 120); run(); }
 renderVals() {
@@ -3860,7 +2642,9 @@ badges: [
 </script>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
-<script src="links.js"></script>
+<script src="links.js?v=2"></script>
+<script src="album-data.js"></script>
+<script src="album.js"></script>
 <script src="promo.js?v=2"></script>
 <script src="vh.js"></script>
 <script src="nero.js"></script>
